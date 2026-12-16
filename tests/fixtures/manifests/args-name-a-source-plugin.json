@@ -1,0 +1,5 @@
+{"error": "'from' was unexpected",
+ "manifest": {"format": "platplus/2", "id": "bad.pomodoro", "version": "1.0.0",
+   "tables": {"sessions": {"fields": [{"name": "id", "type": "string"}], "key": ["id"]}},
+   "functions": {"timer.start": {"args": {"subject": {"shape": {"title": "string"}, "from": "study.tasks"}},
+                                 "writes": ["sessions:insert"], "handler": "pomodoro:start"}}}}

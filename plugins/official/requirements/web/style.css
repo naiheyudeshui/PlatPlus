@@ -1,0 +1,42 @@
+.pp-requirements {
+  padding: 0.75rem;
+  color: var(--text);
+}
+
+.pp-requirements :is(form, .pp-requirements-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+
+.pp-requirements :is(form, .pp-requirements-actions, .pp-requirements-tree, .pp-requirement-stage)[hidden] {
+  display: none;
+}
+
+.pp-requirements form > label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pp-requirements form > label:has(textarea) { flex-basis: 100%; }
+.pp-requirements form textarea { min-width: 0; }
+.pp-requirements-tree { height: clamp(16rem, 42vh, 32rem); }
+.pp-requirements .pp-requirement-evidence { grid-column: 2; margin-block: 0.1rem; }
+.pp-requirements:has(.wb-tree-outline:not([hidden])) .pp-requirement-graph-evidence { display: none; }
+
+.pp-requirements .wb-tree-outline-title[data-requirement-status] {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--requirement-tone) 21%, var(--panel)), var(--panel) 85%);
+  border-inline-start: 3px solid var(--requirement-tone);
+  color: var(--text);
+}
+
+.pp-requirements .wb-tree-outline-title[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pp-requirement-gradient-start { stop-color: color-mix(in srgb, var(--requirement-tone) 24%, var(--panel-raised)); }
+.pp-requirement-gradient-end { stop-color: var(--panel-raised); }
+.pp-requirements .wb-tree-graph-node.is-selected .pp-requirement-gradient-start {
+  stop-color: color-mix(in srgb, var(--requirement-tone) 42%, var(--panel-raised));
+}

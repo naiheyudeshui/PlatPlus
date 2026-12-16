@@ -1,0 +1,30 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "plugin:study.pomodoro",
+  "version": "2.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "prepare",
+  "pages": [
+    {
+      "pageId": "prepare",
+      "source": "docs/prepare.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "plugin.json",
+          "status": "specified"
+        }
+      ]
+    }
+  ],
+  "help": {
+    "timer": {
+      "pageId": "prepare"
+    }
+  },
+  "dependencies": []
+}

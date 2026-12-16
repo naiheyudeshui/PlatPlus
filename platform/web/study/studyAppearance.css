@@ -1,0 +1,38 @@
+/* Product controls use shared material tokens; task colors and drag geometry
+   remain business-owned. Dense rows and calendar cells are not floating keys. */
+:root[data-wb-style="neumorphic"] :is(.study-plan-card,.study-time-controller,.study-time-history,.study-review-table,.study-task-editor,.study-schedule-panel) {
+  background:var(--material);
+  border-color:var(--border);
+  border-radius:var(--material-radius);
+  box-shadow:var(--control-raised);
+}
+:root[data-wb-style="neumorphic"] :is(.study-calendar,.study-calendar-month-day,.study-calendar-day h4,.study-task-row,.study-task-quadrant,.study-tree-note) {
+  background-color:var(--material);
+  box-shadow:none;
+}
+:root[data-wb-style="neumorphic"] :is(.study-calendar-grid,.study-calendar-month-grid,.study-task-time-mode,.study-time-controller .study-time-fields) {
+  border-radius:12px;
+  box-shadow:var(--control-inset);
+}
+:root[data-wb-style="neumorphic"] :is(.study-task-time-mode,.study-schedule-tabs) { background:var(--material); }
+:root[data-wb-style="neumorphic"] :is(.study-task-row,.study-calendar-grid,.study-calendar-month-grid) button {
+  box-shadow:none;
+}
+:root[data-wb-style="neumorphic"] :is(.study-task-row,.study-calendar-grid,.study-calendar-month-grid) button:enabled:active { box-shadow:var(--control-inset); }
+:root[data-wb-style="neumorphic"] .study-task-nav :is(.study-facet-label,.study-task-group-title,.study-facet-more,.study-facet-add,.study-task-drag-handle) {
+  background:transparent; box-shadow:none; border-color:transparent;
+}
+:root[data-wb-style="neumorphic"] .study-task-nav .study-facet-label.active {
+  color:var(--accent); background:var(--accent-soft); box-shadow:var(--control-inset);
+}
+:root[data-wb-style="neumorphic"] .study-task-nav :is(.study-facet-label,.study-task-group-title):enabled:hover { background:var(--hover); }
+:root[data-wb-style="neumorphic"] :is(.study-calendar-handle,.study-calendar-event-settings,.study-task-drag-handle),
+:root[data-wb-style="neumorphic"] :is(.study-calendar-handle,.study-calendar-event-settings,.study-task-drag-handle):is(:disabled,:hover,:active) {
+  box-shadow:none; background:transparent; border-color:transparent;
+}
+:root[data-wb-style="neumorphic"] .study-task-row.has-category { border-inline-start-color:var(--study-task-category-color); }
+:root[data-wb-style="neumorphic"] .study-time-clock { box-shadow:var(--control-inset); background:var(--material); }
+:root[data-wb-style="neumorphic"] :is(.study-time-controller progress,.study-schedule-progress) { accent-color:var(--accent); }
+:root[data-wb-style] :is(.study-mindmap-card-actions,.study-plan-actions,.study-tree-editor-navigation) button:disabled {
+  color:var(--text-muted); cursor:not-allowed;
+}

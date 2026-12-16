@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/transfer/v1",
+  "title": "Workbench plugin transfer envelope",
+  "description": "Ephemeral messages between BSP panes; never persisted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "type",
+    "payload"
+  ],
+  "properties": {
+    "schema": {
+      "const": "workbench.transfer/v1"
+    },
+    "type": {
+      "enum": [
+        "workbench.table/ref",
+        "workbench.row/ref",
+        "study.time/span",
+        "workbench.tree/subtree",
+        "workbench.file/ref",
+        "workbench.mermaid/source"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {"properties":{"type":{"const":"workbench.mermaid/source"},"payload":{"$ref":"#/$defs/mermaidSource"}}},
+    {
+      "type": "object",
+      "properties": {
+        "type": { "const": "workbench.tree/subtree" },
+        "payload": { "$ref": "#/$defs/treeSubtree" }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "workbench.table/ref"
+        },
+        "payload": {
+          "$ref": "#/$defs/tableRef"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "workbench.row/ref"
+        },
+        "payload": {
+          "$ref": "#/$defs/rowRef"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "study.time/span"
+        },
+        "payload": {
+          "$ref": "#/$defs/timeSpan"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": { "const": "workbench.file/ref" },
+        "payload": { "$ref": "#/$defs/fileRef" }
+      }
+    }
+  ],
+  "$defs": {
+    "mermaidSource":{"type":"object","additionalProperties":false,"required":["title","source"],"properties":{"title":{"type":"string","minLength":1,"maxLength":150,"pattern":"\\S"},"source":{"type":"string","minLength":1,"maxLength":100000,"pattern":"\\S"},"documentId":{"type":"string","minLength":1,"maxLength":200}}},
+    "treeSubtree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token", "title", "count"],
+      "properties": {
+        "token": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "count": { "type": "integer", "minimum": 1, "maximum": 5000 }
+      }
+    },
+    "tableRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "common",
+            "appearance",
+            "base"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rowRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "row"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "row": {
+          "type": "object"
+        }
+      }
+    },
+    "timeSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seconds",
+        "label",
+        "sourceId"
+      ],
+      "properties": {
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "fileRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetId", "name", "mediaType", "bytes"],
+      "properties": {
+        "assetId": { "$ref": "https://rsim.local/3dworkbench/file-asset.schema.json#/$defs/assetId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "mediaType": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

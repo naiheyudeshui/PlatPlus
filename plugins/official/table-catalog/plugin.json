@@ -1,0 +1,11 @@
+{
+  "format": "platplus/2",
+  "id": "study.table-catalog",
+  "version": "2.0.0",
+  "capabilities": ["schema.list"],
+  "modules": {"view": {}},
+  "views": [
+    {"name": "compact", "when": {"widthBelowPx": 360}},
+    {"name": "standard"}
+  ]
+}

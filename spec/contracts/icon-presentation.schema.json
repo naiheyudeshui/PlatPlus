@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/icon-presentation.schema.json",
+  "title": "Plugin icon presentation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "template",
+        "original",
+        "layered"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\:%?#])(?!.*//).+\\.(?:svg|png|webp)$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "layered"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "accent"
+        ],
+        "properties": {
+          "accent": {}
+        }
+      },
+      "else": {
+        "properties": {
+          "accent": false
+        }
+      }
+    }
+  ]
+}

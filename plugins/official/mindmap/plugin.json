@@ -1,0 +1,62 @@
+{
+ "format": "platplus/2",
+ "id": "study.mindmap",
+ "version": "3.0.0",
+ "tables": {
+  "nodes": {
+   "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "parent_id", "type": "string"},
+    {"name": "sort_order", "type": "integer", "default": 0},
+    {"name": "title", "type": "string", "constraints": {"required": true, "minLength": 1, "maxLength": 500}},
+    {"name": "content_md", "type": "string", "default": "", "constraints": {"maxLength": 200000}},
+    {"name": "item_type", "type": "string", "default": "topic", "constraints": {"enum": ["chapter", "topic", "card"]}},
+    {"name": "status", "type": "string", "default": "active", "constraints": {"enum": ["active", "suspended", "archived"]}},
+    {"name": "source_ref", "type": "string", "default": ""},
+    {"name": "created_at", "type": "string"},
+    {"name": "updated_at", "type": "datetime"}
+   ],
+   "key": ["id"],
+   "parent": "parent_id",
+   "version": {"field": "updated_at", "kind": "timestamp"},
+   "references": [{"fields": ["parent_id"], "table": "nodes", "onDelete": "restrict"}],
+   "guards": [
+    {"id": "noCycle", "timing": "before", "events": ["update"], "columns": ["parent_id"],
+     "checks": [{"when": "NEW.{parent_id} IS NOT NULL AND (NEW.{parent_id}=NEW.{id} OR EXISTS(WITH RECURSIVE up(k) AS (SELECT {parent_id} FROM {nodes} WHERE {id}=NEW.{parent_id} UNION SELECT n.{parent_id} FROM {nodes} n JOIN up ON n.{id}=up.k) SELECT 1 FROM up WHERE k=NEW.{id}))",
+                 "message": "不能将节点移动到自身或其后代下"}]},
+    {"id": "notUnderCard", "timing": "before", "events": ["insert", "update"],
+     "checks": [{"when": "NEW.{parent_id} IS NOT NULL AND EXISTS(SELECT 1 FROM {nodes} WHERE {id}=NEW.{parent_id} AND {item_type}='card')",
+                 "message": "节点不能挂在卡片下面"}]}
+   ]
+  }
+ },
+ "modules": {
+  "nodeCard": {"over": "nodes", "read": ["id", "parent_id", "sort_order", "title", "content_md", "item_type", "updated_at"],
+               "gestures": {"drag": "source", "drop": "target", "attach": "target", "click": "source"},
+               "provides": {"zone": "string"},
+               "attachable": {"tasks": {"shape": {"title": "string", "status": "string"}, "cardinality": "many"}}},
+  "nodeEditor": {"over": "nodes", "read": ["*"], "write": ["title", "content_md"]},
+  "canvas": {"gestures": {"drop": "target"}, "provides": {"zone": "string"}}
+ },
+ "functions": {
+  "node.list": {"args": {"root_id": {"type": "string", "optional": true}}, "reads": ["nodes.*"], "handler": "mindmap:listing"},
+  "node.create": {"args": {"title": {"type": "string"}, "content_md": {"type": "string", "optional": true},
+                           "parent_id": {"type": "string", "optional": true}, "after_id": {"type": "string", "optional": true}},
+                  "reads": ["nodes.*"], "writes": ["nodes:insert", "nodes.sort_order", "nodes.updated_at"], "returns": "nodes",
+                  "handler": "mindmap:create"},
+  "node.edit": {"this": "nodeEditor", "args": {"title": {"type": "string", "optional": true}, "content_md": {"type": "string", "optional": true}},
+                "reads": ["nodes.*"], "writes": ["nodes.title", "nodes.content_md", "nodes.updated_at"], "returns": "nodes",
+                "handler": "mindmap:edit"},
+  "node.move": {"this": "nodeCard", "args": {"anchor_id": {"type": "string", "key": "nodes", "optional": true},
+                                             "zone": {"type": "string", "enum": ["before", "after", "inside", "root"]}},
+                "reads": ["nodes.*"], "writes": ["nodes.parent_id", "nodes.sort_order", "nodes.updated_at"], "returns": "nodes",
+                "handler": "mindmap:move"},
+  "node.delete": {"this": "nodeCard", "args": {"mode": {"type": "string", "enum": ["self", "recursive"]}},
+                  "reads": ["nodes.*"], "writes": ["nodes:delete", "nodes.parent_id", "nodes.sort_order", "nodes.updated_at"],
+                  "handler": "mindmap:delete"}
+ },
+ "views": [
+  {"name": "compact", "when": {"widthBelowPx": 576}},
+  {"name": "full"}
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "format": "platplus/2",
+ "id": "study.pomodoro",
+ "version": "3.0.0",
+ "tables": {
+  "projects": {
+   "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "name", "type": "string", "constraints": {"required": true, "minLength": 1, "maxLength": 100}},
+    {"name": "color", "type": "string", "default": "#4f7cac", "constraints": {"maxLength": 32}},
+    {"name": "status", "type": "string", "default": "active", "constraints": {"enum": ["active", "archived"]}},
+    {"name": "created_at", "type": "string"},
+    {"name": "updated_at", "type": "string"}
+   ],
+   "key": ["id"]
+  },
+  "sessions": {
+   "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "task_text", "type": "string", "constraints": {"required": true, "minLength": 1, "maxLength": 500}},
+    {"name": "note_text", "type": "string", "default": "", "constraints": {"maxLength": 4000}},
+    {"name": "project_id", "type": "string"},
+    {"name": "status", "type": "string", "constraints": {"required": true, "enum": ["running", "paused", "completed", "abandoned"]}},
+    {"name": "planned_seconds", "type": "integer", "constraints": {"minimum": 60, "maximum": 43200}},
+    {"name": "elapsed_seconds", "type": "integer", "default": 0, "constraints": {"minimum": 0}},
+    {"name": "started_at", "type": "string", "constraints": {"required": true}},
+    {"name": "last_resumed_at", "type": "string"},
+    {"name": "ended_at", "type": "string"},
+    {"name": "abandoned", "type": "integer", "default": 0},
+    {"name": "created_at", "type": "string"},
+    {"name": "updated_at", "type": "datetime"}
+   ],
+   "key": ["id"],
+   "version": {"field": "updated_at", "kind": "timestamp"},
+   "references": [{"fields": ["project_id"], "table": "projects", "onDelete": "set-null"}],
+   "guards": [
+    {"id": "oneActive", "timing": "before", "events": ["insert", "update"],
+     "checks": [{"when": "NEW.{status} IN ('running','paused') AND EXISTS(SELECT 1 FROM {sessions} WHERE {id}<>NEW.{id} AND {status} IN ('running','paused'))",
+                 "message": "已有进行中的番茄钟，请先完成或放弃"}]}
+   ]
+  }
+ },
+ "modules": {
+  "timer": {"over": "sessions", "read": ["*"], "write": ["task_text", "note_text", "project_id", "planned_seconds"],
+            "gestures": {"drop": "target", "click": "source"},
+            "attachable": {"subject": {"shape": {"title": "string"}, "cardinality": "one"}}},
+  "sessionRow": {"over": "sessions", "read": ["*"], "write": ["task_text", "note_text", "project_id"], "gestures": {"click": "source"}},
+  "projectChip": {"over": "projects", "read": ["id", "name", "color", "status"], "gestures": {"drag": "source", "attach": "source", "click": "source"}}
+ },
+ "functions": {
+  "timer.state": {"args": {"history": {"type": "integer", "optional": true}}, "reads": ["sessions.*", "projects.*"], "handler": "pomodoro:state"},
+  "timer.start": {"args": {"subject": {"shape": {"title": "string", "duration_min": "integer"}, "optional": true},
+                           "task_text": {"type": "string", "optional": true}, "note_text": {"type": "string", "optional": true},
+                           "planned_seconds": {"type": "integer", "optional": true},
+                           "project_id": {"type": "string", "key": "projects", "optional": true}},
+                  "reads": ["sessions.*", "projects.*"], "writes": ["sessions:insert"], "returns": "sessions", "handler": "pomodoro:start"},
+  "timer.pause": {"this": "timer", "reads": ["sessions.*"], "writes": ["sessions.status", "sessions.elapsed_seconds", "sessions.last_resumed_at", "sessions.updated_at"],
+                  "returns": "sessions", "handler": "pomodoro:pause"},
+  "timer.resume": {"this": "timer", "reads": ["sessions.*"], "writes": ["sessions.status", "sessions.last_resumed_at", "sessions.updated_at"],
+                   "returns": "sessions", "handler": "pomodoro:resume"},
+  "timer.finish": {"this": "timer", "args": {"due": {"type": "integer", "optional": true}}, "reads": ["sessions.*"],
+                   "writes": ["sessions.status", "sessions.elapsed_seconds", "sessions.ended_at", "sessions.last_resumed_at", "sessions.updated_at"],
+                   "returns": "sessions",
+                   "clock": {"due": "CASE WHEN {status}='running' AND {planned_seconds} IS NOT NULL THEN CAST(strftime('%s',{last_resumed_at}) AS INTEGER)+{planned_seconds}-{elapsed_seconds} END"},
+                   "handler": "pomodoro:finish"},
+  "timer.abandon": {"this": "timer", "reads": ["sessions.*"],
+                    "writes": ["sessions.status", "sessions.elapsed_seconds", "sessions.ended_at", "sessions.last_resumed_at", "sessions.abandoned", "sessions.updated_at"],
+                    "returns": "sessions", "handler": "pomodoro:abandon"},
+  "session.edit": {"this": "sessionRow", "args": {"task_text": {"type": "string"}, "note_text": {"type": "string", "optional": true},
+                                                  "project_id": {"type": "string", "optional": true}},
+                   "reads": ["sessions.*", "projects.*"], "writes": ["sessions.task_text", "sessions.note_text", "sessions.project_id", "sessions.updated_at"],
+                   "returns": "sessions", "handler": "pomodoro:edit"},
+  "project.save": {"args": {"id": {"type": "string", "optional": true}, "name": {"type": "string"}, "color": {"type": "string", "optional": true}},
+                   "reads": ["projects.*"], "writes": ["projects:insert", "projects.name", "projects.color", "projects.updated_at"],
+                   "returns": "projects", "handler": "pomodoro:save_project"},
+  "project.archive": {"this": "projectChip", "args": {"archived": {"type": "boolean"}}, "reads": ["projects.*"],
+                      "writes": ["projects.status", "projects.updated_at"], "returns": "projects", "handler": "pomodoro:archive_project"}
+ },
+ "views": [
+  {"name": "compact", "when": {"widthBelowPx": 576}},
+  {"name": "full"}
+ ]
+}

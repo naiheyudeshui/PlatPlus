@@ -1,0 +1,133 @@
+.wb-page-tools{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}.wb-page-templates-button svg{width:20px;height:20px}.wb-page-pin{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.wb-page-template-dialog{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 40px);padding:0;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:auto}.wb-page-template-dialog::backdrop{background:rgb(0 0 0 / .55)}.wb-page-template-editor{display:grid;gap:12px;padding:16px;min-width:0}.wb-page-template-editor header{display:flex;align-items:center;gap:12px;justify-content:space-between}.wb-page-template-editor h2{font-size:18px;margin:0}.wb-page-template-editor h3{font-size:15px}.wb-page-template-editor p{margin:0;line-height:1.6}.wb-page-template-editor label{display:grid;gap:6px;min-width:0}.wb-page-template-editor input,.wb-page-template-editor textarea{width:100%;box-sizing:border-box;min-width:0}.wb-page-template-editor textarea{font-family:monospace;resize:vertical}.wb-page-template-notice{color:var(--text-muted);font-size:13px}.wb-page-template-actions,.wb-page-template-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wb-page-template-list{display:grid;gap:8px}.wb-page-template-row{padding:8px;border:1px solid var(--border);border-radius:8px}.wb-page-template-row>button:first-child{flex:1 1 160px;overflow-wrap:anywhere;text-align:start}.wb-page-template-preview{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}.wb-page-template-preview ul{margin:0;padding-inline-start:20px}.wb-page-template-editor button:focus-visible,.wb-page-template-editor input:focus-visible,.wb-page-template-editor textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+
+
+.wb-page-template-editor textarea{color:var(--text);background:var(--surface-input,var(--panel));border:1px solid var(--border);border-radius:6px;padding:8px}
+.wb-layout-thumbnail{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:104px;padding:5px;background:var(--page);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-sizing:border-box}.wb-layout-thumbnail[data-frame]{width:min(100%,calc(var(--wb-thumb-height,104px)*var(--wb-ratio,1.7778)));height:auto;aspect-ratio:var(--wb-ratio,1.7778);margin-inline:auto}.wb-layout-screen{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0}.wb-layout-screen>:first-child{width:100%;height:100%;flex:1 1 0}.wb-layout-thumbnail[data-frame] .wb-layout-screen{border-radius:5px;box-shadow:0 0 0 1px var(--border-strong);overflow:hidden}.wb-layout-device{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:16px;height:16px;border-radius:4px;background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--text-muted);pointer-events:none}.wb-layout-device .wb-ui-icon{width:11px;height:11px}.wb-layout-split{display:flex;gap:3px;min-width:0;min-height:0}.wb-layout-tile{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;text-overflow:ellipsis;padding:3px;background:color-mix(in srgb,var(--accent) 20%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 48%,var(--border));border-radius:3px;font-size:10px;overflow-wrap:anywhere;color:var(--text)}
+.wb-page-template-list{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));align-items:start}.wb-page-template-row{display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:8px;padding:8px}.wb-page-template-row>.wb-page-template-pick:first-child{flex:none;text-align:start;width:100%}.wb-page-template-pick{display:grid;gap:8px;text-align:start;min-width:0;padding:6px;overflow-wrap:anywhere}.wb-page-template-row>.wb-expandable-toolbar{align-self:flex-end;max-width:100%}.wb-page-card-tools{display:flex;flex-wrap:nowrap;gap:3px}.wb-page-card-tools[hidden]{display:none}.wb-page-card-tools button,.wb-page-template-row .wb-expandable-toolbar-trigger{display:grid;place-items:center;width:32px;min-width:32px;height:36px;padding:4px}.wb-page-template-row .wb-expandable-toolbar{gap:2px}.wb-page-template-preview>.wb-layout-thumbnail{--wb-thumb-height:150px}.wb-page-template-preview>.wb-layout-thumbnail:not([data-frame]){height:150px}
+.wb-page-directory{position:fixed;z-index:250;display:grid;gap:12px;overflow:auto;box-sizing:border-box;padding:12px;border:1px solid var(--border-strong);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:var(--shadow)}.wb-page-directory>header{display:flex;align-items:center;justify-content:space-between;gap:8px}.wb-page-directory-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));min-height:0}.wb-page-pin{width:48px;min-width:40px;max-width:48px;height:38px;padding:2px;flex:0 0 48px}.wb-page-pin .wb-layout-thumbnail{height:28px;width:100%;aspect-ratio:auto;padding:2px;border-radius:4px}.wb-page-pin .wb-layout-device{display:none}.wb-page-pin .wb-layout-tile{font-size:0;padding:0}.wb-page-pin .wb-layout-split{gap:1px}.wb-page-tools{overflow:hidden;flex:0 1 auto}.wb-page-directory button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* Independent pin strip also works in hosts without movable dock lanes. */
+.wb-page-pins{display:flex;align-items:center;gap:4px;flex:1 1 0;min-width:0;min-height:38px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior:contain}
+
+.wb-layout-tile{display:grid;place-items:center;overflow:hidden;min-width:0;min-height:0}
+.wb-layout-tile svg,.wb-layout-tile img{width:clamp(12px,60%,28px);height:clamp(12px,60%,28px);max-width:100%;max-height:100%;object-fit:contain}
+.wb-page-directory-item{position:relative;min-width:0}
+.wb-page-directory-pin{position:absolute;right:4px;top:4px;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--panel)}
+.wb-page-directory-pin[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
+.wb-page-directory-pin svg{width:18px;height:18px}
+
+/* A shared stage scales every device frame by the same factor in a card. */
+.wb-page-template-pick,.wb-page-template-preview{container-type:inline-size}
+.wb-layout-thumbnail[data-frame]{display:flex;justify-content:center;align-items:center;width:100%;height:var(--wb-thumb-height,104px);aspect-ratio:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible}
+@supports (width:1cqw){.wb-page-template-pick .wb-layout-thumbnail[data-frame],.wb-page-template-preview>.wb-layout-thumbnail[data-frame]{height:min(var(--wb-thumb-height,104px),calc((100cqw - 12px)/2.6))}}
+.wb-layout-thumbnail[data-frame]>.wb-layout-screen{flex:0 0 auto;box-sizing:border-box;height:100%;width:auto;max-width:100%;aspect-ratio:var(--wb-ratio,1);padding:5px;background:var(--page);border:1px solid var(--border);border-radius:8px;box-shadow:none;overflow:hidden}
+.wb-layout-screen>.wb-layout-device{width:16px;height:16px;flex:none}
+.wb-layout-thumbnail[data-frame=unknown]>.wb-layout-screen{border-style:dashed;opacity:.75}
+.wb-page-pin .wb-layout-thumbnail[data-frame]{width:100%;height:28px}
+.wb-page-pin .wb-layout-thumbnail[data-frame]>.wb-layout-screen{width:100%;height:100%;aspect-ratio:auto;padding:2px;border-radius:4px}
+.wb-page-directory-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.wb-page-template-pick{width:100%;box-sizing:border-box}
+
+.wb-page-directory-item{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--panel);min-width:0}
+.wb-page-directory-item.is-pinned{border-color:var(--accent)}
+.wb-page-directory-item>header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+.wb-page-directory-item>header strong{font-size:14px;overflow-wrap:anywhere}
+.wb-page-pinned-badge{flex:none;padding:3px 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:600}
+.wb-page-directory-item>.wb-page-template-pick{border:0;background:transparent;padding:4px;border-radius:10px}
+.wb-page-directory-item>.wb-page-template-pick:hover{background:var(--accent-soft)}
+.wb-page-directory-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:36px}
+.wb-page-directory-actions>.wb-page-directory-pin{position:static;width:36px;height:36px;margin:0;border:1px solid var(--border-strong);background:var(--panel-raised,var(--panel));color:var(--text-muted);padding:6px}
+.wb-page-directory-actions>.wb-page-directory-pin[aria-pressed=true]{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.wb-page-directory-actions .wb-expandable-toolbar-trigger,.wb-page-directory-actions .wb-page-card-tools button{display:grid;place-items:center;width:36px;height:36px;padding:6px}
+.wb-page-directory-actions svg{width:20px;height:20px}
+.wb-page-notice{position:fixed;bottom:max(70px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:400;padding:10px 16px;max-width:calc(100vw - 32px);box-sizing:border-box;border:1px solid var(--border-strong);border-radius:12px;background:var(--panel-raised,var(--panel));color:var(--text);box-shadow:var(--shadow);font-size:13px;pointer-events:none}
+.wb-page-notice[hidden]{display:none}
+
+
+/* Orientation badge: phone for portrait and computer for landscape, based
+   on the saved screen shape rather than the serving device. */
+.wb-page-orientation{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:7px;color:var(--text-muted);background:color-mix(in srgb,var(--panel) 82%,transparent);pointer-events:auto}
+.wb-page-orientation svg{width:15px;height:15px;transition:none}
+.wb-page-orientation[data-orientation=landscape] svg{transform:none}
+.wb-page-tools .wb-layout-device,.wb-page-template-dialog .wb-layout-device,.wb-page-directory .wb-layout-device{display:none}
+
+/* Toolbar pins. Every mark stays inside its button (an overhanging badge used
+   to widen the strip and summon a scrollbar for a single pin). The strip is as
+   wide as its pins; when they do not fit it scrolls sideways with the
+   scrollbar hidden, so it never adds height, and the dock fades mark the
+   clipped end. */
+.wb-page-tools .wb-page-pins.wb-page-pins{flex:0 1 auto;width:auto;min-height:40px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.wb-page-tools .wb-page-pins.wb-page-pins::-webkit-scrollbar{display:none;width:0;height:0}
+.wb-page-tools .wb-dock-scroll{flex:0 1 auto}
+.wb-page-pins>.wb-page-pin{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;box-sizing:border-box;height:40px;min-height:40px;margin:0;overflow:hidden;border-radius:10px;color:var(--text);font-size:12px;line-height:1.2;white-space:nowrap}
+.wb-page-pins>.wb-page-pin[data-display=icon]{width:40px;min-width:40px;max-width:40px;padding:0}
+.wb-page-pins>.wb-page-pin[data-display=name]{width:auto;min-width:40px;max-width:120px;padding:0 6px 0 8px}
+.wb-page-pin-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.wb-page-pin-icon{display:grid;place-items:center;width:26px;height:26px;pointer-events:none}
+.wb-page-pin-icon svg{width:24px;height:24px}
+.wb-page-pin-icon img{display:block;width:26px;height:26px;object-fit:contain;border-radius:6px}
+.wb-page-pins>.wb-page-pin>.wb-page-orientation{width:12px;height:12px;border-radius:3px;background:transparent;pointer-events:none}
+.wb-page-pins>.wb-page-pin>.wb-page-orientation svg{width:12px;height:12px}
+.wb-page-pins>.wb-page-pin[data-display=icon]>.wb-page-orientation{position:absolute;right:2px;bottom:2px;background:color-mix(in srgb,var(--panel) 85%,transparent)}
+.wb-page-pins>.wb-page-pin[data-display=icon]>.wb-page-orientation svg{width:10px;height:10px}
+/* Side docks: a 38px column; names wrap to two short lines instead of vanishing. */
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .wb-page-pins>.wb-page-pin[data-display=name]{flex-direction:column;width:38px;min-width:38px;max-width:38px;height:auto;min-height:38px;padding:3px 2px;gap:1px;font-size:10px;white-space:normal}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .wb-page-pins>.wb-page-pin[data-display=name]>.wb-page-pin-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere;text-align:center;font-weight:500}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .wb-page-pins>.wb-page-pin[data-display=icon]{width:38px;min-width:38px;max-width:38px;height:38px;min-height:38px}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .wb-page-tools .wb-page-pins.wb-page-pins{overflow-x:hidden;overflow-y:auto}
+
+/* Cards in the directory and the manager, grouped portrait / landscape. The
+   drawn layout fills the card at its real ratio, plugin icons are large and
+   centred in their cells, the name sits below and actions stay compact. */
+.wb-page-directory-grid,.wb-page-template-list{grid-template-columns:minmax(0,1fr);gap:14px}
+.wb-page-group{display:grid;gap:8px;min-width:0}
+.wb-page-group-title{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;font-weight:600;color:var(--text-muted)}
+.wb-page-group-title>.wb-page-orientation{width:18px;height:18px;background:transparent}
+.wb-page-group-count{padding:0 6px;border-radius:7px;background:color-mix(in srgb,var(--text) 8%,transparent);font-weight:500}
+.wb-page-group-cards{display:grid;gap:8px;align-items:start;min-width:0}
+.wb-page-group[data-orientation=portrait] .wb-page-group-cards{grid-template-columns:repeat(auto-fill,minmax(min(124px,100%),1fr));--wb-thumb-height:200px}
+.wb-page-group[data-orientation=landscape] .wb-page-group-cards{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));--wb-thumb-height:180px}
+.wb-page-group .wb-page-card{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:5px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+.wb-page-group .wb-page-card.is-pinned{border-color:var(--accent)}
+.wb-page-group .wb-page-card>.wb-page-template-pick{position:relative;display:grid;place-items:center;width:100%;min-width:0;margin:0;padding:6px;box-sizing:border-box;border:0;border-radius:10px;background:color-mix(in srgb,var(--text) 4%,transparent);container-type:inline-size}
+.wb-page-group .wb-page-card>.wb-page-template-pick:hover{background:var(--accent-soft)}
+.wb-page-group .wb-page-card>.wb-page-template-pick:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.wb-page-group .wb-page-card .wb-layout-thumbnail[data-frame]{width:100%;height:var(--wb-thumb-height);height:min(var(--wb-thumb-height),calc((100cqw - 2px) / var(--wb-ratio,1)))}
+.wb-page-group .wb-page-card .wb-layout-thumbnail[data-frame]>.wb-layout-screen{padding:4px}
+/* No recorded viewport: grouped and drawn as landscape, dashed to show the ratio is assumed. */
+.wb-page-group .wb-page-card .wb-layout-thumbnail[data-frame=unknown]{height:var(--wb-thumb-height);height:min(var(--wb-thumb-height),calc((100cqw - 2px) / 1.7778))}
+.wb-page-group .wb-page-card .wb-layout-thumbnail[data-frame=unknown]>.wb-layout-screen{--wb-ratio:1.7778}
+.wb-page-group .wb-page-card .wb-layout-split{gap:3px}
+.wb-page-group .wb-page-card .wb-layout-tile{container-type:size;padding:0;border-radius:5px}
+.wb-page-group .wb-page-card .wb-layout-tile>.wb-icon{width:min(44px,58%);height:min(44px,58%);width:min(44px,58cqmin);height:min(44px,58cqmin)}
+.wb-page-group .wb-page-card .wb-layout-tile>.wb-icon :is(svg,img){width:100%;height:100%;max-width:none;max-height:none}
+.wb-page-group .wb-page-card>.wb-page-template-pick>.wb-page-orientation{position:absolute;left:6px;top:6px}
+.wb-page-group .wb-page-card>.wb-page-template-pick>.wb-page-pinned-badge{position:absolute;right:6px;top:6px;padding:2px 6px;font-size:11px}
+.wb-page-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:30px;min-width:0;padding:0 2px}
+.wb-page-card-name{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600}
+.wb-page-card-icon{display:grid;place-items:center;flex:none;width:20px;height:20px;color:var(--text-muted)}
+.wb-page-card-icon svg{width:18px;height:18px}
+.wb-page-card-icon img{display:block;width:20px;height:20px;object-fit:contain;border-radius:4px}
+.wb-page-group .wb-page-card-meta .wb-page-directory-actions{display:flex;align-items:center;gap:2px;min-height:0;margin-inline-start:auto}
+.wb-page-group .wb-page-card-meta .wb-expandable-toolbar{gap:2px;max-width:100%;min-height:0;padding:2px;border-radius:10px;margin-inline-start:auto}
+.wb-page-group .wb-page-card-meta .wb-page-card-tools{flex-wrap:wrap;gap:2px}
+.wb-page-group .wb-page-card-meta :is(.wb-page-directory-pin,.wb-expandable-toolbar-trigger,.wb-page-card-tools button){display:grid;flex:0 0 30px;place-items:center;width:30px;min-width:30px;height:30px;min-height:30px;margin:0;padding:5px;border-radius:8px}
+.wb-page-group .wb-page-card-meta :is(.wb-page-directory-pin,.wb-expandable-toolbar-trigger,.wb-page-card-tools button) svg{width:18px;height:18px}
+.wb-page-group .wb-page-card-meta>.wb-page-directory-actions>.wb-page-directory-pin{position:static;border:1px solid var(--border-strong);background:var(--panel-raised,var(--panel));color:var(--text-muted)}
+.wb-page-group .wb-page-card-meta>.wb-page-directory-actions>.wb-page-directory-pin[aria-pressed=true]{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent);box-shadow:none}
+
+/* Toolbar icon picker: searchable host icon library, upload, or name only. */
+.wb-page-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;max-height:208px;overflow:auto;padding:2px}
+.wb-page-icon-choice{display:grid;place-items:center;width:100%;height:40px;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text)}
+.wb-page-icon-choice[hidden]{display:none}
+.wb-page-icon-choice:hover{border-color:var(--accent)}
+.wb-page-icon-choice[aria-pressed=true],.wb-page-template-preview [data-page-action=icon-clear][aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.wb-page-icon-choice svg{width:22px;height:22px}
+.wb-page-template-preview input[type=search]{width:100%;box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){.wb-page-group .wb-page-card>.wb-page-template-pick{transition:none}}
+@media(forced-colors:active){.wb-page-orientation{border:1px solid CanvasText}}
+
+.wb-page-group .wb-page-card>.wb-page-directory-pin{position:absolute;right:4px;top:4px;z-index:2;width:30px;min-width:30px;height:30px;min-height:30px;padding:5px;background:var(--panel-raised);border:1px solid var(--border);color:var(--text-muted)}
+.wb-page-group .wb-page-card>.wb-page-directory-pin[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
+.wb-page-directory-pin[aria-pressed=false] svg{opacity:.5;transform:rotate(35deg)}

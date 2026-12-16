@@ -1,0 +1,90 @@
+{
+ "format": "platplus/2",
+ "id": "study.review",
+ "version": "1.0.0",
+ "tables": {
+  "cards": {
+   "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "parent_id", "type": "string"},
+    {"name": "sort_order", "type": "integer", "default": 0},
+    {"name": "title", "type": "string", "constraints": {"required": true, "minLength": 1, "maxLength": 500}},
+    {"name": "content_md", "type": "string", "default": "", "constraints": {"maxLength": 200000}},
+    {"name": "hint", "type": "string", "default": ""},
+    {"name": "item_type", "type": "string", "default": "card"},
+    {"name": "card_type", "type": "string"},
+    {"name": "legacy_card_id", "type": "string"},
+    {"name": "status", "type": "string", "default": "active", "constraints": {"enum": ["active", "suspended", "archived"]}},
+    {"name": "source_ref", "type": "string", "default": ""},
+    {"name": "created_at", "type": "string"},
+    {"name": "updated_at", "type": "datetime"}
+   ],
+   "key": ["id"],
+   "version": {"field": "updated_at", "kind": "timestamp"}
+  },
+  "schedule": {
+   "fields": [
+    {"name": "item_id", "type": "string"},
+    {"name": "due_at", "type": "string", "constraints": {"required": true}},
+    {"name": "stability", "type": "number", "default": 0},
+    {"name": "difficulty", "type": "number", "default": 0},
+    {"name": "reps", "type": "integer", "default": 0, "constraints": {"minimum": 0}},
+    {"name": "lapses", "type": "integer", "default": 0, "constraints": {"minimum": 0}},
+    {"name": "state_json", "type": "string", "default": "{}"},
+    {"name": "updated_at", "type": "string"}
+   ],
+   "key": ["item_id"],
+   "references": [{"fields": ["item_id"], "table": "cards", "onDelete": "cascade"}]
+  },
+  "log": {
+   "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "item_id", "type": "string", "constraints": {"required": true}},
+    {"name": "rating", "type": "integer", "constraints": {"required": true, "minimum": 1, "maximum": 4}},
+    {"name": "reviewed_at", "type": "string"},
+    {"name": "elapsed_ms", "type": "integer", "constraints": {"minimum": 0}},
+    {"name": "before_state_json", "type": "string", "default": "{}"},
+    {"name": "after_state_json", "type": "string", "default": "{}"}
+   ],
+   "key": ["id"],
+   "references": [{"fields": ["item_id"], "table": "cards", "onDelete": "restrict"}]
+  },
+  "scopes": {
+   "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "anchor_item_id", "type": "string", "constraints": {"required": true}},
+    {"name": "label", "type": "string", "constraints": {"required": true, "minLength": 1, "maxLength": 120}},
+    {"name": "is_default", "type": "integer", "default": 0},
+    {"name": "created_at", "type": "string"}
+   ],
+   "key": ["id"]
+  }
+ },
+ "modules": {
+  "cardItem": {"over": "cards", "read": ["id", "parent_id", "title", "content_md", "hint", "card_type", "status", "updated_at"],
+               "gestures": {"drag": "source", "click": "source"}},
+  "cardEditor": {"over": "cards", "read": ["*"], "write": ["title", "content_md", "hint"]}
+ },
+ "functions": {
+  "review.due": {"args": {"limit": {"type": "integer", "optional": true}, "now": {"type": "string", "optional": true}},
+                 "reads": ["cards.*", "schedule.*"], "handler": "review:due"},
+  "review.rate": {"this": "cardItem", "args": {"rating": {"type": "integer", "enum": [1, 2, 3, 4]}, "elapsed_ms": {"type": "integer", "optional": true}},
+                  "reads": ["cards.*", "schedule.*", "log.*"],
+                  "writes": ["schedule:insert", "schedule.due_at", "schedule.stability", "schedule.difficulty", "schedule.reps",
+                             "schedule.lapses", "schedule.state_json", "schedule.updated_at", "log:insert"],
+                  "returns": "log", "handler": "review:rate"},
+  "card.create": {"args": {"title": {"type": "string"}, "content_md": {"type": "string", "optional": true}, "hint": {"type": "string", "optional": true},
+                           "parent_id": {"type": "string", "optional": true}},
+                  "reads": ["cards.*"], "writes": ["cards:insert", "schedule:insert"], "returns": "cards", "handler": "review:create"},
+  "card.edit": {"this": "cardEditor", "args": {"title": {"type": "string", "optional": true}, "content_md": {"type": "string", "optional": true},
+                                               "hint": {"type": "string", "optional": true}},
+                "reads": ["cards.*"], "writes": ["cards.title", "cards.content_md", "cards.hint", "cards.updated_at"], "returns": "cards",
+                "handler": "review:edit"},
+  "scope.save": {"args": {"anchor_item_id": {"type": "string"}, "label": {"type": "string"}}, "reads": ["scopes.*"],
+                 "writes": ["scopes:insert"], "returns": "scopes", "handler": "review:save_scope"}
+ },
+ "views": [{"name":"default"}],
+ "checks": {
+  "dueReadable": {"table": "schedule", "fields": ["due_at"], "function": "review:due_readable"}
+ }
+}

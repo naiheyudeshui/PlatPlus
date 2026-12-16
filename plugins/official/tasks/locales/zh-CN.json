@@ -1,0 +1,18 @@
+{
+  "plugin.name": "任务列表",
+  "function.task.reorder": "移动到这里",
+  "function.task.assignCategory": "设为这个类别",
+  "function.task.addTag": "加上这个标签",
+  "function.category.reorder": "调整类别顺序",
+  "function.tag.reorder": "调整标签顺序",
+  "function.worklog.record": "记一条执行记录",
+  "field.tasks.title": "标题",
+  "field.tasks.note": "备注",
+  "field.tasks.status": "状态",
+  "field.tasks.duration_min": "预计用时",
+  "field.tasks.importance": "重要性",
+  "field.tasks.priority": "紧急性",
+  "field.worklog.seconds": "有效秒数",
+  "field.categories.name": "类别名称",
+  "field.tags.name": "标签名称"
+}

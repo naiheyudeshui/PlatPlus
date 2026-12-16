@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/help-topics-v2.schema.json",
+  "title": "Localized help with packaged manual references",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "topics"],
+  "properties": {
+    "schema": {"const": "workbench.help-topics/v2"},
+    "topics": {
+      "type": "array", "maxItems": 1000, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "target", "titleKey", "bodyKey", "severity", "purpose", "presentation"],
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/token"},
+          "target": {"$ref": "common.schema.json#/$defs/token"},
+          "titleKey": {"$ref": "common.schema.json#/$defs/token"},
+          "bodyKey": {"$ref": "common.schema.json#/$defs/token"},
+          "severity": {"enum": ["info", "warning", "error"]},
+          "purpose": {"enum": ["reference", "guidance"]},
+          "presentation": {"enum": ["popover", "dialog", "inline"]},
+          "docRef": {
+            "type": "object", "additionalProperties": false, "required": ["path"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1, "maxLength": 240, "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\\.html$"},
+              "anchor": {"type": "string", "maxLength": 120, "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

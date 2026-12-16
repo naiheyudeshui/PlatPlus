@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/plugin/v1",
+  "title": "3dworkbench plugin manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "api",
+    "activation",
+    "contributes"
+  ],
+  "dependentRequired": {"iconPresentation": ["icon"]},
+  "properties": {
+    "iconPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "template",
+            "original",
+            "layered"
+          ]
+        },
+        "accent": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\:%?#])(?!.*//).+\\.(?:svg|png|webp)$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "layered"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "accent"
+            ],
+            "properties": {
+              "accent": {}
+            }
+          },
+          "else": {
+            "properties": {
+              "accent": false
+            }
+          }
+        }
+      ]
+    },
+    "icon": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plugin-relative PNG/WebP/SVG resource; optional."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "process": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "string"
+        }
+      }
+    },
+    "activation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "launcher": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "zh": {"type": "string", "minLength": 1, "pattern": "\\S"},
+                "en": {"type": "string", "minLength": 1, "pattern": "\\S"}
+              }
+            },
+            "defaultPinned": {"type": "boolean"},
+            "searchTerms": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            }
+          }
+        },
+        "unitTypes": {
+          "$ref": "https://rsim.local/3dworkbench/plugin-unit-types.schema.json"
+        },
+        "presentations": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/presentation"
+          },
+          "contains": {
+            "type": "object",
+            "required": [
+              "when"
+            ],
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/paneCondition"
+              }
+            }
+          },
+          "description": "BSP pane presentations: exactly one default fallback without `when`, plus at least one presentation selected by pane size."
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "id",
+              "location"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "enum": [
+                  "inspector",
+                  "management"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "transfers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "offers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/transferDeclaration"
+              }
+            },
+            "accepts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/transferDeclaration"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "presentations"
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "transferDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9.-]*/[a-z][a-z0-9.-]*$"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "renderer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "when": {
+          "$ref": "#/$defs/paneCondition"
+        }
+      }
+    },
+    "paneCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Pane cells: cols = floor(width / 72), rows = floor(height / 30).",
+      "properties": {
+        "minCols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxCols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minRows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxRows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orientation": {
+          "enum": [
+            "portrait",
+            "landscape",
+            "square"
+          ]
+        }
+      }
+    }
+  }
+}

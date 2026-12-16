@@ -1,0 +1,30 @@
+{
+  "schema": "workbench.page-template/v1",
+  "id": "learning-workbench",
+  "title": "学习平台",
+  "pluginVersions": {
+    "study.mindmap": "3.0.0",
+    "study.review": "1.0.0"
+  },
+  "layout": {
+    "schema": "workbench.layout.bsp/v1",
+    "tree": {
+      "kind": "split",
+      "id": "learn-split",
+      "orientation": "vertical",
+      "ratio": 0.58,
+      "first": {
+        "kind": "leaf",
+        "id": "mindmap",
+        "instanceId": "mindmap",
+        "pluginId": "study.mindmap"
+      },
+      "second": {
+        "kind": "leaf",
+        "id": "review",
+        "instanceId": "review",
+        "pluginId": "study.review"
+      }
+    }
+  }
+}

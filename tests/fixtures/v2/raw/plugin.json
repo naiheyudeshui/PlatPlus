@@ -1,0 +1,20 @@
+{
+  "format": "platplus/2",
+  "id": "fx.raw",
+  "version": "1.0.0",
+  "tables": {
+    "entries": {
+      "fields": [
+        {"name": "id", "type": "string"},
+        {"name": "title", "type": "string"},
+        {"name": "minutes", "type": "integer"}
+      ],
+      "key": ["id"]
+    }
+  },
+  "functions": {
+    "entry.add": {"args": {"id": {"type": "string"}, "title": {"type": "string", "optional": true},
+                           "minutes": {"type": "integer", "optional": true}},
+                  "writes": ["entries:insert"], "handler": "raw:add"}
+  }
+}

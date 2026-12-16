@@ -1,0 +1,6 @@
+{
+  "plugin.name": "思维导图",
+  "function.node.move": "移动节点",
+  "field.nodes.title": "标题",
+  "field.nodes.content_md": "内容"
+}

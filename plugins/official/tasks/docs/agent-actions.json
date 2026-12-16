@@ -1,0 +1,235 @@
+{
+  "operations": [
+    {
+      "operation": "study.tasks:task.create",
+      "requirement": "REQ-HELP-001",
+      "humanHelp": {
+        "source": "docs/add.md",
+        "pageId": "add",
+        "anchor": "task-title"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/api/v2/call",
+        "bodySchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "required": [
+            "plugin",
+            "function",
+            "requestId",
+            "args"
+          ],
+          "properties": {
+            "plugin": {
+              "const": "study.tasks"
+            },
+            "function": {
+              "const": "task.create"
+            },
+            "requestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "values"
+              ],
+              "properties": {
+                "values": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "note": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "item_kind": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "importance": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "priority": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "category_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "all_day": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "start_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "duration_min": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "plan_end": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "due_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rrule": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "repeat_from": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "scope_ref": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "parent_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "example": {
+          "plugin": "study.tasks",
+          "function": "task.create",
+          "requestId": "task-create-use-a-new-id",
+          "args": {
+            "values": {
+              "title": "写周报"
+            }
+          }
+        }
+      },
+      "declaredReads": [
+        "tasks.*",
+        "categories.*",
+        "tags.*",
+        "taskTags.*",
+        "dependencies.*",
+        "occurrences.*",
+        "dictionaryOrder.*"
+      ],
+      "declaredWrites": [
+        "tasks:insert"
+      ],
+      "returnsTable": "tasks",
+      "resultPath": "value.item",
+      "preconditions": [
+        "目标工作台已安装任务列表插件并有可用表绑定。示例使用当前绑定。",
+        "values.title 必填，去掉首尾空白后不能为空，输入最多 200 个字符。",
+        "创建子任务时传 args.parent_id。父任务应存在并且可用，归档或重复任务不能作为父任务。",
+        "每次新建使用新的 requestId。重试同一个请求时保留原 requestId 和原参数。"
+      ]
+    }
+  ]
+}

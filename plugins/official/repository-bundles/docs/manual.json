@@ -1,0 +1,11 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "plugin:study.repository-bundles",
+  "version": "1.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "transfer",
+  "pages": [{"pageId":"transfer","source":"docs/transfer.md","locale":"zh-CN","audience":"user","kind":"guide","sections":{},
+             "evidence":[{"kind":"source","path":"web/main.mjs","symbol":"mount","status":"inspected"}]}],
+  "help": {"view":{"pageId":"transfer"}},
+  "dependencies": []
+}

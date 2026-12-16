@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/workspace-template.schema.json",
+  "title": "Portable template with logical data aliases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "packages",
+    "datasets",
+    "instances",
+    "layout"
+  ],
+  "properties": {
+    "schema": {
+      "const": "workbench.workspace-template/v1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pluginId",
+          "version"
+        ],
+        "properties": {
+          "pluginId": {
+            "$ref": "common.schema.json#/$defs/pluginId"
+          },
+          "version": {
+            "$ref": "common.schema.json#/$defs/versionRange"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alias",
+          "connectionAlias",
+          "source"
+        ],
+        "properties": {
+          "alias": {
+            "$ref": "common.schema.json#/$defs/token"
+          },
+          "connectionAlias": {
+            "$ref": "common.schema.json#/$defs/token"
+          },
+          "source": {
+            "$ref": "dataset.schema.json#/properties/source"
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "instanceId",
+          "pluginId",
+          "bindings",
+          "settings"
+        ],
+        "properties": {
+          "instanceId": {
+            "$ref": "common.schema.json#/$defs/token"
+          },
+          "pluginId": {
+            "$ref": "common.schema.json#/$defs/pluginId"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "configVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "inputId",
+                "datasetAlias",
+                "contract",
+                "mapping"
+              ],
+              "properties": {
+                "inputId": {
+                  "$ref": "common.schema.json#/$defs/token"
+                },
+                "datasetAlias": {
+                  "$ref": "common.schema.json#/$defs/token"
+                },
+                "contract": {
+                  "$ref": "common.schema.json#/$defs/contract"
+                },
+                "mapping": {
+                  "$ref": "common.schema.json#/$defs/mapping"
+                },
+                "parameters": {
+                  "$ref": "common.schema.json#/$defs/parameters"
+                }
+              }
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "layout": {
+      "$ref": "layout.schema.json"
+    }
+  }
+}

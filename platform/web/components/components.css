@@ -1,0 +1,78 @@
+@import url("./tableWorkflows.css?v=20261030-tables1");
+/* Shared components.  Table: tableCatalog.mjs, tableGrid.mjs. */
+.wb-plugin-instance:has(> .wb-table-catalog),
+.wb-plugin-instance:has(> .wb-table-grid) { display:flex; flex-direction:column; overflow:hidden; }
+.wb-plugin-content.wb-table-catalog,
+.wb-plugin-content.wb-table-grid { flex:1 1 auto; height:100%; min-height:0; overflow:hidden; }
+.wb-table-catalog > .splitter { display:block; }
+.wb-table-grid-stack { display:flex; flex-direction:column; height:100%; min-height:0; }
+.wb-table-grid .data-pane { flex:1 1 auto; min-height:0; overflow:hidden; border-right:0; }
+.wb-table-grid .table-frame { flex:1 1 auto; min-height:0; }
+.wb-table-grid-inspector { flex:0 0 34%; min-height:140px; max-height:42%; overflow:auto; display:flex; flex-direction:column; border-top:1px solid var(--border); }
+.wb-table-grid [hidden] { display:none !important; }
+.wb-table-grid-drop { margin:16px; }
+.wb-table-grid.is-transfer-target { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* Metrics panel (metricsPanel.mjs).  metricsLayout() picks one layout from
+   the pane size and sets is-layout-{ticker,list,grid} plus --metric-columns;
+   the grid is the pane's only scroll area. */
+.wb-plugin-instance:has(> .wb-metrics-panel) { display:flex; flex-direction:column; padding:0; overflow:hidden; }
+.wb-plugin-content.wb-metrics-panel { flex:1 1 auto; height:100%; min-height:0; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:6px; padding:2px 8px 8px; overflow:hidden; }
+.wb-metrics-header { display:flex; align-items:center; gap:8px; min-width:0; min-height:40px; }
+.wb-metrics-title { flex:0 1 auto; min-width:0; margin:0; font-size:14px; font-weight:700; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.wb-metrics-tools { display:flex; align-items:center; gap:4px; margin-left:auto; flex:none; }
+.wb-metrics-tools > .wb-unified-action { display:grid; place-items:center; flex:0 0 36px; width:36px; min-width:36px; height:36px; min-height:36px; padding:0; border:1px solid transparent; border-radius:12px; background:transparent; color:var(--text-muted); cursor:pointer; transition:background 140ms ease,border-color 140ms ease,color 140ms ease; }
+.wb-metrics-tools > .wb-unified-action:hover,.wb-metrics-tools > .wb-unified-action:focus-visible,.wb-metrics-tools > .wb-unified-action[aria-pressed="true"] { color:var(--accent); background:color-mix(in srgb,var(--accent) 13%,transparent); border-color:color-mix(in srgb,var(--accent) 48%,transparent); outline:none; }
+.wb-metrics-tools svg { width:20px; height:20px; pointer-events:none; }
+.wb-metrics-grid { min-width:0; min-height:0; overscroll-behavior:contain; scrollbar-width:thin; }
+.wb-metric-card { position:relative; display:flex; flex-direction:column; justify-content:flex-start; gap:2px; min-width:0; box-sizing:border-box; padding:12px 14px; border:1px solid var(--border); border-radius:8px; background:var(--panel); color:var(--text); text-align:left; container-type:inline-size; }
+.wb-metric-value { grid-area:value; flex:none; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--accent); font-size:22px; font-size:clamp(18px,16cqi,44px); font-weight:760; line-height:1.15; font-variant-numeric:tabular-nums; }
+.wb-metric-label { grid-area:label; flex:none; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text-muted); font-size:12px; font-size:clamp(12px,6cqi,14px); }
+.wb-metric-card-actions.wb-unified-action-bar { grid-area:actions; flex:none; justify-self:end; align-self:flex-end; width:max-content; margin-top:auto; padding:2px; gap:2px; border-radius:14px; box-shadow:0 3px 12px #0000000c; }
+.wb-metric-card-actions.wb-unified-action-bar > .wb-unified-action { flex:0 0 36px; width:36px; min-width:36px; height:36px; min-height:36px; border-radius:11px; }
+.wb-metric-card-actions .wb-unified-action.is-danger:hover,.wb-metric-card-actions .wb-unified-action.is-danger:focus-visible { color:var(--danger,#dc2626); border-color:color-mix(in srgb,var(--danger,#dc2626) 48%,transparent); background:color-mix(in srgb,var(--danger,#dc2626) 12%,transparent); }
+.wb-metric-add-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:84px; border:1px dashed color-mix(in srgb,var(--accent) 46%,var(--border)); background:color-mix(in srgb,var(--accent) 5%,transparent); color:var(--accent); font:inherit; font-size:13px; font-weight:650; cursor:pointer; container-type:normal; }
+.wb-metric-add-card:hover,.wb-metric-add-card:focus-visible { background:color-mix(in srgb,var(--accent) 13%,transparent); outline:2px solid var(--accent); outline-offset:-2px; }
+.wb-metric-add-card svg { flex:none; width:20px; height:20px; pointer-events:none; }
+.wb-metric-add-card > span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.wb-metrics-empty { margin:0; padding:12px; color:var(--text-muted); font-size:13px; }
+/* grid: 2 columns at medium width, 3-4 when wide; never more than the cards. */
+.wb-metrics-panel.is-layout-grid > .wb-metrics-grid { display:grid; grid-template-columns:repeat(var(--metric-columns,2),minmax(0,1fr)); grid-auto-rows:max-content; gap:8px; align-content:start; overflow-x:hidden; overflow-y:auto; }
+/* max-content rows: auto rows would stay at their minimum once the cards
+   overflow the scroll area, clipping the card actions. */
+.wb-metrics-panel.is-layout-grid .wb-metric-card { min-height:84px; }
+/* list: narrow vertical strip, one row per metric (name left, value right). */
+.wb-metrics-panel.is-layout-list > .wb-metrics-grid { display:flex; flex-direction:column; gap:6px; overflow-x:hidden; overflow-y:auto; }
+.wb-metrics-panel.is-layout-list .wb-metric-card { flex:none; display:grid; grid-template-areas:"label value" "actions actions"; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:8px; padding:8px 10px; min-height:44px; }
+.wb-metrics-panel.is-layout-list .wb-metric-value { justify-self:end; font-size:18px; font-size:clamp(15px,9cqi,24px); }
+.wb-metrics-panel.is-layout-list .wb-metric-label { font-size:13px; }
+.wb-metrics-panel.is-layout-list .wb-metric-card-actions.wb-unified-action-bar { margin-top:4px; }
+.wb-metrics-panel.is-managing:not(.is-layout-ticker) .wb-metric-label { margin-bottom:4px; }
+.wb-metrics-panel.is-layout-list .wb-metric-add-card { flex:none; flex-direction:row; min-height:44px; }
+/* A pane narrower than 180px stacks the value under the name. */
+@container wb-pane (max-width:179.98px) {
+  .wb-metrics-panel.is-layout-list .wb-metric-card { grid-template-areas:"value" "label" "actions"; grid-template-columns:minmax(0,1fr); }
+  .wb-metrics-panel.is-layout-list .wb-metric-value { justify-self:start; }
+}
+/* ticker: a very short pane is one horizontally scrolling value strip; the
+   settings gear stays fixed at the row end. */
+.wb-plugin-content.wb-metrics-panel.is-layout-ticker { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:minmax(0,1fr); align-items:center; gap:4px; padding:2px 6px; }
+.wb-metrics-panel.is-layout-ticker > .wb-metrics-header { grid-column:2; grid-row:1; min-height:0; }
+.wb-metrics-panel.is-layout-ticker .wb-metrics-title { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.wb-metrics-panel.is-layout-ticker > .wb-metrics-grid { grid-column:1; grid-row:1; display:flex; align-items:center; gap:6px; height:100%; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; }
+.wb-metrics-panel.is-layout-ticker .wb-metric-card { flex:0 0 auto; display:flex; flex-direction:row; align-items:center; gap:6px; max-width:min(260px,85%); min-height:36px; padding:4px 6px 4px 12px; border-radius:999px; scroll-snap-align:start; container-type:normal; }
+.wb-metrics-panel.is-layout-ticker .wb-metric-value { flex:none; max-width:8em; font-size:17px; }
+.wb-metrics-panel.is-layout-ticker .wb-metric-label { flex:0 1 auto; max-width:9em; font-size:12px; }
+/* Chips with actions grow instead of clipping them; the strip scrolls. */
+.wb-metrics-panel.is-layout-ticker.is-managing .wb-metric-card { max-width:none; }
+.wb-metrics-panel.is-layout-ticker.is-managing .wb-metric-label { max-width:6em; }
+.wb-metrics-panel.is-layout-ticker .wb-metric-card-actions.wb-unified-action-bar { flex:none; margin:0; padding:0; border:0; box-shadow:none; background:transparent; }
+.wb-metrics-panel.is-layout-ticker .wb-metric-card-actions.wb-unified-action-bar > .wb-unified-action { flex-basis:30px; width:30px; min-width:30px; height:30px; min-height:30px; }
+.wb-metrics-panel.is-layout-ticker .wb-metric-add-card { flex-direction:row; min-height:36px; padding:4px 12px; border-radius:999px; }
+.wb-metrics-panel.is-layout-ticker .wb-metrics-empty { padding:0 8px; white-space:nowrap; }
+/* short (< 210px): tighter header and cards so a full row still fits. */
+.wb-metrics-panel.is-short:not(.is-layout-ticker) > .wb-metrics-header { min-height:34px; }
+.wb-metrics-panel.is-short.is-layout-grid > .wb-metrics-grid { gap:6px; }
+.wb-metrics-panel.is-short .wb-metric-card:not(.wb-metric-add-card) { padding-block:8px; }
+.wb-metrics-panel.is-short.is-layout-grid .wb-metric-card { min-height:64px; }
+@media (prefers-reduced-motion:reduce) { .wb-metrics-tools > .wb-unified-action { transition:none; } }

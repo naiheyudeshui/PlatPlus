@@ -1,0 +1,362 @@
+{
+  "schema": "platplus.interaction-preset/v2",
+  "about": "Registrations of redesign 6.6 the workbench confirms for the user; in-plugin ones are confirmed at install. Each applies once per workspace and only takes effect while its plugins are installed and, for a shared call, its tables are bound together (ADR 0016).",
+  "bind": [
+    {
+      "plugin": "study.calendar",
+      "table": "events",
+      "to": {
+        "plugin": "study.tasks",
+        "table": "tasks"
+      }
+    },
+    {
+      "plugin": "study.pomodoro",
+      "table": "projects",
+      "to": {
+        "plugin": "study.tasks",
+        "table": "categories"
+      }
+    },
+    {
+      "plugin": "study.review",
+      "table": "cards",
+      "to": {
+        "plugin": "study.mindmap",
+        "table": "nodes"
+      }
+    }
+  ],
+  "confirm": [
+    {
+      "id": "mindmap>requirements",
+      "gesture": "drop",
+      "source": {"plugin": "study.mindmap", "module": "nodeCard"},
+      "target": {"plugin": "study.requirements", "module": "requirement"},
+      "calls": [],
+      "keep": [{"attachable": "evidence", "on": "target", "from": "source", "map": {"title": "title"}}],
+      "relation": "reference"
+    },
+    {
+      "id": "study.tasks.taskCard>study.calendar.timeGrid:drop:event.place",
+      "gesture": "drop",
+      "source": {
+        "plugin": "study.tasks",
+        "module": "taskCard"
+      },
+      "target": {
+        "plugin": "study.calendar",
+        "module": "timeGrid"
+      },
+      "calls": [
+        {
+          "function": "study.calendar:event.place",
+          "this": "source",
+          "args": {
+            "day": {
+              "from": "gesture",
+              "field": "day"
+            },
+            "minute": {
+              "from": "gesture",
+              "field": "minute"
+            },
+            "allDay": {
+              "from": "gesture",
+              "field": "allDay"
+            }
+          }
+        }
+      ],
+      "keep": [],
+      "relation": "shared"
+    },
+    {
+      "id": "tasks>pomodoro",
+      "gesture": "drop",
+      "prefill": true,
+      "source": {
+        "plugin": "study.tasks",
+        "module": "taskCard"
+      },
+      "target": {
+        "plugin": "study.pomodoro",
+        "module": "timer"
+      },
+      "calls": [
+        {
+          "function": "study.pomodoro:timer.start",
+          "this": null,
+          "args": {
+            "subject": {
+              "from": "source",
+              "map": {
+                "title": "title",
+                "duration_min": "duration_min"
+              }
+            }
+          }
+        },
+        {
+          "function": "study.tasks:worklog.record",
+          "when": {
+            "after": "study.pomodoro:timer.finish",
+            "on": "kept:subject"
+          },
+          "this": {
+            "from": "kept:subject"
+          },
+          "args": {
+            "work": {
+              "from": "finished",
+              "map": {
+                "started_at": "started_at",
+                "ended_at": "ended_at",
+                "seconds": "elapsed_seconds",
+                "session_id": "id",
+                "note": "note_text"
+              }
+            },
+            "source": {
+              "from": "value",
+              "value": "pomodoro"
+            }
+          }
+        }
+      ],
+      "keep": [
+        {
+          "attachable": "subject",
+          "on": "returns",
+          "from": "source",
+          "map": {
+            "title": "title"
+          }
+        }
+      ],
+      "relation": "reference"
+    },
+    {
+      "id": "tasks>stopwatch",
+      "gesture": "drop",
+      "source": {
+        "plugin": "study.tasks",
+        "module": "taskCard"
+      },
+      "target": {
+        "plugin": "study.stopwatch",
+        "module": "stopwatch"
+      },
+      "calls": [
+        {
+          "function": "study.stopwatch:watch.start",
+          "this": null,
+          "onlyWithoutTargetKey": true
+        },
+        {
+          "function": "study.tasks:worklog.record",
+          "when": {
+            "after": "study.stopwatch:span.close",
+            "on": "kept:subject"
+          },
+          "this": {
+            "from": "kept:subject"
+          },
+          "args": {
+            "work": {
+              "from": "finished",
+              "map": {
+                "started_at": "started_at",
+                "ended_at": "ended_at",
+                "seconds": "elapsed_seconds",
+                "session_id": "id"
+              }
+            },
+            "source": {
+              "from": "value",
+              "value": "stopwatch"
+            }
+          }
+        }
+      ],
+      "keep": [
+        {
+          "attachable": "subject",
+          "on": "target|returns",
+          "from": "source",
+          "map": {
+            "title": "title"
+          }
+        }
+      ],
+      "relation": "reference"
+    },
+    {
+      "id": "tasks>stopwatch-span",
+      "gesture": "drop",
+      "source": {
+        "plugin": "study.tasks",
+        "module": "taskCard"
+      },
+      "target": {
+        "plugin": "study.stopwatch",
+        "module": "spanRow"
+      },
+      "calls": [
+        {
+          "function": "study.tasks:worklog.record",
+          "when": {
+            "after": "study.stopwatch:span.close",
+            "on": "kept:subject"
+          },
+          "this": {
+            "from": "kept:subject"
+          },
+          "args": {
+            "work": {
+              "from": "finished",
+              "map": {
+                "started_at": "started_at",
+                "ended_at": "ended_at",
+                "seconds": "elapsed_seconds",
+                "session_id": "id"
+              }
+            },
+            "source": {
+              "from": "value",
+              "value": "stopwatch"
+            }
+          }
+        }
+      ],
+      "keep": [
+        {
+          "attachable": "subject",
+          "on": "target",
+          "from": "source",
+          "map": {
+            "title": "title"
+          }
+        }
+      ],
+      "relation": "reference"
+    },
+    {
+      "id": "tasks>mindmap",
+      "gesture": "attach",
+      "source": {
+        "plugin": "study.tasks",
+        "module": "taskCard"
+      },
+      "target": {
+        "plugin": "study.mindmap",
+        "module": "nodeCard"
+      },
+      "calls": [],
+      "keep": [
+        {
+          "attachable": "tasks",
+          "on": "target",
+          "from": "source",
+          "map": {
+            "title": "title",
+            "status": "status"
+          }
+        }
+      ],
+      "relation": "reference"
+    },
+    {
+      "id": "mindmap>pomodoro",
+      "gesture": "drop",
+      "prefill": true,
+      "source": {
+        "plugin": "study.mindmap",
+        "module": "nodeCard"
+      },
+      "target": {
+        "plugin": "study.pomodoro",
+        "module": "timer"
+      },
+      "calls": [
+        {
+          "function": "study.pomodoro:timer.start",
+          "this": null,
+          "args": {
+            "subject": {
+              "from": "source",
+              "map": {
+                "title": "title"
+              }
+            }
+          }
+        }
+      ],
+      "keep": [
+        {
+          "attachable": "subject",
+          "on": "returns",
+          "from": "source",
+          "map": {
+            "title": "title"
+          }
+        }
+      ],
+      "relation": "reference"
+    },
+    {
+      "id": "mindmap>stopwatch",
+      "gesture": "drop",
+      "source": {
+        "plugin": "study.mindmap",
+        "module": "nodeCard"
+      },
+      "target": {
+        "plugin": "study.stopwatch",
+        "module": "stopwatch"
+      },
+      "calls": [
+        {
+          "function": "study.stopwatch:watch.start",
+          "this": null,
+          "onlyWithoutTargetKey": true
+        }
+      ],
+      "keep": [
+        {
+          "attachable": "subject",
+          "on": "target|returns",
+          "from": "source",
+          "map": {
+            "title": "title"
+          }
+        }
+      ],
+      "relation": "reference"
+    },
+    {
+      "id": "mindmap>stopwatch-span",
+      "gesture": "drop",
+      "source": {
+        "plugin": "study.mindmap",
+        "module": "nodeCard"
+      },
+      "target": {
+        "plugin": "study.stopwatch",
+        "module": "spanRow"
+      },
+      "calls": [],
+      "keep": [
+        {
+          "attachable": "subject",
+          "on": "target",
+          "from": "source",
+          "map": {
+            "title": "title"
+          }
+        }
+      ],
+      "relation": "reference"
+    }
+  ]
+}

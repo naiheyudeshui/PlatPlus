@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/workbench-bundle.schema.json",
+  "title": "Portable library, theme, plugin or unit ZIP manifest",
+  "type": "object",
+  "required": ["format", "scope", "bundleId", "createdAt", "libraryId", "workspaceId", "assets", "files", "dependencies"],
+  "properties": {
+    "format": {"const": "workbench.bundle/v1"},
+    "scope": {"enum": ["library", "theme", "plugin", "unit"]},
+    "bundleId": {"$ref": "file-asset.schema.json#/$defs/assetId"},
+    "libraryId": {"$ref": "file-asset.schema.json#/$defs/assetId"},
+    "createdAt": {"type": "string", "minLength": 20, "maxLength": 50},
+    "workspaceId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "assets": {"type": "array", "maxItems": 100000, "items": {"$ref": "file-asset.schema.json"}},
+    "files": {
+      "type": "array", "maxItems": 100000,
+      "items": {
+        "type": "object", "required": ["path", "sha256", "bytes"], "additionalProperties": false,
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[:\\\\])(?!.*//)(?!.*/$).+$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 0, "maximum": 4294967296}
+        }
+      }
+    },
+    "dependencies": {"type": "array", "maxItems": 10000, "items": {"type": "object"}},
+    "root": {"type": "object", "required": ["key"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 128}}, "additionalProperties": false},
+    "adapter": {"type": "string", "minLength": 1, "maxLength": 120}
+  },
+  "additionalProperties": false
+}

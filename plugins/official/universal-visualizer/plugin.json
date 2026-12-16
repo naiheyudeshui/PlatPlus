@@ -1,0 +1,18 @@
+{
+  "format": "platplus/2",
+  "id": "official.universal-visualizer",
+  "version": "2.0.0",
+  "capabilities": ["files.initialize", "files.read", "files.upload"],
+  "modules": {"view": {}},
+  "views": [
+    {
+      "name": "compact",
+      "when": {
+        "widthBelowPx": 432
+      }
+    },
+    {
+      "name": "standard"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/plugin-manual-v2.schema.json",
+  "title": "Single-source author requirements for platform, plugin and product manuals",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "documentId", "version", "defaultLocale", "entryPageId", "pages", "help", "dependencies"],
+  "properties": {
+    "schema": {"const": "workbench.plugin-manual/v2"},
+    "documentId": {"$ref": "manual-common.schema.json#/$defs/documentId"}, "version": {"$ref": "manual-common.schema.json#/$defs/version"},
+    "defaultLocale": {"$ref": "manual-common.schema.json#/$defs/locale"}, "entryPageId": {"$ref": "manual-common.schema.json#/$defs/id"},
+    "help": {"type": "object", "maxProperties": 1000, "additionalProperties": {"$ref": "manual-index.schema.json#/$defs/localRef"}},
+    "dependencies": {"$ref": "manual-index.schema.json#/properties/dependencies"},
+    "validation": {"$ref": "plugin-manual.schema.json#/properties/validation"},
+    "pages": {"type": "array", "minItems": 1, "maxItems": 5000, "items": {"$ref": "#/$defs/page"}}
+  },
+  "$defs": {
+    "page": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pageId", "source", "locale", "audience", "kind", "sections", "evidence"],
+      "properties": {
+        "pageId": {"$ref": "manual-common.schema.json#/$defs/id"}, "source": {"$ref": "manual-common.schema.json#/$defs/path"},
+        "locale": {"$ref": "manual-common.schema.json#/$defs/locale"}, "audience": {"enum": ["user", "administrator", "developer"]},
+        "kind": {"enum": ["overview", "guide", "reference"]}, "parentId": {"$ref": "manual-common.schema.json#/$defs/id"},
+        "sections": {"type": "object", "maxProperties": 30, "additionalProperties": {"$ref": "manual-common.schema.json#/$defs/id"}},
+        "evidence": {
+          "type": "array", "minItems": 1, "maxItems": 50,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["kind", "path", "status"],
+            "allOf": [
+              {"if": {"properties": {"kind": {"const": "source"}}}, "then": {"properties": {"status": {"const": "inspected"}}}},
+              {"if": {"properties": {"kind": {"enum": ["test", "browser"]}}}, "then": {"properties": {"status": {"enum": ["passed", "not-run"]}}}},
+              {"if": {"properties": {"kind": {"const": "design"}}}, "then": {"properties": {"status": {"const": "specified"}}}}
+            ],
+            "properties": {
+              "kind": {"enum": ["source", "test", "browser", "design"]}, "path": {"$ref": "manual-common.schema.json#/$defs/path"},
+              "symbol": {"type": "string", "maxLength": 200}, "status": {"enum": ["inspected", "passed", "not-run", "specified"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

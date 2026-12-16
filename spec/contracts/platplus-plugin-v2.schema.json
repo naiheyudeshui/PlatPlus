@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.platplus.invalid/contracts/platplus-plugin-v2.schema.json",
+  "title": "PlatPlus plugin manifest (platplus/2)",
+  "description": "A plugin that installs and runs on its own: abstract tables, interaction modules bound to the DOM, functions with this/args, checks. Gestures, table bindings and persistent references belong to the host. See docs/decisions/0016-plugin-model-v2.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "version"],
+  "properties": {
+    "format": {"const": "platplus/2"},
+    "id": {"$ref": "#/$defs/pluginId"},
+    "version": {"type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"},
+    "capabilities": {
+      "description": "Host services this plugin may request. Installation and host approval grant actual access.",
+      "type": "array", "maxItems": 32, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/operationId"}
+    },
+    "additionalSources": {
+      "description": "Allow a host-approved additional set of concrete bindings for direct function calls.",
+      "type": "boolean",
+      "default": false
+    },
+    "tables": {
+      "description": "Abstract tables: the data format only. Which concrete table stores them is the host's table binding.",
+      "type": "object", "maxProperties": 32,
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {"$ref": "#/$defs/table"}
+    },
+    "modules": {
+      "description": "Interaction modules: what a person can read, change and do with one individual (row) of a table, bound to DOM elements with data-pp-module and data-pp-key.",
+      "type": "object", "maxProperties": 32,
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {"$ref": "#/$defs/module"}
+    },
+    "functions": {
+      "description": "The plugin's own skills. this is a row of one of its modules; args are values whose shape, not origin, is declared. A function reads and writes only this plugin's tables.",
+      "type": "object", "maxProperties": 96,
+      "propertyNames": {"$ref": "#/$defs/operationId"},
+      "additionalProperties": {"$ref": "#/$defs/function"}
+    },
+    "checks": {
+      "description": "Python checks run after any write that changes their fields, through any plugin bound to the same concrete table. A verdict is recorded and shown, never blocks (ADR 0011, 0016).",
+      "type": "object", "maxProperties": 32,
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["table", "fields", "function"],
+        "properties": {
+          "table": {"$ref": "#/$defs/name"},
+          "fields": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/fieldName"}},
+          "function": {"$ref": "#/$defs/handler"}
+        }
+      }
+    },
+    "views": {
+      "type": "array", "minItems": 1, "maxItems": 16,
+      "items": {"$ref": "#/$defs/view"}
+    }
+  },
+  "$defs": {
+    "pluginId": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z0-9][a-z0-9-]*)+$", "maxLength": 100},
+    "name": {"type": "string", "pattern": "^[a-z][A-Za-z0-9_]*$", "maxLength": 64},
+    "operationId": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]*(?:\\.[a-z][A-Za-z0-9]*)+$", "maxLength": 100},
+    "fieldName": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "maxLength": 64},
+    "view": {"type": "object", "additionalProperties": false, "required": ["name"], "properties": {"name": {"$ref": "#/$defs/name"}, "when": {"$ref": "#/$defs/paneCondition"}}},
+    "paneCondition": {"type": "object", "additionalProperties": false, "minProperties": 1, "description": "The wb-pane content box in CSS pixels. Min bounds are inclusive; Below bounds are exclusive.", "properties": {"minWidthPx": {"type": "number", "minimum": 0, "maximum": 9007199254740991}, "widthBelowPx": {"type": "number", "exclusiveMinimum": 0, "maximum": 9007199254740991}, "minHeightPx": {"type": "number", "minimum": 0, "maximum": 9007199254740991}, "heightBelowPx": {"type": "number", "exclusiveMinimum": 0, "maximum": 9007199254740991}, "orientation": {"enum": ["portrait", "landscape", "square"]}}},
+    "handler": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*:[A-Za-z_][A-Za-z0-9_]*$", "description": "backend module:function"},
+    "type": {"enum": ["string", "integer", "number", "boolean", "date", "datetime"]},
+    "path": {"type": "string", "description": "table.field, table.* or table:insert|delete of this plugin; a plugin prefix is refused with a clear message.", "pattern": "^(?:[a-z][a-z0-9.-]*:)?[A-Za-z_][A-Za-z0-9_]*(\\.(\\*|[A-Za-z_][A-Za-z0-9_]*)|:(insert|delete))$"},
+    "field": {
+      "type": "object", "additionalProperties": false, "required": ["name", "type"],
+      "properties": {
+        "name": {"$ref": "#/$defs/fieldName"},
+        "type": {"$ref": "#/$defs/type"},
+        "default": {"type": ["string", "number", "boolean", "null"]},
+        "constraints": {
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "properties": {
+            "required": {"type": "boolean"},
+            "minimum": {"type": "number"}, "maximum": {"type": "number"},
+            "minLength": {"type": "integer", "minimum": 0}, "maxLength": {"type": "integer", "minimum": 0},
+            "enum": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": ["string", "number"]}}
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false, "required": ["id", "timing", "events"],
+      "properties": {
+        "id": {"$ref": "#/$defs/name"},
+        "timing": {"enum": ["before", "after"]},
+        "events": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["insert", "update", "delete"]}},
+        "columns": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/fieldName"}},
+        "checks": {
+          "type": "array", "minItems": 1, "maxItems": 32,
+          "items": {"type": "object", "additionalProperties": false, "required": ["when", "message"],
+                    "properties": {"when": {"type": "string", "minLength": 1, "maxLength": 4000},
+                                   "message": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^']*$"}}}
+        },
+        "writes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/path"}},
+        "sql": {
+          "oneOf": [
+            {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 8000}},
+            {"type": "object", "additionalProperties": false, "minProperties": 1,
+             "properties": {"insert": {"type": "array", "items": {"type": "string"}},
+                            "update": {"type": "array", "items": {"type": "string"}},
+                            "delete": {"type": "array", "items": {"type": "string"}}}}
+          ]
+        }
+      }
+    },
+    "table": {
+      "type": "object", "additionalProperties": false, "required": ["fields", "key"],
+      "properties": {
+        "fields": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/field"}},
+        "key": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/fieldName"}},
+        "version": {"type": "object", "additionalProperties": false, "required": ["field", "kind"],
+                    "properties": {"field": {"$ref": "#/$defs/fieldName"}, "kind": {"enum": ["timestamp", "counter"]}}},
+        "parent": {"$ref": "#/$defs/fieldName", "description": "Self reference that makes the table a tree."},
+        "references": {
+          "description": "Foreign keys between this plugin's own tables; they belong to the concrete table once created.",
+          "type": "array", "maxItems": 16,
+          "items": {"type": "object", "additionalProperties": false, "required": ["fields", "table"],
+                    "properties": {"fields": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/fieldName"}},
+                                   "table": {"$ref": "#/$defs/name"},
+                                   "onDelete": {"enum": ["cascade", "set-null", "restrict"]}}}
+        },
+        "guards": {"description": "Refuse unreasonable writes; compiled into this plugin's triggers through its table binding.",
+                   "type": "array", "maxItems": 32, "items": {"allOf": [{"$ref": "#/$defs/rule"}, {"required": ["checks"], "not": {"required": ["sql"]}}]}},
+        "reactions": {"description": "Write-backs inside this plugin's own tables, compiled like guards.",
+                      "type": "array", "maxItems": 16, "items": {"allOf": [{"$ref": "#/$defs/rule"}, {"required": ["sql", "writes"], "not": {"required": ["checks"]}}]}}
+      }
+    },
+    "shape": {
+      "type": "object", "minProperties": 1, "maxProperties": 16,
+      "propertyNames": {"$ref": "#/$defs/fieldName"},
+      "additionalProperties": {"$ref": "#/$defs/type"}
+    },
+    "role": {"enum": ["source", "target"]},
+    "module": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "over": {"$ref": "#/$defs/name"},
+        "read": {"type": "array", "uniqueItems": true, "items": {"anyOf": [{"const": "*"}, {"$ref": "#/$defs/fieldName"}]}},
+        "write": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/fieldName"}},
+        "gestures": {
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "properties": {
+            "drag": {"const": "source"}, "drop": {"const": "target"}, "click": {"const": "source"},
+            "stretch": {"const": "source"},
+            "attach": {"oneOf": [{"$ref": "#/$defs/role"}, {"type": "array", "items": {"$ref": "#/$defs/role"}, "minItems": 1, "uniqueItems": true}]}
+          }
+        },
+        "provides": {"description": "Values a gesture on this module carries (a drop position, a stretched range).", "$ref": "#/$defs/shape"},
+        "attachable": {
+          "type": "object", "maxProperties": 8,
+          "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["shape", "cardinality"],
+            "properties": {
+              "shape": {"$ref": "#/$defs/shape"},
+              "cardinality": {"enum": ["one", "many"]},
+              "exclusive": {"type": "object", "additionalProperties": false, "required": ["along"],
+                            "properties": {"along": {"$ref": "#/$defs/fieldName"}}}
+            }
+          }
+        }
+      }
+    },
+    "arg": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["type"],
+         "properties": {"type": {"$ref": "#/$defs/type"}, "optional": {"type": "boolean"},
+                        "key": {"$ref": "#/$defs/name", "description": "The value is a key of this plugin's table; filled from a dropped or receiving row only when that row's table is bound to the same concrete table."},
+                        "enum": {"type": "array", "minItems": 1, "items": {"type": ["string", "number"]}}}},
+        {"type": "object", "additionalProperties": false, "required": ["shape"],
+         "properties": {"shape": {"$ref": "#/$defs/shape"}, "optional": {"type": "boolean"}}}
+      ]
+    },
+    "function": {
+      "type": "object", "additionalProperties": false, "required": ["handler"],
+      "properties": {
+        "requestsSources": {"type": "boolean", "description": "This function may submit a host-reviewed additional source request."},
+        "savedQueries": {"type": "boolean", "description": "This function can call the host's scoped read-only saved-query service."},
+        "this": {"type": "string", "maxLength": 170, "pattern": "^(?:[a-z][a-z0-9.-]*:)?[a-z][A-Za-z0-9_]*$", "description": "A module of this plugin."},
+        "args": {"type": "object", "maxProperties": 16,
+                 "propertyNames": {"$ref": "#/$defs/fieldName"},
+                 "additionalProperties": {"$ref": "#/$defs/arg"}},
+        "reads": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/path"}},
+        "writes": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/path"}},
+        "returns": {"$ref": "#/$defs/name"},
+        "calls": {"description": "Other functions of this plugin it runs as steps (their chains fire).",
+                  "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/operationId"}},
+        "clock": {"type": "object", "additionalProperties": false, "required": ["due"],
+                  "properties": {"due": {"type": "string", "minLength": 1, "maxLength": 2000,
+                                         "description": "SQL over the this-table row with {field} placeholders: Unix seconds when the row falls due, or NULL."}}},
+        "handler": {"$ref": "#/$defs/handler"}
+      }
+    }
+  }
+}

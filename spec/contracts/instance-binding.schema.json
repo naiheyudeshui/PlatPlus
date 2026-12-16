@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/instance-binding.schema.json",
+  "title": "Instance-scoped dataset input binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "workspaceId",
+    "pluginId",
+    "instanceId",
+    "inputId",
+    "datasetId",
+    "contract",
+    "mapping",
+    "revision"
+  ],
+  "properties": {
+    "schema": {
+      "const": "workbench.instance-binding/v1"
+    },
+    "workspaceId": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "pluginId": {
+      "$ref": "common.schema.json#/$defs/pluginId"
+    },
+    "instanceId": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "inputId": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "datasetId": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "contract": {
+      "$ref": "common.schema.json#/$defs/contract"
+    },
+    "mapping": {
+      "$ref": "common.schema.json#/$defs/mapping"
+    },
+    "parameters": {
+      "$ref": "common.schema.json#/$defs/parameters"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idNormalization": {
+      "enum": [
+        "preserve",
+        "string"
+      ]
+    },
+    "orphans": {
+      "enum": [
+        "reject",
+        "root"
+      ]
+    },
+    "allowEmpty": {
+      "type": "boolean"
+    }
+  }
+}

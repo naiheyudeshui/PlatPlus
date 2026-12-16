@@ -1,0 +1,11 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "plugin:study.review",
+  "version": "1.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "review",
+  "pages": [{"pageId":"review","source":"docs/review.md","locale":"zh-CN","audience":"user","kind":"guide","sections":{},
+             "evidence":[{"kind":"source","path":"web/main.mjs","symbol":"mount","status":"inspected"}]}],
+  "help": {"cardItem":{"pageId":"review"}, "review.due":{"pageId":"review"}, "review.rate":{"pageId":"review"}},
+  "dependencies": []
+}

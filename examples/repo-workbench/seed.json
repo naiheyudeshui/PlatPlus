@@ -1,0 +1,89 @@
+{
+  "schema": "platplus.repository-bundle/v1",
+  "plugins": {
+    "study.mindmap": {
+      "nodes": [
+        {
+          "id": "demo-source",
+          "parent_id": null,
+          "sort_order": 1,
+          "title": "会议记录",
+          "content_md": "周会决定：先把仓库的开发和验收入口写清楚。",
+          "item_type": "topic",
+          "status": "active",
+          "source_ref": "",
+          "created_at": "2026-12-15 09:00:00",
+          "updated_at": "2026-12-15T09:00:00.000"
+        },
+        {
+          "id": "demo-source-followup",
+          "parent_id": "demo-source",
+          "sort_order": 1,
+          "title": "把验收步骤补到仓库",
+          "content_md": "检查仓库说明、需求和测试能否互相找到。",
+          "item_type": "topic",
+          "status": "active",
+          "source_ref": "",
+          "created_at": "2026-12-15 09:01:00",
+          "updated_at": "2026-12-15T09:01:00.000"
+        }
+      ]
+    },
+    "study.requirements": {
+      "trees": [
+        {
+          "id": "demo-requirements",
+          "title": "样例项目 · 需求讨论",
+          "content_md": "打开「[待定] Q-DEMO-002」了解如何回复。打开「[已回收] Q-DEMO-001」查看一轮讨论怎样进入正式需求。"
+        }
+      ],
+      "nodes": [
+        {
+          "req_id": "REQ-DEMO-001",
+          "tree_id": "demo-requirements",
+          "parent_id": null,
+          "title": "[待验证] REQ-DEMO-001 统一仓库入口",
+          "content_md": "```yaml\nreq_id: REQ-DEMO-001\nnode_type: FEATURE\nstatus: IMPLEMENTED\nparent: null\nacceptance:\n  - 能从界面核对这项验收结果。\n```\n\n从 README 能找到需求、开发指南及验收命令。\n\n## 已回收的问题\n\n### Q-DEMO-001\n\n验收说明应提供可直接运行的命令。\n",
+          "revision": 1
+        },
+        {
+          "req_id": "REQ-DEMO-002",
+          "tree_id": "demo-requirements",
+          "parent_id": "REQ-DEMO-001",
+          "title": "[待定] REQ-DEMO-002 追踪验收步骤的来源",
+          "content_md": "```yaml\nreq_id: REQ-DEMO-002\nnode_type: FEATURE\nstatus: OPEN\nparent: REQ-DEMO-001\nacceptance:\n  - 能从界面核对这项验收结果。\n```\n\n将导图节点「把验收步骤补到仓库」拖到这条需求，随后刷新页面，检查来源是否仍在。",
+          "revision": 1
+        },
+        {
+          "req_id": "Q-DEMO-001",
+          "tree_id": "demo-requirements",
+          "parent_id": "REQ-DEMO-001",
+          "title": "[已回收] Q-DEMO-001 验收说明里是否要写明怎么启动示例？",
+          "content_md": "```yaml\nreq_id: Q-DEMO-001\nnode_type: QUESTION\nstatus: CLOSED\nparent: REQ-DEMO-001\ndiscussion_format: rounds/v1\ndisposition: absorbed\ntarget_req: REQ-DEMO-001\n```\n\n## 第 1 轮\n\n### 本轮问题\n\n验收说明里是否要写明怎么启动示例？\n\n### 用户回复\n\n要。先给能直接运行的命令。\n\n### Agent 回复\n\n按这个决定补充启动命令。\n\n## 结论\n\n验收说明应提供可直接运行的命令。\n",
+          "revision": 1
+        },
+        {
+          "req_id": "Q-DEMO-002",
+          "tree_id": "demo-requirements",
+          "parent_id": "REQ-DEMO-002",
+          "title": "[待定] Q-DEMO-002 刷新之后，需求里的来源应该显示原来关联时的标题，还是显示最新标题？",
+          "content_md": "```yaml\nreq_id: Q-DEMO-002\nnode_type: QUESTION\nstatus: OPEN\nparent: REQ-DEMO-002\ndiscussion_format: rounds/v1\ndisposition: ''\ntarget_req: ''\n```\n\n## 第 1 轮\n\n### 本轮问题\n\n刷新之后，需求里的来源应该显示原来关联时的标题，还是显示最新标题？\n\n### 用户回复\n\n\n\n### Agent 回复\n\n\n",
+          "revision": 1
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "interaction": {
+      "enabled": true
+    }
+  },
+  "references": [
+    {
+      "requirementId": "REQ-DEMO-001",
+      "nodeId": "demo-source",
+      "state": "ok",
+      "createdAt": "2026-12-15T09:02:00.000Z"
+    }
+  ]
+}

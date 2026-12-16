@@ -1,0 +1,58 @@
+// Generated inventory for the component lab. It is metadata only; no business
+// data is loaded while browsing or trying a component.
+const consumers = {
+  "wb.editor-expansion": ["study.node-tree", "official.bug-feedback", "study.table-grid", "ops.table-grid"],
+  "wb.expandable-toolbar": ["workbench.pane-actions", "study.schedule", "study.node-tree"],
+  "wb.sortable-list": ["workbench.dock-bars", "study.schedule", "study.table-catalog"],
+  "wb.mermaid-renderer": ["study.node-tree", "official.mermaid-designer"],
+  "wb.mermaid-designer": ["official.mermaid-designer"],
+  "wb.document-workspace": ["study.node-tree", "official.universal-visualizer"],
+  "wb.table-catalog": ["study.table-catalog", "ops.table-catalog"],
+  "wb.table-grid": ["study.table-grid", "ops.table-grid"],
+  "wb.metrics-panel": ["study.metrics", "ops.metrics"],
+  "wb.table-print-panel": ["official.table-print"],
+  "wb.universal-visualizer": ["official.universal-visualizer"],
+  "wb.plan-toolbar": ["study.node-tree", "study.review-table"],
+  "wb.plan-card-list": ["study.node-tree", "study.review-table"],
+  "wb.study-review-table": ["study.review-table"],
+  "wb.study-tree-workspace": ["study.node-tree"],
+  "wb.study-timers": ["study.pomodoro", "study.stopwatch"],
+};
+
+export const componentInventory = [
+  ["wb.editor-expansion", "ui", "editorExpansion.mjs", "native", "editor"],
+  ["wb.mermaid-renderer", "visualization", "mermaidRenderer.mjs", "native", "document"],
+  ["wb.mermaid-designer", "visualization", "mermaidDesigner.mjs", "native", "document"],
+  ["wb.mermaid-bridge", "interaction", "mermaidBridge.mjs", "native", "document"],
+  ["wb.markdown-document-editor", "ui", "markdownDocumentEditor.mjs", "native", "document"],
+  ["wb.document-workspace", "ui", "documentWorkspace.mjs", "native", "workspace"],
+  ["wb.action-menu", "ui", "actionMenu.mjs", "native", "interaction"],
+  ["wb.action-surfaces", "ui", "actionSurfaces.css", "native", "visual"],
+  ["wb.application-launcher", "ui", "applicationLauncher.mjs?v=20261119-dock10", "native", "launcher"],
+  ["wb.dialog", "interaction", "dialogs.mjs", "native", "dialog"],
+  ["wb.drag-feedback", "interaction", "dragFeedback.mjs", "native", "drag"],
+  ["wb.expandable-toolbar", "ui", "expandableToolbar.mjs", "native", "toolbar"],
+  ["wb.metrics-panel", "visualization", "metricsPanel.mjs", "adapter", "metrics"],
+  ["wb.plan-card-list", "interaction", "planCardList.mjs", "native", "list"],
+  ["wb.plan-toolbar", "ui", "planToolbar.mjs", "native", "toolbar"],
+  ["wb.responsive-action-group", "ui", "responsiveActionGroup.mjs", "native", "responsive"],
+  ["wb.sortable-list", "interaction", "sortableList.mjs", "native", "list"],
+  ["wb.table-catalog", "visualization", "tableCatalog.mjs", "native", "table"],
+  ["wb.table-grid", "visualization", "tableGrid.mjs", "native", "table"],
+  ["wb.table-print-panel", "platform", "tablePrintPanel.mjs", "native", "print"],
+  ["wb.table-surface", "visualization", "tableSurface.mjs", "native", "table"],
+  ["wb.universal-visualizer", "visualization", "universalVisualizerPanel.mjs", "native", "document"],
+  ["wb.lifecycle-trace", "diagnostic", "lifecycleTrace.mjs", "native", "diagnostics"],
+  ["wb.component-runtime", "platform", "componentRuntime.mjs", "native", "lifecycle"],
+  ["wb.component-registry", "platform", "componentRegistry.mjs", "native", "registry"],
+  ["wb.study-review-table", "adapter", "../../../../study-kb/web/studySqlReview.mjs", "pending", "review"],
+  ["wb.study-tree-workspace", "adapter", "../../../../study-kb/web/studyTreeWorkspace.mjs", "pending", "tree"],
+  ["wb.study-timers", "adapter", "../../../../study-kb/web/studyTimers.mjs", "pending", "timer"],
+].map(([id, kind, entry, compatibility, demo]) => ({
+  id, version: "1.0.0", kind, entry, owner: entry.startsWith("../../") ? "study-kb" : "3dworkbench",
+  capabilities: ["mount", "refresh", "resize", "dispose"], compatibility, demo,
+  consumers: consumers[id] || ["official.component-lab"],
+  distribution: { mode: "runtime", sourceId: entry.startsWith("../../") ? "study-kb" : "3dworkbench", version: "1.0.0" },
+}));
+
+export function inventoryById(id) { return componentInventory.find(item => item.id === id) || null; }

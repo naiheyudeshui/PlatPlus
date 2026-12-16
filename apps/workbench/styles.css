@@ -1,0 +1,99 @@
+body { margin:0; min-width:280px; height:var(--wb-viewport-dynamic-height,100dvh); display:flex; flex-direction:column; background:var(--page); color:var(--text); font-family:system-ui,sans-serif; }
+.app-shell { display:flex; flex-direction:column; flex:1; min-height:0; width:100%; }
+.app-shell.wb-docked-shell #workspace.wb-workbench { width:auto; margin:0; border:0; border-radius:0; }
+#workbench-loading { position:fixed; inset:0; display:grid; place-items:center; margin:0; padding:1rem; color:var(--text-muted); }
+.wb-workbench-status { position:absolute; inset:auto 12px 12px auto; z-index:60; max-width:min(34rem, calc(100% - 24px)); margin:0; padding:8px 12px; border-radius:8px; background:var(--panel); color:var(--text); box-shadow:var(--shadow); }
+.wb-workbench-status:empty { display:none; }
+.wb-empty-pane { padding:30px; }
+.wb-page-pins { display:flex; align-items:center; gap:2px; }
+.wb-page-template-heading { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+.wb-page-template-heading h2 { margin:0; font-size:18px; }
+.wb-page-template-heading button, .wb-page-template-actions button { padding:7px 10px; border:1px solid var(--border); border-radius:7px; background:var(--input); color:var(--text); }
+.wb-page-template-actions { display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap; }
+.wb-page-template-actions label { display:grid; flex:1 1 220px; gap:5px; font-size:12px; color:var(--text-muted); }
+.wb-page-template-actions input { width:100%; box-sizing:border-box; min-width:120px; padding:7px 10px; border:1px solid var(--border); border-radius:7px; background:var(--input); color:var(--text); }
+.wb-page-pin { display:grid; place-items:center; width:32px; height:32px; padding:0; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--text); }
+.wb-page-pin:hover { background:var(--accent-soft); border-color:var(--accent); }
+.wb-language-dialog[open], .wb-feedback-dialog[open] { display:grid; gap:10px; min-width:260px; padding:18px; border:1px solid var(--border); border-radius:12px; background:var(--panel); color:var(--text); }
+.wb-language-dialog button, .wb-feedback-dialog button, .wb-feedback-dialog input, .wb-feedback-dialog textarea { font:inherit; padding:8px 10px; border:1px solid var(--border); border-radius:7px; background:var(--input); color:var(--text); }
+.wb-feedback-dialog textarea { min-height:100px; resize:vertical; }
+.wb-system-panel { display:grid; align-content:start; gap:12px; padding:16px; }
+.wb-system-panel h2 { margin:0; font-size:1.125rem; }
+.wb-system-panel textarea { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:7px; background:var(--input); color:var(--text); font:inherit; resize:vertical; }
+.wb-system-panel button[type=submit] { justify-self:start; }
+.wb-feedback-dialog .wb-system-panel { padding:0; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+#workspace { flex:1; min-height:240px; min-width:0; width:calc(100% - 40px); box-sizing:border-box; margin:0 20px; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+
+.demo-help-dialog { width:min(460px,calc(100vw - 40px)); box-sizing:border-box; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:24px; }
+.demo-help-dialog::backdrop { background:rgba(0,0,0,.45); }
+.demo-help-dialog h2 { margin:0 0 16px; font-size:20px; }
+.demo-help-dialog p { line-height:1.8; white-space:pre-wrap; }
+.demo-help-dialog small { display:block; margin-bottom:20px; color:var(--text-muted); overflow-wrap:anywhere; }
+[data-help-drop] { outline:2px solid var(--accent); outline-offset:2px; }
+.wb-plugin-instance:has(.wb-handbook) { display:flex; flex-direction:column; }
+.wb-plugin-instance:has(.wb-handbook) > .workbench-pane-content { display:flex; flex:1 1 0; min-height:0; }
+.wb-handbook { display:grid; grid-template-columns:minmax(8rem, 25%) minmax(0, 1fr); flex:1; min-width:0; min-height:0; }
+.wb-handbook nav, .wb-handbook-reading { min-width:0; overflow:auto; padding:clamp(.5rem, 2vw, 1.25rem); }
+.wb-handbook nav { border-inline-end:1px solid var(--border); }
+.wb-handbook nav h3 { font-size:.88rem; margin:1.1rem 0 .4rem; }
+.wb-handbook nav ul { list-style:none; padding:0; margin:0; }
+.wb-handbook nav li ul { padding-inline-start:.65rem; }
+.wb-handbook nav button { display:block; text-align:start; width:100%; border:0; border-radius:.4rem; background:transparent; color:inherit; padding:.35rem .5rem; }
+.wb-handbook nav button:hover, .wb-handbook nav [aria-current] { background:color-mix(in srgb, var(--accent) 18%, transparent); }
+.wb-handbook article { overflow-wrap:anywhere; }
+.wb-handbook-dialog { width:min(68rem, 94vw); height:min(46rem, 90vh); box-sizing:border-box; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:12px; }
+.wb-handbook-dialog[open] { display:flex; flex-direction:column; }
+.wb-handbook-dialog > button { align-self:end; }
+.wb-handbook-dialog::backdrop { background:rgba(0,0,0,.45); }
+[data-interaction-drop] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.productivity-panel { width: 100%; min-width: 0; }
+/* Panes whose plugin lays out by its own measured height fill the pane. */
+.wb-plugin-instance:has(.study-calendar-panel) { display:flex; flex-direction:column; }
+.wb-plugin-instance:has(.study-calendar-panel) > .workbench-pane-content { display:flex; flex-direction:column; flex:1 1 0; min-height:0; }
+.wb-plugin-instance:has(.wb-metrics-panel) { display:flex; flex-direction:column; }
+.wb-plugin-instance:has(.wb-metrics-panel) > .workbench-pane-content { display:flex; flex-direction:column; flex:1 1 0; min-height:0; }
+.wb-plugin-instance:has(.study-tree-workspace.is-browsing-tree) > .workbench-pane-content {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.wb-connection-panel { width:min(620px,calc(100vw - 40px)); max-height:calc(100vh - 80px); box-sizing:border-box; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:24px; }
+.wb-connection-panel::backdrop { background:rgba(0,0,0,.45); }
+.wb-connection-panel h2 { margin:0 0 8px; font-size:20px; }
+.wb-connection-list { display:grid; gap:12px; margin:16px 0; }
+.wb-connection { border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+.wb-connection h3 { margin:0 0 4px; font-size:16px; }
+.wb-connection p { margin:4px 0; line-height:1.6; overflow-wrap:anywhere; }
+.wb-connection-status { color:var(--text-muted); }
+.wb-connection[data-status="pending"] .wb-connection-status, .wb-connection[data-status="stale"] .wb-connection-status { color:var(--accent, #b45309); font-weight:600; }
+.wb-connection-effects { font-size:13px; color:var(--text-muted); }
+.wb-connection-actions { display:flex; gap:8px; margin-top:8px; }
+.wb-access-request { display:grid; gap:10px; justify-items:start; }
+.wb-access-request > label { width:100%; display:grid; grid-template-columns:8em minmax(0,1fr); align-items:center; gap:8px; }
+.wb-access-request :is(select, input) { min-width:0; }
+.wb-access-columns { display:flex; flex-wrap:wrap; gap:4px 12px; border:1px solid var(--border); border-radius:6px; min-width:0; }
+.wb-access-columns label { display:inline-flex; align-items:center; gap:4px; overflow-wrap:anywhere; }
+
+/* Trigger panel: user triggers (ADR 0013). */
+.trigger-panel-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.trigger-editor { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--canvas); }
+.trigger-editor textarea { width: 100%; box-sizing: border-box; font: 12px/1.45 Consolas, monospace; resize: vertical; }
+.trigger-editor-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.trigger-preview { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 0; font-size: 12px; }
+.trigger-preview dt { color: var(--text-muted); }
+.trigger-preview dd { margin: 0; overflow-wrap: anywhere; }
+.trigger-card-scope { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trigger-card-remove { justify-self: start; }
+
+/* Notices of every plugin's rules and locks (ADR 0015). */
+.pp-notices { position: fixed; right: 14px; bottom: 34px; z-index: 60; display: grid; gap: 8px; width: min(360px, calc(100vw - 28px)); pointer-events: none; }
+.pp-notice { position: relative; display: grid; gap: 4px; padding: 10px 34px 10px 12px; border: 1px solid var(--border, #cbd5e1); border-left: 4px solid #64748b; border-radius: 8px; background: var(--canvas, #fff); color: var(--text, #172033); box-shadow: 0 6px 22px rgba(15, 23, 42, .16); pointer-events: auto; font-size: 12px; }
+.pp-notice[data-level="warning"] { border-left-color: #c58a12; }
+.pp-notice[data-level="error"] { border-left-color: #c2410c; }
+.pp-notice[data-level="lock"] { border-left-color: #7c3aed; }
+.pp-notice strong { font-size: 12px; }
+.pp-notice p { margin: 0; overflow-wrap: anywhere; }
+.pp-notice small { color: var(--text-muted, #64748b); }
+.pp-notice-close { position: absolute; top: 4px; right: 4px; min-width: 0; padding: 2px 7px; border: 0; background: transparent; font-size: 15px; line-height: 1; cursor: pointer; }

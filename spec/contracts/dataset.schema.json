@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/dataset.schema.json",
+  "title": "Workspace-owned dataset metadata without credentials",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "workspaceId",
+    "datasetId",
+    "connectionRef",
+    "source",
+    "revision"
+  ],
+  "properties": {
+    "schema": {
+      "const": "workbench.dataset/v1"
+    },
+    "workspaceId": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "datasetId": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "connectionRef": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "name"],
+          "properties": {
+            "kind": {"enum": ["table", "view"]},
+            "name": {"type": "string", "minLength": 1, "maxLength": 255},
+            "columns": {"type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 255}}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "sql", "parameters"],
+          "properties": {
+            "kind": {"const": "sql"},
+            "sql": {"type": "string", "minLength": 1, "maxLength": 100000},
+            "parameters": {"$ref": "common.schema.json#/$defs/parameters"}
+          }
+        }
+      ]
+    },
+    "parameterSchema": {
+      "type": "object"
+    },
+    "parameters": {
+      "$ref": "common.schema.json#/$defs/parameters"
+    },
+    "owner": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "access": {
+      "enum": [
+        "private",
+        "workspace"
+      ]
+    },
+    "contract": {
+      "$ref": "common.schema.json#/$defs/contract"
+    }
+  }
+}

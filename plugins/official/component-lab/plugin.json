@@ -1,0 +1,8 @@
+{
+  "format": "platplus/2",
+  "id": "official.component-lab",
+  "version": "2.0.0",
+  "views": [
+    {"name": "default"}
+  ]
+}

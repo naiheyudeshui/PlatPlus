@@ -1,0 +1,32 @@
+{
+  "format": "platplus/2",
+  "id": "fx.timer",
+  "version": "1.0.0",
+  "tables": {
+    "runs": {
+      "fields": [
+        {"name": "id", "type": "string"},
+        {"name": "label", "type": "string"},
+        {"name": "planned", "type": "integer"},
+        {"name": "status", "type": "string", "default": "running", "constraints": {"enum": ["running", "done"]}},
+        {"name": "elapsed", "type": "integer", "default": 0},
+        {"name": "started_at", "type": "integer"},
+        {"name": "ended_at", "type": "integer"}
+      ],
+      "key": ["id"]
+    }
+  },
+  "modules": {
+    "clock": {"over": "runs", "read": ["*"], "gestures": {"drop": "target", "click": "source"},
+              "attachable": {"subject": {"shape": {"title": "string"}, "cardinality": "one"}}}
+  },
+  "functions": {
+    "run.start": {"args": {"subject": {"shape": {"title": "string", "planned": "integer"}, "optional": true}},
+                  "writes": ["runs:insert"], "returns": "runs", "handler": "timer:start"},
+    "run.finish": {"this": "clock", "args": {"due": {"type": "integer", "optional": true}}, "reads": ["runs.*"],
+                   "writes": ["runs.status", "runs.elapsed", "runs.ended_at"], "returns": "runs",
+                   "clock": {"due": "CASE WHEN {status}='running' AND {planned} IS NOT NULL THEN {started_at}+{planned} END"},
+                   "handler": "timer:finish"},
+    "run.list": {"reads": ["runs.*"], "handler": "timer:listing"}
+  }
+}

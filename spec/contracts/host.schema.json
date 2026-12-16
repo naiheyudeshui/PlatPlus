@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/host/v1",
+  "title": "3dworkbench host API contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "objects", "capabilities"],
+  "properties": {
+    "schema": {"const": "rsim.workbench/schema/v1"},
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": {"type": "boolean"},
+      "properties": {
+        "views": {"type": "boolean"},
+        "metrics": {"type": "boolean"},
+        "plugins": {"type": "boolean"},
+        "sqlite_triggers": {"type": "boolean"},
+        "records_readonly": {"type": "boolean"}
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/object"}
+    }
+  },
+  "$defs": {
+    "object": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["kind", "name", "label", "sql", "columns"],
+      "properties": {
+        "kind": {"enum": ["table", "view"]},
+        "name": {"type": "string", "minLength": 1},
+        "label": {"type": "string"},
+        "description": {"type": "string"},
+        "sql": {"type": "string"},
+        "primary_key": {"type": "array", "items": {"type": "string"}},
+        "can_create": {"type": "boolean"},
+        "can_edit": {"type": "boolean"},
+        "can_delete": {"type": "boolean"},
+        "columns": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/column"}
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "type": {"type": "string"},
+        "category": {"type": "string"},
+        "primary_key": {"type": "boolean"},
+        "editable": {"type": "boolean"},
+        "hidden": {"type": "boolean"},
+        "foreign_key": {"type": "object"},
+        "writeback": {"type": "object"}
+      }
+    }
+  }
+}

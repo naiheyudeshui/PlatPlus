@@ -1,0 +1,9 @@
+# Text files are stored and checked out with LF on every platform, so recorded
+# source hashes (third_party/source-lock.json) do not depend on core.autocrlf.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.sqlite binary

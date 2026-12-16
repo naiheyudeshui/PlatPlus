@@ -1,0 +1,24 @@
+{
+  "format": "platplus/2",
+  "id": "fx.tree",
+  "version": "1.0.0",
+  "tables": {
+    "spans": {
+      "fields": [
+        {"name": "id", "type": "string"},
+        {"name": "parent_id", "type": "string"},
+        {"name": "label", "type": "string"}
+      ],
+      "key": ["id"],
+      "parent": "parent_id"
+    }
+  },
+  "modules": {
+    "span": {"over": "spans", "read": ["*"], "gestures": {"drop": "target"},
+             "attachable": {"subject": {"shape": {"title": "string"}, "cardinality": "one", "exclusive": {"along": "parent_id"}}}}
+  },
+  "functions": {
+    "span.add": {"args": {"id": {"type": "string"}, "parent_id": {"type": "string", "optional": true}},
+                 "writes": ["spans:insert"], "returns": "spans", "handler": "tree:add"}
+  }
+}

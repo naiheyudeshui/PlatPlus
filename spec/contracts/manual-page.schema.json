@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/manual-page.schema.json",
+  "title": "Passive manual reading tree; never arbitrary HTML or executable callbacks",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "documentId", "pageId", "locale", "title", "nodes"],
+  "properties": {
+    "schema": {"const": "workbench.manual-page/v1"},
+    "documentId": {"$ref": "manual-common.schema.json#/$defs/documentId"},
+    "pageId": {"$ref": "manual-common.schema.json#/$defs/id"},
+    "locale": {"$ref": "manual-common.schema.json#/$defs/locale"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 500},
+    "nodes": {"$ref": "#/$defs/children"}
+  },
+  "$defs": {
+    "children": {"type": "array", "maxItems": 20000, "items": {"$ref": "#/$defs/node"}},
+    "node": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "text"],
+          "properties": {"type": {"const": "text"}, "text": {"type": "string", "maxLength": 1000000}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "tag", "children"],
+          "properties": {
+            "type": {"const": "element"},
+            "tag": {"enum": ["p", "ul", "ol", "li", "blockquote", "table", "thead", "tbody", "tr", "th", "td", "strong", "em", "code", "br", "hr"]},
+            "children": {"$ref": "#/$defs/children"}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "level", "id", "children"],
+          "properties": {
+            "type": {"const": "heading"}, "level": {"type": "integer", "minimum": 1, "maximum": 6},
+            "id": {"$ref": "manual-common.schema.json#/$defs/id"}, "children": {"$ref": "#/$defs/children"}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "text"],
+          "properties": {"type": {"const": "codeBlock"}, "text": {"type": "string", "maxLength": 1000000}, "language": {"type": "string", "pattern": "^[A-Za-z0-9_+-]{1,40}$"}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "children", "target"],
+          "properties": {"type": {"const": "link"}, "children": {"$ref": "#/$defs/children"}, "target": {"$ref": "#/$defs/linkTarget"}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "path", "alt"],
+          "properties": {"type": {"const": "image"}, "path": {"$ref": "manual-common.schema.json#/$defs/path"}, "alt": {"type": "string", "maxLength": 1000}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "severity", "title", "children"],
+          "properties": {"type": {"const": "admonition"}, "severity": {"enum": ["info", "warning", "error"]}, "title": {"type": "string", "maxLength": 500}, "children": {"$ref": "#/$defs/children"}}
+        }
+      ]
+    },
+    "linkTarget": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind", "ref"], "properties": {"kind": {"const": "document"}, "ref": {"$ref": "manual-common.schema.json#/$defs/docRef"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "path"], "properties": {"kind": {"const": "resource"}, "path": {"$ref": "manual-common.schema.json#/$defs/path"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "url"], "properties": {"kind": {"const": "external"}, "url": {"type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 2048}}}
+      ]
+    }
+  }
+}

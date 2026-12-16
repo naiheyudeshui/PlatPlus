@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/plugin-package.schema.json",
+  "title": "Installable trusted browser plugin package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "api",
+    "entry",
+    "capabilities",
+    "contributes"
+  ],
+  "dependentRequired": {"iconPresentation": ["icon"]},
+  "properties": {
+    "iconPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "template",
+            "original",
+            "layered"
+          ]
+        },
+        "accent": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\:%?#])(?!.*//).+\\.(?:svg|png|webp)$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "layered"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "accent"
+            ],
+            "properties": {
+              "accent": {}
+            }
+          },
+          "else": {
+            "properties": {
+              "accent": false
+            }
+          }
+        }
+      ]
+    },
+    "schema": {
+      "const": "workbench.plugin/v2"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/pluginId"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "icon": {
+      "$ref": "common.schema.json#/$defs/path"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host"
+      ],
+      "properties": {
+        "host": {
+          "$ref": "common.schema.json#/$defs/versionRange"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "browser",
+        "runtime"
+      ],
+      "properties": {
+        "browser": {
+          "$ref": "common.schema.json#/$defs/path"
+        },
+        "runtime": {
+          "const": "trusted-dom"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requires",
+        "optional"
+      ],
+      "properties": {
+        "requires": {
+          "$ref": "common.schema.json#/$defs/capabilityMap"
+        },
+        "optional": {
+          "$ref": "common.schema.json#/$defs/capabilityMap"
+        }
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targets",
+        "integrations",
+        "presentations"
+      ],
+      "properties": {
+        "agent": {
+          "$ref": "agent-contributions.schema.json"
+        },
+        "launcher": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "zh": {"type": "string", "minLength": 1, "pattern": "\\S"},
+                "en": {"type": "string", "minLength": 1, "pattern": "\\S"}
+              }
+            },
+            "defaultPinned": {"type": "boolean"},
+            "searchTerms": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            }
+          }
+        },
+        "unitTypes": {
+          "$ref": "plugin-unit-types.schema.json"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "target.schema.json"
+          },
+          "uniqueItems": true
+        },
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "capability",
+              "version",
+              "targets"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/token"
+              },
+              "capability": {
+                "$ref": "common.schema.json#/$defs/token"
+              },
+              "version": {
+                "$ref": "common.schema.json#/$defs/versionRange"
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/token"
+                },
+                "uniqueItems": true
+              },
+              "resource": {
+                "$ref": "common.schema.json#/$defs/path"
+              },
+              "provider": {
+                "$ref": "common.schema.json#/$defs/token"
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "resource"
+                ],
+                "properties": {
+                  "resource": {
+                    "$ref": "common.schema.json#/$defs/path"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "provider"
+                ],
+                "properties": {
+                  "provider": {
+                    "$ref": "common.schema.json#/$defs/token"
+                  }
+                }
+              }
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "capability": {
+                      "const": "host.help"
+                    }
+                  },
+                  "required": [
+                    "capability"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "options": {
+                      "$ref": "capability.schema.json#/$defs/helpOptions"
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "capability": {
+                      "const": "host.i18n"
+                    }
+                  },
+                  "required": [
+                    "capability"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "options": {
+                      "$ref": "capability.schema.json#/$defs/i18nOptions"
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "capability": {
+                      "const": "host.theme"
+                    }
+                  },
+                  "required": [
+                    "capability"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "options": {
+                      "$ref": "capability.schema.json#/$defs/themeOptions"
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "capability": {
+                      "const": "host.print"
+                    }
+                  },
+                  "required": [
+                    "capability"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "options": {
+                      "$ref": "capability.schema.json#/$defs/printOptions"
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ]
+                }
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "contract",
+              "required"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/token"
+              },
+              "contract": {
+                "$ref": "common.schema.json#/$defs/contract"
+              },
+              "required": {
+                "type": "boolean"
+              }
+            }
+          },
+          "uniqueItems": true
+        },
+        "configuration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema"
+          ],
+          "properties": {
+            "schema": {
+              "$ref": "common.schema.json#/$defs/path"
+            },
+            "uiSchema": {
+              "$ref": "common.schema.json#/$defs/path"
+            },
+            "defaults": {
+              "type": "object"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "presentations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "mode"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/token"
+              },
+              "mode": {
+                "$ref": "common.schema.json#/$defs/token"
+              },
+              "default": {
+                "type": "boolean"
+              },
+              "when": {
+                "$ref": "common.schema.json#/$defs/paneCondition"
+              },
+              "priority": {
+                "type": "integer"
+              }
+            }
+          },
+          "contains": {
+            "type": "object",
+            "required": [
+              "default"
+            ],
+            "properties": {
+              "default": {
+                "const": true
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "uniqueItems": true
+    }
+  }
+}

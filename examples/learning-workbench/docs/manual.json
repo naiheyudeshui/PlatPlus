@@ -1,0 +1,26 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "product:learning-workbench",
+  "version": "1.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "learning",
+  "pages": [
+    {
+      "pageId": "learning",
+      "source": "docs/learning.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "overview",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "app.json",
+          "status": "specified"
+        }
+      ]
+    }
+  ],
+  "help": {},
+  "dependencies": []
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/capability.schema.json",
+  "title": "Trusted host capability descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "methods",
+    "permissionPolicy",
+    "lifecycle"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "methods": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/token"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestSchema",
+          "resultSchema"
+        ],
+        "properties": {
+          "requestSchema": {
+            "type": "object"
+          },
+          "resultSchema": {
+            "type": "object"
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600000
+          },
+          "permission": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "permissionPolicy": {
+      "enum": [
+        "none",
+        "own-instance",
+        "bound-inputs",
+        "administrator"
+      ]
+    },
+    "lifecycle": {
+      "enum": [
+        "host",
+        "workspace",
+        "instance"
+      ]
+    }
+  },
+  "$defs": {
+    "helpOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "rules": {
+          "$ref": "common.schema.json#/$defs/path"
+        }
+      }
+    },
+    "i18nOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultLocale"
+      ],
+      "properties": {
+        "defaultLocale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+        },
+        "fallbackLocale": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+        }
+      }
+    },
+    "themeOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tokens"
+      ],
+      "properties": {
+        "tokens": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/token"
+          }
+        }
+      }
+    },
+    "printOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format"
+      ],
+      "properties": {
+        "format": {
+          "const": "print.document/v1"
+        }
+      }
+    }
+  }
+}

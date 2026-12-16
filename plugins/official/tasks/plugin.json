@@ -1,0 +1,1699 @@
+{
+ "format": "platplus/2",
+ "id": "study.tasks",
+ "version": "4.0.0",
+ "tables": {
+  "tasks": {
+   "fields": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "constraints": {
+      "required": true,
+      "minLength": 1,
+      "maxLength": 200
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "",
+     "constraints": {
+      "maxLength": 4000
+     }
+    },
+    {
+     "name": "item_kind",
+     "type": "string",
+     "default": "task",
+     "constraints": {
+      "enum": [
+       "task",
+       "review_block"
+      ]
+     }
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "default": "needs_action",
+     "constraints": {
+      "enum": [
+       "needs_action",
+       "in_progress",
+       "completed",
+       "cancelled"
+      ]
+     }
+    },
+    {
+     "name": "importance",
+     "type": "number",
+     "default": 0,
+     "constraints": {
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    {
+     "name": "priority",
+     "type": "number",
+     "default": 0,
+     "constraints": {
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    {
+     "name": "category_id",
+     "type": "string"
+    },
+    {
+     "name": "parent_id",
+     "type": "string"
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "default": 0
+    },
+    {
+     "name": "all_day",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "start_at",
+     "type": "string"
+    },
+    {
+     "name": "duration_min",
+     "type": "integer",
+     "constraints": {
+      "minimum": 1,
+      "maximum": 10080
+     }
+    },
+    {
+     "name": "plan_end",
+     "type": "string"
+    },
+    {
+     "name": "due_at",
+     "type": "string"
+    },
+    {
+     "name": "rrule",
+     "type": "string",
+     "default": ""
+    },
+    {
+     "name": "repeat_from",
+     "type": "string",
+     "default": "schedule",
+     "constraints": {
+      "enum": [
+       "schedule",
+       "completion"
+      ]
+     }
+    },
+    {
+     "name": "scope_ref",
+     "type": "string",
+     "default": ""
+    },
+    {
+     "name": "actual_first_at",
+     "type": "string"
+    },
+    {
+     "name": "actual_last_at",
+     "type": "string"
+    },
+    {
+     "name": "actual_seconds",
+     "type": "integer",
+     "default": 0,
+     "constraints": {
+      "minimum": 0
+     }
+    },
+    {
+     "name": "completed_at",
+     "type": "string"
+    },
+    {
+     "name": "archived_at",
+     "type": "string"
+    },
+    {
+     "name": "created_at",
+     "type": "string"
+    },
+    {
+     "name": "updated_at",
+     "type": "datetime"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "parent": "parent_id",
+   "version": {
+    "field": "updated_at",
+    "kind": "timestamp"
+   },
+   "references": [
+    {
+     "fields": [
+      "category_id"
+     ],
+     "table": "categories",
+     "onDelete": "set-null"
+    },
+    {
+     "fields": [
+      "parent_id"
+     ],
+     "table": "tasks",
+     "onDelete": "restrict"
+    }
+   ],
+   "guards": [
+    {
+     "id": "timeFormat",
+     "timing": "before",
+     "events": [
+      "insert",
+      "update"
+     ],
+     "columns": [
+      "start_at",
+      "plan_end"
+     ],
+     "checks": [
+      {
+       "when": "NEW.{start_at} IS NOT NULL AND (length(NEW.{start_at}) NOT IN (10,16) OR strftime(CASE WHEN instr(NEW.{start_at},'T')>0 THEN '%Y-%m-%dT%H:%M' ELSE '%Y-%m-%d' END,julianday(NEW.{start_at})) IS NOT NEW.{start_at})",
+       "message": "无效的计划开始日期时间"
+      },
+      {
+       "when": "NEW.{plan_end} IS NOT NULL AND (length(NEW.{plan_end})<>16 OR strftime('%Y-%m-%dT%H:%M',julianday(NEW.{plan_end})) IS NOT NEW.{plan_end})",
+       "message": "无效的计划结束日期时间"
+      }
+     ]
+    },
+    {
+     "id": "structureInsert",
+     "timing": "before",
+     "events": [
+      "insert"
+     ],
+     "checks": [
+      {
+       "when": "NEW.{parent_id} IS NOT NULL AND (NEW.{rrule}<>'' OR EXISTS(SELECT 1 FROM {tasks} WHERE {id}=NEW.{parent_id} AND {rrule}<>''))",
+       "message": "重复任务不能参与子任务组合"
+      }
+     ]
+    },
+    {
+     "id": "structureUpdate",
+     "timing": "before",
+     "events": [
+      "update"
+     ],
+     "columns": [
+      "parent_id",
+      "rrule"
+     ],
+     "checks": [
+      {
+       "when": "NEW.{parent_id} IS NOT NULL AND EXISTS(SELECT 1 FROM {tasks} WHERE {id}=NEW.{parent_id} AND {rrule}<>'')",
+       "message": "重复任务不能作为父任务"
+      },
+      {
+       "when": "NEW.{rrule}<>'' AND (NEW.{parent_id} IS NOT NULL OR EXISTS(SELECT 1 FROM {tasks} WHERE {parent_id}=NEW.{id}) OR EXISTS(SELECT 1 FROM {dependencies} WHERE {dependencies.predecessor_id}=NEW.{id} OR {dependencies.successor_id}=NEW.{id}))",
+       "message": "重复任务不能参与组合或依赖"
+      }
+     ]
+    },
+    {
+     "id": "planOnInsert",
+     "timing": "after",
+     "events": [
+      "insert"
+     ],
+     "checks": [
+      {
+       "when": "NEW.{plan_end} IS NOT NULL AND instr(NEW.{plan_end},'T')=0",
+       "message": "预计结束必须是定时时间"
+      },
+      {
+       "when": "NEW.{start_at} IS NOT NULL AND instr(NEW.{start_at},'T')=0 AND NEW.{plan_end} IS NOT NULL",
+       "message": "全天任务不设置预计结束"
+      },
+      {
+       "when": "NEW.{plan_end} IS NOT NULL AND NEW.{start_at} IS NULL AND NEW.{duration_min} IS NULL",
+       "message": "预计结束需要开始或用时"
+      },
+      {
+       "when": "NEW.{start_at} IS NOT NULL AND instr(NEW.{start_at},'T')>0 AND NEW.{plan_end} IS NOT NULL AND (julianday(NEW.{plan_end})<=julianday(NEW.{start_at}) OR julianday(NEW.{plan_end}) IS NULL OR julianday(NEW.{start_at}) IS NULL)",
+       "message": "计划结束必须晚于开始"
+      },
+      {
+       "when": "NEW.{start_at} IS NOT NULL AND NEW.{plan_end} IS NOT NULL AND NEW.{duration_min} IS NOT NULL AND abs((julianday(NEW.{plan_end})-julianday(NEW.{start_at}))*1440-NEW.{duration_min})>0.0001",
+       "message": "计划开始、用时和结束不一致"
+      }
+     ]
+    },
+    {
+     "id": "planOnUpdate",
+     "timing": "after",
+     "events": [
+      "update"
+     ],
+     "columns": [
+      "start_at",
+      "duration_min",
+      "plan_end"
+     ],
+     "checks": [
+      {
+       "when": "NEW.{plan_end} IS NOT NULL AND (instr(NEW.{plan_end},'T')=0 OR julianday(NEW.{plan_end}) IS NULL)",
+       "message": "预计结束必须是有效定时时间"
+      },
+      {
+       "when": "NEW.{plan_end} IS NOT OLD.{plan_end} AND NEW.{plan_end} IS NOT NULL AND (NEW.{start_at} IS NULL OR instr(NEW.{start_at},'T')=0)",
+       "message": "修改结束需要定时开始"
+      },
+      {
+       "when": "NEW.{plan_end} IS NOT OLD.{plan_end} AND NEW.{duration_min} IS NOT OLD.{duration_min} AND NEW.{plan_end} IS NOT NULL AND (NEW.{duration_min} IS NULL OR abs((julianday(NEW.{plan_end})-julianday(NEW.{start_at}))*1440-NEW.{duration_min})>0.0001)",
+       "message": "计划开始、用时和结束不一致"
+      },
+      {
+       "when": "NEW.{plan_end} IS NOT OLD.{plan_end} AND NEW.{plan_end} IS NOT NULL AND julianday(NEW.{plan_end})<=julianday(NEW.{start_at})",
+       "message": "计划结束必须晚于开始"
+      }
+     ]
+    },
+    {
+     "id": "preserveHistory",
+     "timing": "before",
+     "events": [
+      "delete"
+     ],
+     "checks": [
+      {
+       "when": "EXISTS(SELECT 1 FROM {worklog} WHERE {worklog.task_id}=OLD.{id})",
+       "message": "已有执行记录，请归档任务"
+      }
+     ]
+    },
+    {
+     "id": "noCycle",
+     "timing": "before",
+     "events": [
+      "update"
+     ],
+     "columns": [
+      "parent_id"
+     ],
+     "checks": [
+      {
+       "when": "NEW.{parent_id} IS NOT NULL AND (NEW.{parent_id}=NEW.{id} OR EXISTS(WITH RECURSIVE up(k) AS (SELECT {parent_id} FROM {tasks} WHERE {id}=NEW.{parent_id} UNION SELECT t.{parent_id} FROM {tasks} t JOIN up ON t.{id}=up.k) SELECT 1 FROM up WHERE k=NEW.{id}))",
+       "message": "父子关系不能形成环"
+      }
+     ]
+    }
+   ],
+   "reactions": [
+    {
+     "id": "derivePlanOnInsert",
+     "timing": "after",
+     "events": [
+      "insert"
+     ],
+     "writes": [
+      "tasks.start_at",
+      "tasks.duration_min",
+      "tasks.plan_end",
+      "tasks.all_day"
+     ],
+     "sql": [
+      "UPDATE {tasks} SET {start_at}=CASE WHEN NEW.{start_at} IS NULL AND NEW.{plan_end} IS NOT NULL AND NEW.{duration_min} IS NOT NULL THEN strftime('%Y-%m-%dT%H:%M',NEW.{plan_end},'-'||NEW.{duration_min}||' minutes') ELSE NEW.{start_at} END, {duration_min}=CASE WHEN NEW.{duration_min} IS NULL AND NEW.{plan_end} IS NOT NULL AND NEW.{start_at} IS NOT NULL THEN CAST(round((julianday(NEW.{plan_end})-julianday(NEW.{start_at}))*1440) AS INTEGER) ELSE NEW.{duration_min} END, {plan_end}=CASE WHEN NEW.{plan_end} IS NULL AND instr(NEW.{start_at},'T')>0 AND NEW.{duration_min} IS NOT NULL THEN strftime('%Y-%m-%dT%H:%M',NEW.{start_at},'+'||NEW.{duration_min}||' minutes') ELSE NEW.{plan_end} END, {all_day}=CASE WHEN NEW.{start_at} IS NULL AND NEW.{plan_end} IS NOT NULL AND NEW.{duration_min} IS NOT NULL THEN 0 ELSE NEW.{all_day} END WHERE {id}=NEW.{id}"
+     ]
+    },
+    {
+     "id": "derivePlanOnUpdate",
+     "timing": "after",
+     "events": [
+      "update"
+     ],
+     "columns": [
+      "start_at",
+      "duration_min",
+      "plan_end"
+     ],
+     "writes": [
+      "tasks.duration_min",
+      "tasks.plan_end"
+     ],
+     "sql": [
+      "UPDATE {tasks} SET {duration_min}=CASE WHEN NEW.{start_at} IS NULL OR instr(NEW.{start_at},'T')=0 THEN NEW.{duration_min} WHEN NEW.{plan_end} IS NOT OLD.{plan_end} AND NEW.{duration_min} IS OLD.{duration_min} THEN CASE WHEN NEW.{plan_end} IS NULL THEN NULL ELSE CAST(round((julianday(NEW.{plan_end})-julianday(NEW.{start_at}))*1440) AS INTEGER) END ELSE NEW.{duration_min} END, {plan_end}=CASE WHEN NEW.{plan_end} IS NOT OLD.{plan_end} THEN NEW.{plan_end} WHEN instr(NEW.{start_at},'T')>0 AND NEW.{duration_min} IS NOT NULL THEN strftime('%Y-%m-%dT%H:%M',NEW.{start_at},'+'||NEW.{duration_min}||' minutes') ELSE NULL END WHERE {id}=NEW.{id}"
+     ]
+    }
+   ]
+  },
+  "categories": {
+   "fields": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "constraints": {
+      "required": true,
+      "minLength": 1,
+      "maxLength": 100
+     }
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "default": "#4f7cac",
+     "constraints": {
+      "maxLength": 32
+     }
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "default": "active",
+     "constraints": {
+      "enum": [
+       "active",
+       "archived"
+      ]
+     }
+    },
+    {
+     "name": "created_at",
+     "type": "string"
+    },
+    {
+     "name": "updated_at",
+     "type": "string"
+    }
+   ],
+   "key": [
+    "id"
+   ]
+  },
+  "tags": {
+   "fields": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "constraints": {
+      "required": true,
+      "minLength": 1,
+      "maxLength": 100
+     }
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "default": "#4f7cac",
+     "constraints": {
+      "maxLength": 32
+     }
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "default": "active",
+     "constraints": {
+      "enum": [
+       "active",
+       "archived"
+      ]
+     }
+    },
+    {
+     "name": "sort_order",
+     "type": "number",
+     "default": 0
+    },
+    {
+     "name": "created_at",
+     "type": "string"
+    },
+    {
+     "name": "updated_at",
+     "type": "string"
+    }
+   ],
+   "key": [
+    "id"
+   ]
+  },
+  "taskTags": {
+   "fields": [
+    {
+     "name": "task_id",
+     "type": "string"
+    },
+    {
+     "name": "tag_id",
+     "type": "string"
+    }
+   ],
+   "key": [
+    "task_id",
+    "tag_id"
+   ],
+   "references": [
+    {
+     "fields": [
+      "task_id"
+     ],
+     "table": "tasks",
+     "onDelete": "cascade"
+    },
+    {
+     "fields": [
+      "tag_id"
+     ],
+     "table": "tags",
+     "onDelete": "restrict"
+    }
+   ]
+  },
+  "dependencies": {
+   "fields": [
+    {
+     "name": "predecessor_id",
+     "type": "string"
+    },
+    {
+     "name": "successor_id",
+     "type": "string"
+    },
+    {
+     "name": "kind",
+     "type": "string",
+     "default": "FS",
+     "constraints": {
+      "enum": [
+       "FS",
+       "SS",
+       "FF",
+       "SF"
+      ]
+     }
+    },
+    {
+     "name": "lag_min",
+     "type": "integer",
+     "default": 0,
+     "constraints": {
+      "minimum": 0
+     }
+    },
+    {
+     "name": "created_at",
+     "type": "string"
+    }
+   ],
+   "key": [
+    "predecessor_id",
+    "successor_id"
+   ],
+   "references": [
+    {
+     "fields": [
+      "predecessor_id"
+     ],
+     "table": "tasks",
+     "onDelete": "cascade"
+    },
+    {
+     "fields": [
+      "successor_id"
+     ],
+     "table": "tasks",
+     "onDelete": "cascade"
+    }
+   ],
+   "guards": [
+    {
+     "id": "noRecurringTasks",
+     "timing": "before",
+     "events": [
+      "insert",
+      "update"
+     ],
+     "checks": [
+      {
+       "when": "EXISTS(SELECT 1 FROM {tasks} WHERE {tasks.id} IN (NEW.{predecessor_id},NEW.{successor_id}) AND {tasks.rrule}<>'')",
+       "message": "重复任务不能参与依赖"
+      }
+     ]
+    },
+    {
+     "id": "notSelf",
+     "timing": "before",
+     "events": [
+      "insert",
+      "update"
+     ],
+     "checks": [
+      {
+       "when": "NEW.{predecessor_id}=NEW.{successor_id}",
+       "message": "任务不能依赖自己"
+      }
+     ]
+    }
+   ]
+  },
+  "occurrences": {
+   "fields": [
+    {
+     "name": "item_id",
+     "type": "string"
+    },
+    {
+     "name": "original_at",
+     "type": "string"
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "constraints": {
+      "required": true,
+      "enum": [
+       "completed",
+       "skipped",
+       "moved"
+      ]
+     }
+    },
+    {
+     "name": "moved_to",
+     "type": "string"
+    },
+    {
+     "name": "done_at",
+     "type": "string"
+    }
+   ],
+   "key": [
+    "item_id",
+    "original_at"
+   ],
+   "references": [
+    {
+     "fields": [
+      "item_id"
+     ],
+     "table": "tasks",
+     "onDelete": "cascade"
+    }
+   ]
+  },
+  "worklog": {
+   "fields": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "task_id",
+     "type": "string",
+     "constraints": {
+      "required": true
+     }
+    },
+    {
+     "name": "occurrence_key",
+     "type": "string",
+     "default": ""
+    },
+    {
+     "name": "source",
+     "type": "string",
+     "default": "manual",
+     "constraints": {
+      "enum": [
+       "manual",
+       "pomodoro",
+       "stopwatch"
+      ]
+     }
+    },
+    {
+     "name": "session_id",
+     "type": "string"
+    },
+    {
+     "name": "started_at",
+     "type": "string",
+     "constraints": {
+      "required": true
+     }
+    },
+    {
+     "name": "ended_at",
+     "type": "string",
+     "constraints": {
+      "required": true
+     }
+    },
+    {
+     "name": "seconds",
+     "type": "integer",
+     "constraints": {
+      "required": true,
+      "minimum": 0
+     }
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "default": "",
+     "constraints": {
+      "maxLength": 4000
+     }
+    },
+    {
+     "name": "edited",
+     "type": "integer",
+     "default": 0
+    },
+    {
+     "name": "created_at",
+     "type": "string"
+    },
+    {
+     "name": "updated_at",
+     "type": "string"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "references": [
+    {
+     "fields": [
+      "task_id"
+     ],
+     "table": "tasks",
+     "onDelete": "restrict"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "rollup",
+     "timing": "after",
+     "events": [
+      "insert",
+      "update",
+      "delete"
+     ],
+     "writes": [
+      "tasks.actual_first_at",
+      "tasks.actual_last_at",
+      "tasks.actual_seconds"
+     ],
+     "sql": {
+      "insert": [
+       "UPDATE {tasks} SET {tasks.actual_first_at}=(SELECT min({started_at}) FROM {worklog} WHERE {task_id}=NEW.{task_id}), {tasks.actual_last_at}=(SELECT max({ended_at}) FROM {worklog} WHERE {task_id}=NEW.{task_id}), {tasks.actual_seconds}=coalesce((SELECT sum({seconds}) FROM {worklog} WHERE {task_id}=NEW.{task_id}),0) WHERE {tasks.id}=NEW.{task_id}"
+      ],
+      "update": [
+       "UPDATE {tasks} SET {tasks.actual_first_at}=(SELECT min({started_at}) FROM {worklog} WHERE {task_id}={tasks}.{tasks.id}), {tasks.actual_last_at}=(SELECT max({ended_at}) FROM {worklog} WHERE {task_id}={tasks}.{tasks.id}), {tasks.actual_seconds}=coalesce((SELECT sum({seconds}) FROM {worklog} WHERE {task_id}={tasks}.{tasks.id}),0) WHERE {tasks.id} IN (OLD.{task_id},NEW.{task_id})"
+      ],
+      "delete": [
+       "UPDATE {tasks} SET {tasks.actual_first_at}=(SELECT min({started_at}) FROM {worklog} WHERE {task_id}=OLD.{task_id}), {tasks.actual_last_at}=(SELECT max({ended_at}) FROM {worklog} WHERE {task_id}=OLD.{task_id}), {tasks.actual_seconds}=coalesce((SELECT sum({seconds}) FROM {worklog} WHERE {task_id}=OLD.{task_id}),0) WHERE {tasks.id}=OLD.{task_id}"
+      ]
+     }
+    }
+   ]
+  },
+  "dictionaryOrder": {
+   "fields": [
+    {
+     "name": "kind",
+     "type": "string",
+     "constraints": {
+      "enum": [
+       "category",
+       "tag"
+      ]
+     }
+    },
+    {
+     "name": "item_id",
+     "type": "string"
+    },
+    {
+     "name": "sort_order",
+     "type": "integer",
+     "default": 0
+    }
+   ],
+   "key": [
+    "kind",
+    "item_id"
+   ]
+  }
+ },
+ "modules": {
+  "taskCard": {
+   "over": "tasks",
+   "read": [
+    "id",
+    "title",
+    "note",
+    "item_kind",
+    "status",
+    "importance",
+    "priority",
+    "category_id",
+    "parent_id",
+    "sort_order",
+    "all_day",
+    "start_at",
+    "duration_min",
+    "plan_end",
+    "due_at",
+    "rrule",
+    "actual_seconds",
+    "archived_at",
+    "completed_at",
+    "updated_at"
+   ],
+   "gestures": {
+    "drag": "source",
+    "drop": "target",
+    "click": "source",
+    "attach": [
+     "source",
+     "target"
+    ]
+   },
+   "provides": {
+    "placement": "string"
+   }
+  },
+  "taskEditor": {
+   "over": "tasks",
+   "read": [
+    "*"
+   ],
+   "write": [
+    "title",
+    "note",
+    "item_kind",
+    "importance",
+    "priority",
+    "category_id",
+    "all_day",
+    "start_at",
+    "duration_min",
+    "plan_end",
+    "due_at",
+    "rrule",
+    "repeat_from",
+    "scope_ref"
+   ]
+  },
+  "categoryChip": {
+   "over": "categories",
+   "read": [
+    "id",
+    "name",
+    "color",
+    "status"
+   ],
+   "gestures": {
+    "drag": "source",
+    "drop": "target",
+    "attach": "source",
+    "click": "source"
+   }
+  },
+  "tagChip": {
+   "over": "tags",
+   "read": [
+    "id",
+    "name",
+    "color",
+    "status"
+   ],
+   "gestures": {
+    "drag": "source",
+    "drop": "target",
+    "attach": "source",
+    "click": "source"
+   }
+  },
+  "worklogPanel": {
+   "over": "worklog",
+   "read": [
+    "*"
+   ],
+   "write": [
+    "started_at",
+    "ended_at",
+    "seconds",
+    "note"
+   ]
+  }
+ },
+ "functions": {
+  "task.list": {
+   "args": {
+    "archived": {
+     "type": "boolean",
+     "optional": true
+    },
+    "status": {
+     "type": "string",
+     "optional": true
+    },
+    "include_closed": {
+     "type": "boolean",
+     "optional": true
+    },
+    "category_id": {
+     "type": "string",
+     "optional": true
+    },
+    "parent_id": {
+     "type": "string",
+     "optional": true
+    },
+    "tag_id": {
+     "type": "string",
+     "optional": true
+    },
+    "quadrant": {
+     "type": "string",
+     "optional": true
+    },
+    "search": {
+     "type": "string",
+     "optional": true
+    },
+    "time": {
+     "type": "string",
+     "optional": true
+    },
+    "from": {
+     "type": "date",
+     "optional": true
+    },
+    "to": {
+     "type": "date",
+     "optional": true
+    },
+    "calendar": {
+     "type": "boolean",
+     "optional": true
+    },
+    "with_ancestors": {
+     "type": "boolean",
+     "optional": true
+    },
+    "today": {
+     "type": "date",
+     "optional": true
+    },
+    "limit": {
+     "type": "integer",
+     "optional": true
+    },
+    "offset": {
+     "type": "integer",
+     "optional": true
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "handler": "tasks:listing"
+  },
+  "task.get": {
+   "this": "taskCard",
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "handler": "tasks:detail"
+  },
+  "task.create": {
+   "args": {
+    "values": {
+     "shape": {
+      "title": "string",
+      "note": "string",
+      "item_kind": "string",
+      "importance": "number",
+      "priority": "number",
+      "category_id": "string",
+      "all_day": "boolean",
+      "start_at": "string",
+      "duration_min": "integer",
+      "plan_end": "string",
+      "due_at": "string",
+      "rrule": "string",
+      "repeat_from": "string",
+      "scope_ref": "string"
+     }
+    },
+    "parent_id": {
+     "type": "string",
+     "optional": true,
+     "key": "tasks"
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks:insert"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:create"
+  },
+  "task.update": {
+   "this": "taskEditor",
+   "args": {
+    "values": {
+     "shape": {
+      "title": "string",
+      "note": "string",
+      "item_kind": "string",
+      "importance": "number",
+      "priority": "number",
+      "category_id": "string",
+      "all_day": "boolean",
+      "start_at": "string",
+      "duration_min": "integer",
+      "plan_end": "string",
+      "due_at": "string",
+      "rrule": "string",
+      "repeat_from": "string",
+      "scope_ref": "string"
+     }
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.title",
+    "tasks.note",
+    "tasks.item_kind",
+    "tasks.importance",
+    "tasks.priority",
+    "tasks.category_id",
+    "tasks.all_day",
+    "tasks.start_at",
+    "tasks.duration_min",
+    "tasks.plan_end",
+    "tasks.due_at",
+    "tasks.rrule",
+    "tasks.repeat_from",
+    "tasks.scope_ref",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:update"
+  },
+  "task.setStatus": {
+   "this": "taskCard",
+   "args": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "needs_action",
+      "in_progress",
+      "completed",
+      "cancelled"
+     ]
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.status",
+    "tasks.completed_at",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:set_status"
+  },
+  "task.setQuadrant": {
+   "this": "taskCard",
+   "args": {
+    "importance": {
+     "type": "number",
+     "optional": true
+    },
+    "priority": {
+     "type": "number",
+     "optional": true
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.importance",
+    "tasks.priority",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:set_quadrant"
+  },
+  "task.assignCategory": {
+   "this": "taskCard",
+   "args": {
+    "category_id": {
+     "type": "string",
+     "optional": true,
+     "key": "categories"
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.category_id",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:assign_category"
+  },
+  "task.archive": {
+   "this": "taskCard",
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.archived_at",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:archive"
+  },
+  "task.restore": {
+   "this": "taskCard",
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.archived_at",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:restore"
+  },
+  "task.delete": {
+   "this": "taskCard",
+   "args": {
+    "mode": {
+     "type": "string",
+     "optional": true,
+     "enum": [
+      "promote",
+      "subtree"
+     ]
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*",
+    "worklog.task_id"
+   ],
+   "writes": [
+    "tasks:delete",
+    "occurrences:delete",
+    "tasks.parent_id",
+    "tasks.sort_order",
+    "tasks.updated_at"
+   ],
+   "handler": "tasks:delete"
+  },
+  "task.reparent": {
+   "this": "taskCard",
+   "args": {
+    "parent_id": {
+     "type": "string",
+     "optional": true
+    },
+    "sort_order": {
+     "type": "number",
+     "optional": true
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.parent_id",
+    "tasks.sort_order",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:reparent"
+  },
+  "task.reorder": {
+   "this": "taskCard",
+   "args": {
+    "anchor_id": {
+     "type": "string",
+     "key": "tasks"
+    },
+    "placement": {
+     "type": "string",
+     "enum": [
+      "before",
+      "after",
+      "inside"
+     ]
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "tasks.parent_id",
+    "tasks.sort_order",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:reorder"
+  },
+  "task.addTag": {
+   "this": "taskCard",
+   "args": {
+    "tag_id": {
+     "type": "string",
+     "key": "tags"
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "taskTags:insert",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:add_tag"
+  },
+  "task.removeTag": {
+   "this": "taskCard",
+   "args": {
+    "tag_id": {
+     "type": "string"
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "taskTags:delete",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:remove_tag"
+  },
+  "task.addDependency": {
+   "this": "taskCard",
+   "args": {
+    "successor_id": {
+     "type": "string"
+    },
+    "lag_min": {
+     "type": "integer",
+     "optional": true
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "dependencies:insert",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:add_dependency"
+  },
+  "task.removeDependency": {
+   "this": "taskCard",
+   "args": {
+    "successor_id": {
+     "type": "string"
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "dependencies:delete",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "tasks:remove_dependency"
+  },
+  "occurrence.finish": {
+   "this": "taskCard",
+   "args": {
+    "occurrence_key": {
+     "type": "string",
+     "optional": true
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "completed",
+      "skipped"
+     ]
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "occurrences:insert",
+    "occurrences.status",
+    "occurrences.moved_to",
+    "occurrences.done_at",
+    "tasks.status",
+    "tasks.completed_at",
+    "tasks.start_at",
+    "tasks.plan_end",
+    "tasks.due_at",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "occurrences:finish"
+  },
+  "occurrence.reopen": {
+   "this": "taskCard",
+   "args": {
+    "occurrence_key": {
+     "type": "string",
+     "optional": true
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "occurrences:delete",
+    "occurrences.status",
+    "occurrences.done_at",
+    "tasks.status",
+    "tasks.completed_at",
+    "tasks.start_at",
+    "tasks.plan_end",
+    "tasks.due_at",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "occurrences:reopen"
+  },
+  "occurrence.move": {
+   "this": "taskCard",
+   "args": {
+    "occurrence_key": {
+     "type": "string"
+    },
+    "start_at": {
+     "type": "string"
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "categories.*",
+    "tags.*",
+    "taskTags.*",
+    "dependencies.*",
+    "occurrences.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "occurrences:insert",
+    "occurrences:delete",
+    "occurrences.status",
+    "occurrences.moved_to",
+    "occurrences.done_at",
+    "tasks.start_at",
+    "tasks.plan_end",
+    "tasks.due_at",
+    "tasks.updated_at"
+   ],
+   "returns": "tasks",
+   "handler": "occurrences:move"
+  },
+  "category.save": {
+   "args": {
+    "id": {
+     "type": "string",
+     "optional": true,
+     "key": "categories"
+    },
+    "name": {
+     "type": "string"
+    },
+    "color": {
+     "type": "string",
+     "optional": true
+    }
+   },
+   "reads": [
+    "categories.*"
+   ],
+   "writes": [
+    "categories:insert",
+    "categories.name",
+    "categories.color",
+    "categories.updated_at"
+   ],
+   "returns": "categories",
+   "handler": "dictionary:save_category"
+  },
+  "category.archive": {
+   "this": "categoryChip",
+   "reads": [
+    "categories.*"
+   ],
+   "writes": [
+    "categories.status",
+    "categories.updated_at"
+   ],
+   "returns": "categories",
+   "handler": "dictionary:archive_category"
+  },
+  "category.reorder": {
+   "this": "categoryChip",
+   "args": {
+    "before_id": {
+     "type": "string",
+     "optional": true,
+     "key": "categories"
+    }
+   },
+   "reads": [
+    "categories.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "dictionaryOrder:insert",
+    "dictionaryOrder.sort_order"
+   ],
+   "handler": "dictionary:reorder_category"
+  },
+  "tag.save": {
+   "args": {
+    "id": {
+     "type": "string",
+     "optional": true,
+     "key": "tags"
+    },
+    "name": {
+     "type": "string"
+    },
+    "color": {
+     "type": "string",
+     "optional": true
+    }
+   },
+   "reads": [
+    "tags.*"
+   ],
+   "writes": [
+    "tags:insert",
+    "tags.name",
+    "tags.color",
+    "tags.updated_at"
+   ],
+   "returns": "tags",
+   "handler": "dictionary:save_tag"
+  },
+  "tag.archive": {
+   "this": "tagChip",
+   "reads": [
+    "tags.*"
+   ],
+   "writes": [
+    "tags.status",
+    "tags.updated_at"
+   ],
+   "returns": "tags",
+   "handler": "dictionary:archive_tag"
+  },
+  "tag.reorder": {
+   "this": "tagChip",
+   "args": {
+    "before_id": {
+     "type": "string",
+     "optional": true,
+     "key": "tags"
+    }
+   },
+   "reads": [
+    "tags.*",
+    "dictionaryOrder.*"
+   ],
+   "writes": [
+    "dictionaryOrder:insert",
+    "dictionaryOrder.sort_order"
+   ],
+   "handler": "dictionary:reorder_tag"
+  },
+  "worklog.list": {
+   "this": "taskCard",
+   "reads": [
+    "tasks.*",
+    "worklog.*"
+   ],
+   "handler": "worklog:listing"
+  },
+  "worklog.record": {
+   "this": "taskCard",
+   "args": {
+    "work": {
+     "shape": {
+      "started_at": "string",
+      "ended_at": "string",
+      "seconds": "integer",
+      "note": "string",
+      "occurrence_key": "string",
+      "session_id": "string"
+     }
+    },
+    "source": {
+     "type": "string",
+     "optional": true,
+     "enum": [
+      "manual",
+      "pomodoro",
+      "stopwatch"
+     ]
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "worklog.*"
+   ],
+   "writes": [
+    "worklog:insert",
+    "tasks.updated_at"
+   ],
+   "returns": "worklog",
+   "handler": "worklog:record"
+  },
+  "worklog.update": {
+   "this": "worklogPanel",
+   "args": {
+    "values": {
+     "shape": {
+      "started_at": "string",
+      "ended_at": "string",
+      "seconds": "integer",
+      "note": "string"
+     }
+    }
+   },
+   "reads": [
+    "tasks.*",
+    "worklog.*"
+   ],
+   "writes": [
+    "worklog.started_at",
+    "worklog.ended_at",
+    "worklog.seconds",
+    "worklog.note",
+    "worklog.edited",
+    "worklog.updated_at"
+   ],
+   "returns": "worklog",
+   "handler": "worklog:update"
+  },
+  "worklog.delete": {
+   "this": "worklogPanel",
+   "reads": [
+    "tasks.*",
+    "worklog.*"
+   ],
+   "writes": [
+    "worklog:delete"
+   ],
+   "handler": "worklog:delete"
+  }
+ },
+ "checks": {
+  "plan": {
+   "table": "tasks",
+   "fields": [
+    "start_at",
+    "due_at",
+    "duration_min"
+   ],
+   "function": "tasks_plan:verdict"
+  }
+ },
+ "views": [
+  {
+   "name": "compact",
+   "when": {
+    "widthBelowPx": 576
+   }
+  },
+  {
+   "name": "full"
+  }
+ ]
+}

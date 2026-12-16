@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.platplus.invalid/contracts/repository-bundle-v1.schema.json",
+  "title": "Repository workbench data exchange",
+  "description": "A scoped exchange of requirement trees, mind map nodes and their evidence links. Field names refer to abstract tables. The destination host owns bindings and executable declarations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "plugins", "configuration", "references"],
+  "properties": {
+    "schema": {"const": "platplus.repository-bundle/v1"},
+    "plugins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study.mindmap", "study.requirements"],
+      "properties": {
+        "study.mindmap": {
+          "type": "object", "additionalProperties": false, "required": ["nodes"],
+          "properties": {"nodes": {"$ref": "#/$defs/rows"}}
+        },
+        "study.requirements": {
+          "type": "object", "additionalProperties": false, "required": ["trees", "nodes"],
+          "properties": {"trees": {"$ref": "#/$defs/rows"}, "nodes": {"$ref": "#/$defs/rows"}}
+        }
+      }
+    },
+    "configuration": {
+      "type": "object", "additionalProperties": false, "required": ["interaction"],
+      "properties": {
+        "interaction": {
+          "type": "object", "additionalProperties": false, "required": ["enabled"],
+          "properties": {"enabled": {"type": "boolean"}}
+        },
+        "interactions": {
+          "type": "array", "maxItems": 100,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "enabled", "definition"],
+            "properties": {
+              "id": {"$ref": "#/$defs/key"},
+              "enabled": {"type": "boolean"},
+              "definition": {"type": "object"}
+            }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array", "maxItems": 5000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["requirementId", "nodeId", "state"],
+        "properties": {
+          "requirementId": {"$ref": "#/$defs/key"}, "nodeId": {"$ref": "#/$defs/key"},
+          "state": {"enum": ["ok", "deleted"]},
+          "createdAt": {"$ref": "#/$defs/timestamp"},
+          "orphanedAt": {"$ref": "#/$defs/timestamp"}
+        },
+        "if": {"properties": {"state": {"const": "ok"}}},
+        "then": {"not": {"required": ["orphanedAt"]}}
+      }
+    }
+  },
+  "$defs": {
+    "rows": {"type": "array", "maxItems": 5000, "items": {"type": "object"}},
+    "key": {"type": "string", "minLength": 1, "maxLength": 500},
+    "timestamp": {"type": "string", "minLength": 10, "maxLength": 40}
+  }
+}

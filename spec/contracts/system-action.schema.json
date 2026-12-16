@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/system-action.schema.json",
+  "title": "System tool request intent, not authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "requestId",
+    "capability",
+    "method",
+    "target"
+  ],
+  "properties": {
+    "schema": {
+      "const": "workbench.system-action/v1"
+    },
+    "requestId": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "capability": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "method": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/targetRef"
+    },
+    "options": {
+      "type": "object"
+    },
+    "traceId": {
+      "$ref": "common.schema.json#/$defs/token"
+    }
+  }
+}

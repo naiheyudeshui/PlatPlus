@@ -1,0 +1,311 @@
+{
+  "format": "platplus/2",
+  "id": "study.calendar",
+  "version": "3.0.0",
+  "tables": {
+    "events": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "constraints": {
+            "required": true,
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "name": "all_day",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "start_at",
+          "type": "string"
+        },
+        {
+          "name": "duration_min",
+          "type": "integer",
+          "constraints": {
+            "minimum": 1,
+            "maximum": 10080
+          }
+        },
+        {
+          "name": "plan_end",
+          "type": "string"
+        },
+        {
+          "name": "archived_at",
+          "type": "string"
+        },
+        {
+          "name": "created_at",
+          "type": "string"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime"
+        }
+      ],
+      "key": [
+        "id"
+      ],
+      "version": {
+        "field": "updated_at",
+        "kind": "timestamp"
+      },
+      "guards": [
+        {
+          "id": "startFormat",
+          "timing": "before",
+          "events": [
+            "insert",
+            "update"
+          ],
+          "checks": [
+            {
+              "when": "NEW.{start_at} IS NOT NULL AND (length(NEW.{start_at}) NOT IN (10,16) OR strftime(CASE WHEN length(NEW.{start_at})=16 THEN '%Y-%m-%dT%H:%M' ELSE '%Y-%m-%d' END,julianday(NEW.{start_at})) IS NOT NEW.{start_at})",
+              "message": "开始时间使用 YYYY-MM-DD 或 YYYY-MM-DDTHH:MM"
+            }
+          ]
+        },
+        {
+          "id": "allDayNoEnd",
+          "timing": "before",
+          "events": [
+            "insert",
+            "update"
+          ],
+          "checks": [
+            {
+              "when": "NEW.{plan_end} IS NOT NULL AND (NEW.{start_at} IS NULL OR length(NEW.{start_at})<>16)",
+              "message": "全天或未排期的事件没有结束时间"
+            },
+            {
+              "when": "NEW.{plan_end} IS NOT NULL AND julianday(NEW.{plan_end})<=julianday(NEW.{start_at})",
+              "message": "结束必须晚于开始"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "modules": {
+    "timeGrid": {
+      "gestures": {
+        "drop": "target"
+      },
+      "provides": {
+        "day": "date",
+        "minute": "integer",
+        "allDay": "boolean"
+      }
+    },
+    "eventBlock": {
+      "over": "events",
+      "read": [
+        "*"
+      ],
+      "write": [
+        "title",
+        "start_at",
+        "duration_min",
+        "plan_end",
+        "all_day"
+      ],
+      "gestures": {
+        "drag": "source",
+        "stretch": "source",
+        "click": "source"
+      },
+      "provides": {
+        "start_at": "string",
+        "plan_end": "string"
+      }
+    },
+    "eventEditor": {
+      "over": "events",
+      "read": [
+        "*"
+      ],
+      "write": [
+        "title",
+        "start_at",
+        "duration_min",
+        "all_day"
+      ]
+    }
+  },
+  "functions": {
+    "event.list": {
+      "args": {
+        "from": {
+          "type": "date",
+          "optional": true
+        },
+        "to": {
+          "type": "date",
+          "optional": true
+        },
+        "search": {
+          "type": "string",
+          "optional": true
+        }
+      },
+      "reads": [
+        "events.*"
+      ],
+      "handler": "calendar:listing"
+    },
+    "event.get": {
+      "this": "eventBlock",
+      "reads": [
+        "events.*"
+      ],
+      "handler": "calendar:detail"
+    },
+    "event.create": {
+      "args": {
+        "title": {
+          "type": "string"
+        },
+        "start_at": {
+          "type": "string",
+          "optional": true
+        },
+        "duration_min": {
+          "type": "integer",
+          "optional": true
+        }
+      },
+      "reads": [
+        "events.*"
+      ],
+      "writes": [
+        "events:insert"
+      ],
+      "returns": "events",
+      "handler": "calendar:create"
+    },
+    "event.edit": {
+      "this": "eventEditor",
+      "args": {
+        "title": {
+          "type": "string",
+          "optional": true
+        },
+        "start_at": {
+          "type": "string",
+          "optional": true
+        },
+        "duration_min": {
+          "type": "integer",
+          "optional": true
+        }
+      },
+      "reads": [
+        "events.*"
+      ],
+      "writes": [
+        "events.title",
+        "events.start_at",
+        "events.duration_min",
+        "events.plan_end",
+        "events.all_day",
+        "events.updated_at"
+      ],
+      "returns": "events",
+      "handler": "calendar:edit"
+    },
+    "event.place": {
+      "this": "eventBlock",
+      "args": {
+        "day": {
+          "type": "date"
+        },
+        "minute": {
+          "type": "integer"
+        },
+        "allDay": {
+          "type": "boolean"
+        }
+      },
+      "reads": [
+        "events.*"
+      ],
+      "writes": [
+        "events.start_at",
+        "events.duration_min",
+        "events.plan_end",
+        "events.all_day",
+        "events.updated_at"
+      ],
+      "returns": "events",
+      "handler": "calendar:place"
+    },
+    "event.resize": {
+      "this": "eventBlock",
+      "args": {
+        "start_at": {
+          "type": "string"
+        },
+        "plan_end": {
+          "type": "string"
+        }
+      },
+      "reads": [
+        "events.*"
+      ],
+      "writes": [
+        "events.start_at",
+        "events.duration_min",
+        "events.plan_end",
+        "events.all_day",
+        "events.updated_at"
+      ],
+      "returns": "events",
+      "handler": "calendar:resize"
+    },
+    "event.unschedule": {
+      "this": "eventBlock",
+      "reads": [
+        "events.*"
+      ],
+      "writes": [
+        "events.start_at",
+        "events.duration_min",
+        "events.plan_end",
+        "events.all_day",
+        "events.updated_at"
+      ],
+      "returns": "events",
+      "handler": "calendar:unschedule"
+    },
+    "event.delete": {
+      "this": "eventBlock",
+      "reads": [
+        "events.*"
+      ],
+      "writes": [
+        "events:delete"
+      ],
+      "handler": "calendar:delete"
+    }
+  },
+  "views": [
+    {
+      "name": "compact",
+      "when": {
+        "widthBelowPx": 576
+      }
+    },
+    {
+      "name": "full"
+    }
+  ]
+}

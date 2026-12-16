@@ -1,0 +1,10 @@
+{
+  "format": "platplus/2",
+  "id": "official.mermaid-designer",
+  "version": "2.0.0",
+  "capabilities": ["files.initialize", "mermaid.documents.read", "mermaid.documents.write"],
+  "modules": {"view": {}},
+  "views": [
+    {"name": "default"}
+  ]
+}

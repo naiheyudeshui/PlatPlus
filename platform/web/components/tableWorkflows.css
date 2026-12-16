@@ -1,0 +1,64 @@
+/* Scoped to data plugins and their explicit editors; never targets Markdown td globally. */
+.wb-table-catalog .pane { background:var(--panel); }
+.wb-table-catalog .pane-title { border-top:0; padding:10px 12px; gap:6px; }
+.wb-table-catalog .nav-list { display:flex; flex-direction:column; align-items:stretch; gap:4px; padding:4px 8px 8px; }
+.wb-table-catalog .nav-item { flex:0 0 auto; min-height:50px; padding:8px 10px; grid-template-columns:32px minmax(0,1fr); column-gap:8px; border:1px solid transparent; border-radius:8px; background:transparent; }
+.wb-table-catalog .nav-item b { width:28px; height:28px; border-radius:7px; font-size:7px; }
+.wb-table-catalog .nav-item span { font-size:13px; line-height:1.4; font-weight:600; }
+.wb-table-catalog .nav-item small { font-size:11px; line-height:1.3; color:var(--text-muted); }
+.wb-table-catalog .nav-item:hover { background:color-mix(in srgb,var(--accent) 7%,var(--panel)); }
+.wb-table-catalog .nav-item:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.wb-table-catalog .nav-item.active { background:color-mix(in srgb,var(--accent) 12%,var(--panel)); border-color:color-mix(in srgb,var(--accent) 35%,var(--border)); }
+.wb-table-catalog .navigator-settings .nav-item:has(.view-edit):has(.view-delete) { padding-right:70px; }
+.wb-table-catalog .navigator-settings .nav-item:has(.view-edit):not(:has(.view-delete)) { padding-right:40px; }
+.wb-table-catalog .navigator-settings .nav-item:has(.view-delete):not(:has(.view-edit)) { padding-right:40px; }
+.wb-table-catalog .navigator-settings .nav-item .view-edit { right:8px; }
+.wb-table-catalog .navigator-settings .nav-item:has(.view-delete) .view-edit { right:38px; }
+.wb-plugin-instance[data-presentation="compact"] .wb-table-catalog .nav-item,
+.wb-plugin-instance[data-presentation="short"] .wb-table-catalog .nav-item { grid-template-columns:minmax(0,1fr); }
+.wb-plugin-instance[data-presentation="compact"] .wb-table-catalog .nav-item > span,
+.wb-plugin-instance[data-presentation="short"] .wb-table-catalog .nav-item > span { grid-column:1; }
+.wb-plugin-instance[data-presentation="compact"] .wb-table-catalog .nav-item > b,
+.wb-plugin-instance[data-presentation="compact"] .wb-table-catalog .nav-item > small,
+.wb-plugin-instance[data-presentation="short"] .wb-table-catalog .nav-item > b,
+.wb-plugin-instance[data-presentation="short"] .wb-table-catalog .nav-item > small { display:none; }
+.wb-table-grid .data-title { flex:0 0 auto; padding:10px 14px; gap:8px; background:var(--panel); }
+.wb-table-grid .data-title > div:first-child { flex:1; min-width:0; }
+.wb-table-grid .data-title h2 { font-size:14px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.wb-table-grid .data-title p { margin:2px 0 0; }
+.wb-table-grid .data-title .action-group { flex:none; align-items:center; gap:4px; }
+.wb-table-grid .table-frame { background:var(--panel); }
+.wb-table-grid .table-frame > table { min-width:0; width:max(100%,var(--table-min-width)); }
+.wb-table-grid .table-frame > table > tbody > tr > td { padding:9px 12px; vertical-align:top; white-space:normal; }
+.wb-table-grid .table-frame > table > tbody > tr:hover { background:color-mix(in srgb,var(--accent) 5%,transparent); }
+.wb-cell-content { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:8; line-clamp:8; max-height:12.8em; line-height:1.6; overflow:hidden; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; font-size:13px; }
+.wb-cell-content.is-null { color:var(--text-muted); font:italic 12px/1.6 monospace; }
+.wb-grid-lock svg,.wb-grid-add svg,.wb-cell-icon svg { display:block; width:18px; height:18px; pointer-events:none; }
+.wb-cell-dialog { box-sizing:border-box; width:min(920px,calc(100vw - 24px)); max-width:calc(100vw - 24px); height:min(760px,calc(100dvh - 24px)); max-height:calc(100dvh - 24px); padding:0; border:1px solid var(--border); border-radius:14px; color:var(--text); background:var(--panel); box-shadow:0 24px 80px #0005; }
+.wb-cell-dialog[open] { display:flex; flex-direction:column; }
+.wb-cell-dialog::backdrop { background:#0006; backdrop-filter:blur(2px); }
+.wb-cell-dialog > header { display:flex; align-items:center; flex:none; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border); }
+.wb-cell-dialog h2 { min-width:0; flex:1; font-size:15px; margin:0; overflow-wrap:anywhere; }
+.wb-cell-dialog-actions,.wb-cell-editor-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px; }
+.wb-cell-dialog button,.wb-cell-editor button { min-height:32px; padding:5px 10px; font-size:12px; }
+.wb-cell-dialog .wb-cell-icon,.wb-cell-editor .wb-cell-icon { display:grid; place-items:center; padding:6px; }
+.wb-cell-preview { flex:1; min-width:0; min-height:0; margin:0; padding:18px; overflow:auto; overflow-wrap:anywhere; line-height:1.65; }
+.wb-cell-preview.is-source { white-space:pre-wrap; font:13px/1.65 monospace; }
+.wb-cell-preview img { max-width:100%; height:auto; }
+.wb-cell-preview pre { max-width:100%; overflow:auto; padding:12px; background:var(--input); border-radius:8px; }
+.wb-cell-preview table { width:100%; min-width:0; table-layout:auto; }
+.wb-cell-preview th,.wb-cell-preview td { position:static; max-width:none; min-width:0; white-space:normal; overflow-wrap:anywhere; vertical-align:top; }
+.wb-cell-editor { display:flex; flex-direction:column; gap:8px; min-width:0; min-height:0; }
+.wb-cell-editor > .cell-editor { box-sizing:border-box; width:100%; min-width:0; min-height:80px; max-width:100%; max-height:none; margin:0; padding:10px; border:1px solid var(--accent); border-radius:8px; background:var(--input); color:var(--text); font:13px/1.6 monospace; white-space:pre-wrap; }
+.wb-cell-editor > select.cell-editor,.wb-cell-editor > input.cell-editor { min-height:36px; }
+.wb-cell-editor [hidden] { display:none !important; }
+.wb-cell-editor-status { margin:0; font-size:12px; color:var(--danger); white-space:pre-wrap; overflow-wrap:anywhere; }
+.wb-cell-edit-dialog > .wb-cell-editor { flex:1; padding:14px 18px; overflow:hidden; }
+.wb-cell-edit-dialog .cell-editor,.wb-cell-edit-dialog .wb-cell-preview { flex:1; min-height:0; resize:none; }
+.wb-cell-editor-actions { flex:none; }
+.wb-cell-touch-ghost { position:fixed; z-index:1000; pointer-events:none; max-width:240px; padding:8px 14px; border:1px solid var(--accent); border-radius:10px; background:var(--panel-raised,var(--panel)); color:var(--text); box-shadow:0 6px 20px #0003; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@container wb-pane (max-width:480px) {
+  .wb-table-grid .data-title { flex-wrap:wrap; padding:8px; }
+  .wb-table-grid .data-title > div:first-child { flex-basis:100%; }
+  .wb-table-grid .data-title .action-group { margin-left:auto; }
+}

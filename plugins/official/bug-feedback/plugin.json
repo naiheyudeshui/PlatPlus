@@ -1,0 +1,7 @@
+{
+  "format": "platplus/2",
+  "id": "official.bug-feedback",
+  "version": "2.0.0",
+  "capabilities": ["feedback.submit"],
+  "views": [{"name": "default"}]
+}

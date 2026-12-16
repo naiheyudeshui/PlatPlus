@@ -1,0 +1,33 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "plugin:study.calendar",
+  "version": "2.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "schedule",
+  "pages": [
+    {
+      "pageId": "schedule",
+      "source": "docs/schedule.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "plugin.json",
+          "status": "specified"
+        }
+      ]
+    }
+  ],
+  "help": {
+    "timeGrid": {
+      "pageId": "schedule"
+    },
+    "eventBlock": {
+      "pageId": "schedule"
+    }
+  },
+  "dependencies": []
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "product:repo-workbench",
+  "version": "1.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "repository",
+  "pages": [
+    {
+      "pageId": "repository",
+      "source": "docs/repository.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "overview",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "app.json",
+          "status": "specified"
+        }
+      ]
+    },
+    {
+      "pageId": "plugin-development",
+      "source": "docs/plugin-development.md",
+      "locale": "zh-CN",
+      "audience": "developer",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "app.json",
+          "status": "specified"
+        }
+      ],
+      "parentId": "repository"
+    },
+    {
+      "pageId": "requirements",
+      "source": "docs/requirements.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "app.json",
+          "status": "specified"
+        }
+      ],
+      "parentId": "repository"
+    },
+    {
+      "pageId": "repository-layout",
+      "source": "docs/repository-layout.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "app.json",
+          "status": "specified"
+        }
+      ],
+      "parentId": "repository"
+    },
+    {
+      "pageId": "application",
+      "source": "docs/application.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "app.json",
+          "status": "specified"
+        }
+      ],
+      "parentId": "repository"
+    }
+  ],
+  "help": {},
+  "dependencies": []
+}

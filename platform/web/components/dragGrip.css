@@ -1,0 +1,9 @@
+/* One six-dot symbol, palette and interaction state for every layout grip. */
+.wb-drag-grip{display:grid;place-items:center;line-height:1;color:var(--text-muted);touch-action:none;cursor:grab}
+.wb-drag-grip-dots{display:grid;grid-template-columns:repeat(3,6px);grid-template-rows:repeat(2,6px);place-items:center;justify-self:center;align-self:center;pointer-events:none;opacity:.72}
+.wb-drag-grip-dots i{display:block;width:3px;height:3px;padding:0;margin:0;border:0;border-radius:50%;background:currentColor;pointer-events:none}
+.wb-drag-grip:is(:hover,:focus-visible,:active,[aria-expanded=true]){color:var(--accent);background:var(--accent-soft)}
+.wb-drag-grip:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.wb-drag-grip:is(:hover,:focus-visible,:active,[aria-expanded=true]) .wb-drag-grip-dots{opacity:1}
+.wb-bsp-leaf.is-move-pressed>.wb-drag-grip,.wb-dock-group.is-docking>.wb-drag-grip{color:var(--accent);background:var(--accent-soft);cursor:grabbing}
+.wb-bsp-leaf.is-move-pressed>.wb-drag-grip .wb-drag-grip-dots,.wb-dock-group.is-docking>.wb-drag-grip .wb-drag-grip-dots{opacity:1}

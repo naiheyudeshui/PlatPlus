@@ -1,0 +1,9 @@
+{
+  "format": "platplus/2",
+  "id": "official.plugin-manager",
+  "version": "2.0.0",
+  "capabilities": ["plugins.manage"],
+  "views": [
+    {"name": "default"}
+  ]
+}

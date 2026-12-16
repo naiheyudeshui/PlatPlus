@@ -1,0 +1,14 @@
+{
+  "plugins": [
+    "mindmap",
+    "requirements",
+    "repository-bundles",
+    "plugin-manager",
+    "system-theme",
+    "bug-feedback"
+  ],
+  "connections": [
+    "mindmap>requirements"
+  ],
+  "port": 18843
+}

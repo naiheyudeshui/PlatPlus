@@ -1,0 +1,2309 @@
+{
+  "repository": "https://github.com/naiheyudeshui/3dStudio.git",
+  "commit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+  "profile": "bootstrap-bsp-and-contracts",
+  "files": [
+    {
+      "source": "3dworkbench/web/pluginWorkspace.css",
+      "target": "platform/web/pluginWorkspace.css",
+      "sourceSha256": "15c2b5cce00a84950b29c791cd584c2acf7abb52c60be4ae5cb08acd301614f3",
+      "sha256": "15c2b5cce00a84950b29c791cd584c2acf7abb52c60be4ae5cb08acd301614f3",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/components/actionSurfaces.css",
+      "target": "platform/web/components/actionSurfaces.css",
+      "sourceSha256": "bebc7b5523968ad45668b0f5795f7dd6c02dce7d94ab8abe0057d63afabacaca",
+      "sha256": "bebc7b5523968ad45668b0f5795f7dd6c02dce7d94ab8abe0057d63afabacaca",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/components/dragGrip.css",
+      "target": "platform/web/components/dragGrip.css",
+      "sourceSha256": "f430dfa49e599a8d183651c7d2172d326addfed80983fbecdc2c8d2fb3564163",
+      "sha256": "f430dfa49e599a8d183651c7d2172d326addfed80983fbecdc2c8d2fb3564163",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/components/editorExpansion.css",
+      "target": "platform/web/components/editorExpansion.css",
+      "sourceSha256": "93c3012870e1a0bd24b59a772b7827a8419125abbaf8ffdf39375bec926f4071",
+      "sha256": "93c3012870e1a0bd24b59a772b7827a8419125abbaf8ffdf39375bec926f4071",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/components/components.css",
+      "target": "platform/web/components/components.css",
+      "sourceSha256": "a3ea916ef6620f421f1b8c3ef19a2d83f38ae6cbe27b0fe47b0ada55e6f13a6d",
+      "sha256": "a3ea916ef6620f421f1b8c3ef19a2d83f38ae6cbe27b0fe47b0ada55e6f13a6d",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/components/tableWorkflows.css",
+      "target": "platform/web/components/tableWorkflows.css",
+      "sourceSha256": "176ee0dfecf13db7522308cbc3a678bb6b82a6fe8902ed08f4cefed2bdae6beb",
+      "sha256": "176ee0dfecf13db7522308cbc3a678bb6b82a6fe8902ed08f4cefed2bdae6beb",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/workbench.css",
+      "target": "platform/web/workbench.css",
+      "sourceSha256": "e86cb9b8a7e92f196746f36d072e926629ee38e899610ad0b1fb5add0799e942",
+      "sha256": "1ffb095ada978a364801e1d54625cf1680ebb1f9b37254c20b0b0a4489ed7a83",
+      "adaptation": "Document the public spacing threshold in CSS pixels rather than in removed logical cells.",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/bspDrop.mjs",
+      "target": "platform/web/bspDrop.mjs",
+      "sourceSha256": "c6b5bca95a91e032aaca443df716f22eeaef66759c1691fd7e63c06fb7528512",
+      "sha256": "c6b5bca95a91e032aaca443df716f22eeaef66759c1691fd7e63c06fb7528512",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/layoutFit.mjs",
+      "target": "platform/web/layoutFit.mjs",
+      "sourceSha256": "b86a87f3ad68a95fbd65df9f1331dea06ef03f678403c8dcc6f95be6ff37366c",
+      "sha256": "b86a87f3ad68a95fbd65df9f1331dea06ef03f678403c8dcc6f95be6ff37366c",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/layoutGeometry.mjs",
+      "target": "platform/web/layoutGeometry.mjs",
+      "sourceSha256": "3bcaeea5ddf7f38c844ea3b35312ecfe3dd67b502c652f28599b0214a5f573f6",
+      "sha256": "66fe3b0e4869cfb757de08eeb776f526935045eba344db898ef9b76bcfac04c8",
+      "adaptation": "Remove unused logical row and column conversion after adopting CSS pixel conditions. Added gridMetrics for page thumbnails and dock metrics (ADR 0017).",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/bspLayout.mjs",
+      "target": "platform/web/bspLayout.mjs",
+      "sourceSha256": "ca9eb5e0d21abb18854f2b74193a2e2e7749cf0465259e2ab61ecc05ca18c5a1",
+      "sha256": "ca9eb5e0d21abb18854f2b74193a2e2e7749cf0465259e2ab61ecc05ca18c5a1",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/requestId.mjs",
+      "target": "platform/web/requestId.mjs",
+      "sourceSha256": "01e73c63a64829e919470f02ce0dfe90dcbb15f3102c75daa4cade33acbd4658",
+      "sha256": "01e73c63a64829e919470f02ce0dfe90dcbb15f3102c75daa4cade33acbd4658",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/bspWorkspaceRenderer.mjs",
+      "target": "platform/web/bspWorkspaceRenderer.mjs",
+      "sourceSha256": "db6d0f4033ff4b5016f5d897a2443c468c518d0951786e0fedb4d1de90f9f6e5",
+      "sha256": "a5bd6a3ae61f25e6fef97d7ee07b70b2a42dd5ffe929f76384e757c3f9d6ff5b",
+      "adaptation": "Pass the actual pane element to the host so CSS and MJS measure the same content box. Renderer imports the same dragGesture module instance as the host and relies on the nested wb-bsp-host container. Limit synthetic-click suppression to the initiating drag control. Accept registered layout sources on system tool buttons for keyboard placement.",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/icons.mjs",
+      "target": "platform/web/icons.mjs",
+      "sourceSha256": "9f1d0804694db0e8f6144c49132bbc81796faf5d1949e4b8e93cc4992f0a14ce",
+      "sha256": "156477763ca362178f9368ff9c13a4bb7533db8784e760cd0df7b497de498e1e",
+      "adjustedImports": true,
+      "adaptation": "Icon stylesheet loaded from /platform/web/icons.css, where the package serves it. Accept a theme-tinted secondary mask for shipped plugin artwork and preserve legacy original accent images."
+    },
+    {
+      "source": "3dworkbench/web/icons.css",
+      "target": "platform/web/icons.css",
+      "sourceSha256": "d21a24728ea6a5f2f2f008101a6c7f16abfd6ae10af8dc401784e8ca1f47bb94",
+      "sha256": "10147f7e8c435c6b887171b4047d4b671a66e7b6745c72d17f8b99561b99e25d",
+      "adjustedImports": false,
+      "adaptation": "Color the secondary mask with the current theme success token."
+    },
+    {
+      "source": "3dworkbench/web/components/expandableToolbar.mjs",
+      "target": "platform/web/components/expandableToolbar.mjs",
+      "sourceSha256": "f48cd3fa1dc1dac5faab07f59172aec3bf7c2289028017f377704778d79019aa",
+      "sha256": "f48cd3fa1dc1dac5faab07f59172aec3bf7c2289028017f377704778d79019aa",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/viewportGeometry.mjs",
+      "target": "platform/web/viewportGeometry.mjs",
+      "sourceSha256": "9b217aa6a5a8e356c3a844e9dd0176763136e1601c0dc78b570d6f8988aedbf3",
+      "sha256": "9b217aa6a5a8e356c3a844e9dd0176763136e1601c0dc78b570d6f8988aedbf3",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/touchDrag.mjs",
+      "target": "platform/web/touchDrag.mjs",
+      "sourceSha256": "c187dd20f9f34b8493b026ba6d56070a2fead6427b0f04ac27e55ce2584719de",
+      "sha256": "c187dd20f9f34b8493b026ba6d56070a2fead6427b0f04ac27e55ce2584719de",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/dragGesture.mjs",
+      "target": "platform/web/dragGesture.mjs",
+      "sourceSha256": "5a2c24494f1b639830884078cfc13d3a2bf98e7d53f9eec067ced46403ce2ac4",
+      "sha256": "5a2c24494f1b639830884078cfc13d3a2bf98e7d53f9eec067ced46403ce2ac4",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/components/dragGrip.mjs",
+      "target": "platform/web/components/dragGrip.mjs",
+      "sourceSha256": "8fa970ce8d3407be6b4846f2a7c76e9c91802cd1be9f499bd3953fa16a72c744",
+      "sha256": "8fa970ce8d3407be6b4846f2a7c76e9c91802cd1be9f499bd3953fa16a72c744",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/livePanePreview.mjs",
+      "target": "platform/web/livePanePreview.mjs",
+      "sourceSha256": "b515160c6be531a6a6698a70edfa0c7a71c24695f438777fe88f7691a5aa62e7",
+      "sha256": "b515160c6be531a6a6698a70edfa0c7a71c24695f438777fe88f7691a5aa62e7",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/pluginDiagnostics.mjs",
+      "target": "platform/web/pluginDiagnostics.mjs",
+      "sourceSha256": "7ce873b9b090f486e7cbd2847a31fea1fc18ea2183ab924ddf209e5b11eeb893",
+      "sha256": "7ce873b9b090f486e7cbd2847a31fea1fc18ea2183ab924ddf209e5b11eeb893",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/layoutMotion.mjs",
+      "target": "platform/web/layoutMotion.mjs",
+      "sourceSha256": "8536b9834be6874b2c0b2ff3f81b53d3d494175ac600c624e8f6a4358beb2fd2",
+      "sha256": "8536b9834be6874b2c0b2ff3f81b53d3d494175ac600c624e8f6a4358beb2fd2",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/agent-contributions.schema.json",
+      "target": "spec/contracts/agent-contributions.schema.json",
+      "sourceSha256": "b45dff6d1bd86c0ca7f02befcc53b071fa92f8c599e11095b4e10f432df9347f",
+      "sha256": "b45dff6d1bd86c0ca7f02befcc53b071fa92f8c599e11095b4e10f432df9347f",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/capability.schema.json",
+      "target": "spec/contracts/capability.schema.json",
+      "sourceSha256": "63295bf21778ebf5814ec55cbddd2b40d910b0eb02e6f1305661021b6b71ce2b",
+      "sha256": "63295bf21778ebf5814ec55cbddd2b40d910b0eb02e6f1305661021b6b71ce2b",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/common.schema.json",
+      "target": "spec/contracts/common.schema.json",
+      "sourceSha256": "585c2fcadf043ef8d2e6ebe5875b933d3b7e2e39c74bacae7094d54be3ad7022",
+      "sha256": "585c2fcadf043ef8d2e6ebe5875b933d3b7e2e39c74bacae7094d54be3ad7022",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/component.schema.json",
+      "target": "spec/contracts/component.schema.json",
+      "sourceSha256": "ec25fdc0802349f2cce69ac694255ced18f354d5c22f367fa1e21b2628b58384",
+      "sha256": "ec25fdc0802349f2cce69ac694255ced18f354d5c22f367fa1e21b2628b58384",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/data-binding.schema.json",
+      "target": "spec/contracts/data-binding.schema.json",
+      "sourceSha256": "7d2b1c80b1940e7a00b38ba698b12397deb3452fef729d631aba66f29cd137a3",
+      "sha256": "7d2b1c80b1940e7a00b38ba698b12397deb3452fef729d631aba66f29cd137a3",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/dataset.schema.json",
+      "target": "spec/contracts/dataset.schema.json",
+      "sourceSha256": "cae8238a12f13ab9f943aa76e88c391bb471f7b9a744790eeb2cd9395c24f96b",
+      "sha256": "cae8238a12f13ab9f943aa76e88c391bb471f7b9a744790eeb2cd9395c24f96b",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/event.schema.json",
+      "target": "spec/contracts/event.schema.json",
+      "sourceSha256": "39ae34905b9198a2abdb39d55354f5cb136710a4c323af7dfa53c3b1199e8f6e",
+      "sha256": "39ae34905b9198a2abdb39d55354f5cb136710a4c323af7dfa53c3b1199e8f6e",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/file-asset.schema.json",
+      "target": "spec/contracts/file-asset.schema.json",
+      "sourceSha256": "3accc76e4aa22469766d5123531222c4c81865120febf4ee4631e009b729b508",
+      "sha256": "3accc76e4aa22469766d5123531222c4c81865120febf4ee4631e009b729b508",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/help-rules.schema.json",
+      "target": "spec/contracts/help-rules.schema.json",
+      "sourceSha256": "ac8d7446ecf69ba139f39a9d583b2bbf55f6bdef15bf0094edd84e08aa7d6bc9",
+      "sha256": "ac8d7446ecf69ba139f39a9d583b2bbf55f6bdef15bf0094edd84e08aa7d6bc9",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/help-topics-v2.schema.json",
+      "target": "spec/contracts/help-topics-v2.schema.json",
+      "sourceSha256": "70b5c4be7505dcd2170bee6ab26e5790f1c01509afe3825584bcb75d1dd815d8",
+      "sha256": "70b5c4be7505dcd2170bee6ab26e5790f1c01509afe3825584bcb75d1dd815d8",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/help-topics.schema.json",
+      "target": "spec/contracts/help-topics.schema.json",
+      "sourceSha256": "7591b62316a4fb5e2c692b61a9b12f378593172a2c6e98385ee77a56f8d33c6a",
+      "sha256": "7591b62316a4fb5e2c692b61a9b12f378593172a2c6e98385ee77a56f8d33c6a",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/help.schema.json",
+      "target": "spec/contracts/help.schema.json",
+      "sourceSha256": "4fed31fb55c4a68e29685bd5c5aa83887abc68a2d910149eb8291828706ddaf9",
+      "sha256": "4fed31fb55c4a68e29685bd5c5aa83887abc68a2d910149eb8291828706ddaf9",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/host.schema.json",
+      "target": "spec/contracts/host.schema.json",
+      "sourceSha256": "fbba2234bc73794c053efc102e8c02033dba954d4cfb2f58318fcf575bfe12ff",
+      "sha256": "fbba2234bc73794c053efc102e8c02033dba954d4cfb2f58318fcf575bfe12ff",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/icon-presentation.schema.json",
+      "target": "spec/contracts/icon-presentation.schema.json",
+      "sourceSha256": "f1c9c44c8fa1af12649f4aebe2bbea9663429b2995c678de336e545c8d67f796",
+      "sha256": "f1c9c44c8fa1af12649f4aebe2bbea9663429b2995c678de336e545c8d67f796",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/instance-binding.schema.json",
+      "target": "spec/contracts/instance-binding.schema.json",
+      "sourceSha256": "c658fb6f357ecf2dbeae6d8b63bdf86f1e37818dd8f6bb03a177945ec65df8ad",
+      "sha256": "c658fb6f357ecf2dbeae6d8b63bdf86f1e37818dd8f6bb03a177945ec65df8ad",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/layout.schema.json",
+      "target": "spec/contracts/layout.schema.json",
+      "sourceSha256": "ce59ab26b228056c45cf4aba5f66573039899509e07b50d150accc172f552df1",
+      "sha256": "ce59ab26b228056c45cf4aba5f66573039899509e07b50d150accc172f552df1",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/manual-common.schema.json",
+      "target": "spec/contracts/manual-common.schema.json",
+      "sourceSha256": "2c9abfdcf84afe458099bbe7bfdf26f6641270c9ddb77ab93cde281a16d747df",
+      "sha256": "2c9abfdcf84afe458099bbe7bfdf26f6641270c9ddb77ab93cde281a16d747df",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/manual-index.schema.json",
+      "target": "spec/contracts/manual-index.schema.json",
+      "sourceSha256": "aadfa7d733f6d36c90eb1cae30fc53eb45a016e155228aee5ce1de6c0bab8802",
+      "sha256": "aadfa7d733f6d36c90eb1cae30fc53eb45a016e155228aee5ce1de6c0bab8802",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/manual-page.schema.json",
+      "target": "spec/contracts/manual-page.schema.json",
+      "sourceSha256": "ab88f37fd4c331bfe5cbf4bfee5036991eb3593641b7aef8499a4a413627edb8",
+      "sha256": "ab88f37fd4c331bfe5cbf4bfee5036991eb3593641b7aef8499a4a413627edb8",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/page-template.schema.json",
+      "target": "spec/contracts/page-template.schema.json",
+      "sourceSha256": "1912d4f2b0c31fdbbfcb9078169af2b86cdd349ff8cbd1719fdbab5c9a9f701d",
+      "sha256": "1912d4f2b0c31fdbbfcb9078169af2b86cdd349ff8cbd1719fdbab5c9a9f701d",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/plugin-config.schema.json",
+      "target": "spec/contracts/plugin-config.schema.json",
+      "sourceSha256": "7c380752099425a132d980db25ce38ede4b0409138d419c59f2baa54696d0edd",
+      "sha256": "7c380752099425a132d980db25ce38ede4b0409138d419c59f2baa54696d0edd",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/plugin-manual-v2.schema.json",
+      "target": "spec/contracts/plugin-manual-v2.schema.json",
+      "sourceSha256": "c86e5bb7b32563889cf94ceee64ac5993ad412d71eaee38a42d2ce98aa8e19d9",
+      "sha256": "c86e5bb7b32563889cf94ceee64ac5993ad412d71eaee38a42d2ce98aa8e19d9",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/plugin-manual.schema.json",
+      "target": "spec/contracts/plugin-manual.schema.json",
+      "sourceSha256": "3ab91762ea18c5527417fd3688edfca66f71bd7cc173d7d4b5526e02ee4e7f24",
+      "sha256": "3ab91762ea18c5527417fd3688edfca66f71bd7cc173d7d4b5526e02ee4e7f24",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/plugin-package.schema.json",
+      "target": "spec/contracts/plugin-package.schema.json",
+      "sourceSha256": "258e50e12deecd09b76fa866c0c13e65e586afea6737914514fca67c317b17e4",
+      "sha256": "258e50e12deecd09b76fa866c0c13e65e586afea6737914514fca67c317b17e4",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/plugin-unit-types.schema.json",
+      "target": "spec/contracts/plugin-unit-types.schema.json",
+      "sourceSha256": "7e5e46e562f6715bf036df64751d36105978d5087ec945c79ee107856900f236",
+      "sha256": "7e5e46e562f6715bf036df64751d36105978d5087ec945c79ee107856900f236",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/plugin.schema.json",
+      "target": "spec/contracts/plugin.schema.json",
+      "sourceSha256": "380dd5ada93fc83059cccf8ef6024392820ff04dd35405333f64d570d4edacc7",
+      "sha256": "380dd5ada93fc83059cccf8ef6024392820ff04dd35405333f64d570d4edacc7",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/print-document.schema.json",
+      "target": "spec/contracts/print-document.schema.json",
+      "sourceSha256": "abcf083f9847e7286a5651a51a4360e71f2432e9a4a215ce0062eee5dece3901",
+      "sha256": "abcf083f9847e7286a5651a51a4360e71f2432e9a4a215ce0062eee5dece3901",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/product-build.schema.json",
+      "target": "spec/contracts/product-build.schema.json",
+      "sourceSha256": "1ab8e21cd64ec3f929c5a0b050eb0716b331a8a6eee528c74e333793427832ff",
+      "sha256": "1ab8e21cd64ec3f929c5a0b050eb0716b331a8a6eee528c74e333793427832ff",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/product-dependencies.schema.json",
+      "target": "spec/contracts/product-dependencies.schema.json",
+      "sourceSha256": "dccc8010f539d8de5b381df6d5e9b81a31b906e673b2fc96e249e8370f71b273",
+      "sha256": "dccc8010f539d8de5b381df6d5e9b81a31b906e673b2fc96e249e8370f71b273",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/provisioning.schema.json",
+      "target": "spec/contracts/provisioning.schema.json",
+      "sourceSha256": "a7ac56f951b131f63bff3889b76651070186a5c6c184264d6a51ad7572814af7",
+      "sha256": "a7ac56f951b131f63bff3889b76651070186a5c6c184264d6a51ad7572814af7",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/system-action.schema.json",
+      "target": "spec/contracts/system-action.schema.json",
+      "sourceSha256": "48b0f4631bd320eb5b4f8eb5825c2e85ea31f76074f567d3e9fc6f4b04cc0643",
+      "sha256": "48b0f4631bd320eb5b4f8eb5825c2e85ea31f76074f567d3e9fc6f4b04cc0643",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/target.schema.json",
+      "target": "spec/contracts/target.schema.json",
+      "sourceSha256": "b7c7a2378ecc456ab19a8d92ce08161d726754f0cd22c2dfbe0a0d19f7e92534",
+      "sha256": "b7c7a2378ecc456ab19a8d92ce08161d726754f0cd22c2dfbe0a0d19f7e92534",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/theme-library.schema.json",
+      "target": "spec/contracts/theme-library.schema.json",
+      "sourceSha256": "c64ebf424d5166a17417b2bf80afc602b8617e924a8827687a770723eec4583a",
+      "sha256": "c64ebf424d5166a17417b2bf80afc602b8617e924a8827687a770723eec4583a",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/transfer.schema.json",
+      "target": "spec/contracts/transfer.schema.json",
+      "sourceSha256": "a7169a47776e17f9bb74500b6d11482cb886f478014e5f5ed1fd6d1a99b25d3f",
+      "sha256": "a7169a47776e17f9bb74500b6d11482cb886f478014e5f5ed1fd6d1a99b25d3f",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/workbench-bundle.schema.json",
+      "target": "spec/contracts/workbench-bundle.schema.json",
+      "sourceSha256": "d1f24040cfac4e9bf16915dca4d23ecd9197d68d38f6812d29d10f5c343f2a97",
+      "sha256": "d1f24040cfac4e9bf16915dca4d23ecd9197d68d38f6812d29d10f5c343f2a97",
+      "adjustedImports": false
+    },
+    {
+      "source": "packages/contracts/workspace-template.schema.json",
+      "target": "spec/contracts/workspace-template.schema.json",
+      "sourceSha256": "880b164dd9d7bc20ca70be1fc000f0474cc4822f4cf3d7e2aec8f2283e49f1a5",
+      "sha256": "880b164dd9d7bc20ca70be1fc000f0474cc4822f4cf3d7e2aec8f2283e49f1a5",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/python/offline_schema.py",
+      "target": "platform/backend/offline_schema.py",
+      "sourceSha256": "b9f2fc8a3dfd67335ad60a1e51d579962cf207593165dc655ea6733f5a549a73",
+      "sha256": "b9f2fc8a3dfd67335ad60a1e51d579962cf207593165dc655ea6733f5a549a73",
+      "adjustedImports": false
+    },
+    {
+      "source": "tests/test_bsp_resize.mjs",
+      "target": "tests/upstream/test_bsp_resize.mjs",
+      "sourceSha256": "6b1b876f2f792ce71bea2bd551239f6a836ad40ef04a39aa0ba63419aa92b1ac",
+      "sha256": "df67075a3b81b6fddf410b0fe32074cfd8a3559c80c6617a8fd5bd6d54a774c9",
+      "adjustedImports": true
+    },
+    {
+      "source": "3dworkbench/web/capabilityRegistry.mjs",
+      "target": "platform/web/capabilityRegistry.mjs",
+      "sourceSha256": "33dc1bc7b84451b0694fd2b2e860434aea9d97ab36a4bc6d4a028556f92e88f9",
+      "sha256": "33dc1bc7b84451b0694fd2b2e860434aea9d97ab36a4bc6d4a028556f92e88f9",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/schemaValidation.mjs",
+      "target": "platform/web/schemaValidation.mjs",
+      "sourceSha256": "3ecdc5cb5122f6dd54030a0c8871f609fbd7287bd5a54fa4a443828352d1cbc3",
+      "sha256": "3ecdc5cb5122f6dd54030a0c8871f609fbd7287bd5a54fa4a443828352d1cbc3",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/web/studyTaskWorkspace.mjs",
+      "target": "platform/web/study/studyTaskWorkspace.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "085f56ec77b3ed3122b702dbf9f0a6c0f6742eafee25c8f03e8c01ecbb595f78",
+      "sha256": "2df74566bc5f86366ca05436209636f537d2576c262e92e59451684a099ada7c",
+      "adjustedImports": true,
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Cache key of studySchedule.mjs bumped for the shared plan rules (ADR 0010). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Route task reorder/reparent commits through the unified module gesture host (ADR 0017). Use v2 module identities directly for workbench gestures."
+    },
+    {
+      "source": "3dworkbench/web/treeWorkspace.mjs",
+      "target": "platform/web/treeWorkspace.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "d15f3633f83f8683c9b06773c1e06358c9898234a2e20a001a5bf39115f52366",
+      "sha256": "4870de0dc8998ccd4087dfad9e7e8e33f6e457af456a352fc03d82d6f4b24214",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Expose node selection, decoration and outline-detail hooks for the shared requirements tree. Support plugin-provided node selection, decoration, and outline details."
+    },
+    {
+      "source": "3dworkbench/web/treeTransfers.mjs",
+      "target": "platform/web/treeTransfers.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "38fefab0a7bcb8cb0350e6999d58f8c171250c854f90d2d43e52573482b71c1a",
+      "sha256": "38fefab0a7bcb8cb0350e6999d58f8c171250c854f90d2d43e52573482b71c1a",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/dragFeedback.mjs",
+      "target": "platform/web/components/dragFeedback.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "82d8c5e8eda69bc4865718ba6797fedb445568dea2f20ce67d401ae3b884b121",
+      "sha256": "ae1fea9381031a0c8d2683454314c0f07b8b3ff3df0a5bd24896bafa9a1a4e58",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/responsiveActionGroup.mjs",
+      "target": "platform/web/components/responsiveActionGroup.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "13ae08e2ce966619348db0dc8fe0171b1a72320b8c45e02450f7f36a5d43eb2b",
+      "sha256": "13ae08e2ce966619348db0dc8fe0171b1a72320b8c45e02450f7f36a5d43eb2b",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/actionMenu.mjs",
+      "target": "platform/web/components/actionMenu.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "e880804d330d5941c34f2a0bd74573f04eb454d549c2e9b7873ac45c3279d433",
+      "sha256": "1360ae012364d080a4bf641acafe1c7f7d02d0f724aac045c7cb39599289496b",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/documentWorkspace.mjs",
+      "target": "platform/web/components/documentWorkspace.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "e44bfbef5e7bcb730e253ac5990be7ca9ef9e273593f17a6b40d9e8c576aa26b",
+      "sha256": "e44bfbef5e7bcb730e253ac5990be7ca9ef9e273593f17a6b40d9e8c576aa26b",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/treeNodeGeometry.mjs",
+      "target": "platform/web/treeNodeGeometry.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "50dc50a121886377eec5395d7420a991bf67f00db1a82fc3ffb202d479277b5e",
+      "sha256": "50dc50a121886377eec5395d7420a991bf67f00db1a82fc3ffb202d479277b5e",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/transferBus.mjs",
+      "target": "platform/web/transferBus.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "40d9693c5b13c4ec0303fc7a3f72e219615fc92ca373cfbda6b2bd2e36b04422",
+      "sha256": "d78872f2d64ab92513d2db95feef9eef0cbead5575fb074fba3619418f1901de",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "study-kb/web/studyMarkdown.mjs",
+      "target": "platform/web/study/studyMarkdown.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0f2b84518c1623ce9011085e37756e120f5ca2ee9282de60017f706a0fecf30c",
+      "sha256": "5c8d6d96a68615f4a07ea719848170503715382939b445bd3f17c02c6729aa0c",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study; the file-URL paths of its lazily loaded components point at platform/web/components from there, so node tests can load it."
+    },
+    {
+      "source": "study-kb/web/vendor/marked.esm.js",
+      "target": "platform/web/study/vendor/marked.esm.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "5c5ef9608bfc4e8f01ae208998c1472d62d2f953e9a81f8c418165b254d81895",
+      "sha256": "5c5ef9608bfc4e8f01ae208998c1472d62d2f953e9a81f8c418165b254d81895",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/purify.es.mjs",
+      "target": "platform/web/study/vendor/purify.es.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "e1e0979b0060f720c28911ced4ac87ae02bfaf7ce94b19b38c96d1722e09596d",
+      "sha256": "e1e0979b0060f720c28911ced4ac87ae02bfaf7ce94b19b38c96d1722e09596d",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyCodeHighlight.mjs",
+      "target": "platform/web/study/studyCodeHighlight.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3dd51b6a3a739bc3cb6022f8f0168b510ee91fcb7f045ef77ef00817f315fa61",
+      "sha256": "3dd51b6a3a739bc3cb6022f8f0168b510ee91fcb7f045ef77ef00817f315fa61",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/core.min.js",
+      "target": "platform/web/study/vendor/highlight/core.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "67a339aa68880a40c9803def9c8cebb2225dec76230382db86e349370dee70e9",
+      "sha256": "67a339aa68880a40c9803def9c8cebb2225dec76230382db86e349370dee70e9",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/bash.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/bash.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7db1758fe6f04cd410760c29879812a3774edc54edcc91323511a24efc0b9e61",
+      "sha256": "7db1758fe6f04cd410760c29879812a3774edc54edcc91323511a24efc0b9e61",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/c.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/c.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "edada72825cceb7dec51cc785efcc3e6378970917e11e4c7dfab29d0079e08a5",
+      "sha256": "edada72825cceb7dec51cc785efcc3e6378970917e11e4c7dfab29d0079e08a5",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/cpp.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/cpp.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "aa67eeacdbbda9f40ca34c59147581aef1601f19b71a55966de4ccf4246e8c31",
+      "sha256": "aa67eeacdbbda9f40ca34c59147581aef1601f19b71a55966de4ccf4246e8c31",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/css.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/css.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2f4264d9a07a4f5446e51e2d93b0c0e031b4fd910e8e44984cd17f996a990b99",
+      "sha256": "2f4264d9a07a4f5446e51e2d93b0c0e031b4fd910e8e44984cd17f996a990b99",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/java.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/java.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7987da1c2dcc1d83f7a5a670cdc622fdac834cb1c140ad503bf8d7ea9237ac36",
+      "sha256": "7987da1c2dcc1d83f7a5a670cdc622fdac834cb1c140ad503bf8d7ea9237ac36",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/javascript.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/javascript.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "c3dbd515a79e2c00ff4535aa5ad2fe539fb2587d047f9ab826107d0784da7bb6",
+      "sha256": "c3dbd515a79e2c00ff4535aa5ad2fe539fb2587d047f9ab826107d0784da7bb6",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/json.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/json.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "8f2343ffbcc4fdea4b336a4241d54d223d52f99b67729d2d6d3556bbf66908ae",
+      "sha256": "8f2343ffbcc4fdea4b336a4241d54d223d52f99b67729d2d6d3556bbf66908ae",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/markdown.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/markdown.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "73cb474b4687421a0949ded1ba8314ec74c26058688dc7f6154084240352cc79",
+      "sha256": "73cb474b4687421a0949ded1ba8314ec74c26058688dc7f6154084240352cc79",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/python.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/python.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "fd5d479dcc9d07b957cf07b1df76d3d8fb6ee6f6d1437238d9530a9be724c046",
+      "sha256": "fd5d479dcc9d07b957cf07b1df76d3d8fb6ee6f6d1437238d9530a9be724c046",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/shell.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/shell.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "9176dabac68529c73ab23303cb2e73392603f85438f58368fe80ded798a526b7",
+      "sha256": "9176dabac68529c73ab23303cb2e73392603f85438f58368fe80ded798a526b7",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/sql.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/sql.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "79bead5cf2bfa93d3982073d000a97802f394fe287736644bab30f40cb5c7380",
+      "sha256": "79bead5cf2bfa93d3982073d000a97802f394fe287736644bab30f40cb5c7380",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/typescript.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/typescript.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0e10ce9a81d42f8d43a54007ca7e31fe22ad801b2a2e1693d31736aa79fa5404",
+      "sha256": "0e10ce9a81d42f8d43a54007ca7e31fe22ad801b2a2e1693d31736aa79fa5404",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/xml.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/xml.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2e8c8ba1e7a200cd83dfbf9c746b8e00f7d7bad966dbfd83eca142cf2caa4dd7",
+      "sha256": "2e8c8ba1e7a200cd83dfbf9c746b8e00f7d7bad966dbfd83eca142cf2caa4dd7",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/languages/yaml.min.js",
+      "target": "platform/web/study/vendor/highlight/languages/yaml.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7010955f1f87aef1de085483d79d42817544aaf03c4f57a6fd4eb838f2cdf609",
+      "sha256": "7010955f1f87aef1de085483d79d42817544aaf03c4f57a6fd4eb838f2cdf609",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyCode.css",
+      "target": "platform/web/study/studyCode.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "d0a0540c034c42464bf54af8608838f14588cb3f2dba7c616c3ae7e44fe4f963",
+      "sha256": "d0a0540c034c42464bf54af8608838f14588cb3f2dba7c616c3ae7e44fe4f963",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "3dworkbench/web/components/mermaidRenderer.mjs",
+      "target": "platform/web/components/mermaidRenderer.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "5006117270cf2480dc003a2a8a5a29170b0e3259354045df96c951c20fd95b41",
+      "sha256": "fb666d6e20c5d3007db13a259ccf43c5fa047b8f8c3305a134e735fe918dac55",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/vendor/purify.es.mjs",
+      "target": "platform/web/vendor/purify.es.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "e1e0979b0060f720c28911ced4ac87ae02bfaf7ce94b19b38c96d1722e09596d",
+      "sha256": "e1e0979b0060f720c28911ced4ac87ae02bfaf7ce94b19b38c96d1722e09596d",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/vendor/mermaid.min.js",
+      "target": "platform/web/vendor/mermaid.min.js",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "336df803d87a38b70a01e736e666c8f7601d2ce42f5e47c8fafe5d721074b9a3",
+      "sha256": "336df803d87a38b70a01e736e666c8f7601d2ce42f5e47c8fafe5d721074b9a3",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/components/mermaidBridge.mjs",
+      "target": "platform/web/components/mermaidBridge.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "ec62384b10747ad2a1cbc67e0284f3680107fbfd88039f429d3b3c62575a0c30",
+      "sha256": "ec62384b10747ad2a1cbc67e0284f3680107fbfd88039f429d3b3c62575a0c30",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/mermaidStore.mjs",
+      "target": "platform/web/components/mermaidStore.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "80e7a9eb32c7dd34f762f35b2e81480a1b09f4ea386f69f0fb9cda24d14e4fd9",
+      "sha256": "80e7a9eb32c7dd34f762f35b2e81480a1b09f4ea386f69f0fb9cda24d14e4fd9",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/fileAssets.mjs",
+      "target": "platform/web/fileAssets.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0ca9749e39852e6d3fa74fb6b4d6cb084619cbd4cd57a1bef45e8757c76ef912",
+      "sha256": "a8033d5fb8868fbbcfe57e62141796df828248beeff2d5c5c29b6fd964efe749",
+      "adjustedImports": true,
+      "adaptation": "Allow a pane-scoped client to carry its own identity on file metadata, content and uploads. Shell callers keep the existing transport."
+    },
+    {
+      "source": "3dworkbench/web/components/mermaidViewer.mjs",
+      "target": "platform/web/components/mermaidViewer.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "cb1de3b086ecfc75ea19680e4bf08d9846e821f5f2e3321a0d2f560845edf5bc",
+      "sha256": "cb1de3b086ecfc75ea19680e4bf08d9846e821f5f2e3321a0d2f560845edf5bc",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/mermaidViewer.css",
+      "target": "platform/web/components/mermaidViewer.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "be42699f9a674d093fd30fd26ad5fed4acdee9abf51694cf0df3a5f84378f004",
+      "sha256": "be42699f9a674d093fd30fd26ad5fed4acdee9abf51694cf0df3a5f84378f004",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/mermaidBridge.css",
+      "target": "platform/web/components/mermaidBridge.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "671aab0b8b1f2f13d08bf4f3c9116afddae33b87eed21b2c9a5c359661b052a8",
+      "sha256": "671aab0b8b1f2f13d08bf4f3c9116afddae33b87eed21b2c9a5c359661b052a8",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/dialogs.mjs",
+      "target": "platform/web/components/dialogs.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "d805ae719b52a0017bb8ed5a6cfd551dea35958cf67521503cd4c64f98cd988a",
+      "sha256": "d805ae719b52a0017bb8ed5a6cfd551dea35958cf67521503cd4c64f98cd988a",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "study-kb/web/studyTaskContracts.mjs",
+      "target": "platform/web/study/studyTaskContracts.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "4da8fab8ff8d0f4074d2c602c4c1b9cd50ea52bf072e2b715b1ea363fb074397",
+      "sha256": "58b15c8ac51f525e51cc10d19fc8f61d2217c41d357af34ea9a82d1b1ac8d7fc",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyTaskEditor.mjs",
+      "target": "platform/web/study/studyTaskEditor.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "530dc4807fbb505d3d50a5a00240d394d0de188fc3e24723cec2db3ff85515cf",
+      "sha256": "0a78e5afd5749df8e68309c96e0bd693cdbf6e567032b262f7ad0e01b9ed15b7",
+      "adjustedImports": true,
+      "adaptation": "Preserve upstream behavior while wiring PlatPlus instance lifecycle, SQLite storage, interaction targets, or workflow operations. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyTaskDrag.mjs",
+      "target": "platform/web/study/studyTaskDrag.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6e85bc954c5d2aa4bf11556fedc0101808a926a2fe391be27f5ba06fea4398dd",
+      "sha256": "aa18b900e7b6ff68c01cfee86bd693c834d9283a3fed3ae0c3b0c31a833a5205",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyCalendar.mjs",
+      "target": "platform/web/study/studyCalendar.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "bf79cff97a368bee37991aa71f3ebc6e0f52af465a5ca9627688bbc1d766a82b",
+      "sha256": "1995998f1bc83296d5d1019875ba9792586fb1c568e905d5167683ea5612a99b",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Annotate event cards with their module record so the host gesture layer can resolve them (ADR 0017). Use v2 module identities directly for workbench gestures."
+    },
+    {
+      "source": "study-kb/web/studyUiFeedback.mjs",
+      "target": "platform/web/study/studyUiFeedback.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "217bbdff93ef1c21b4d891bc117a5f7fce2871b00ed63bf8e5df65dc319d258b",
+      "sha256": "217bbdff93ef1c21b4d891bc117a5f7fce2871b00ed63bf8e5df65dc319d258b",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "3dworkbench/web/components/sortableList.mjs",
+      "target": "platform/web/components/sortableList.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "b2d5e8a3b8043a13091e924f0e406aa71afbfe3c958823ca438bc3dfadc403ca",
+      "sha256": "10282ed3ae99b51904c2ce2c989e52ecc33527f2822c88b7e73757b6963d4d6f",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "study-kb/web/studyTaskFacets.mjs",
+      "target": "platform/web/study/studyTaskFacets.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "f542d36ae8f06c3f2e0956809614724ac64648d07fb41ef16aba662d8e7f9a00",
+      "sha256": "eaa669d801b628798279d40d16ae72938d478619ecf2bc2ff5030b62a420e347",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studySchedule.mjs",
+      "target": "platform/web/study/studySchedule.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2407214551b05fc4c7edc6efca2228e98f26f11116d3c32a608ec8cb5c762a62",
+      "sha256": "723701c7e070c121ca7b2459c7b03e0e07e1e5f923623343c7a55a909240eb81",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Editor checks come from studyPlanRules.mjs (plans up to seven days, deadline strictly after the start, all-day items keep a timed deadline); calendar fetch looks back seven days (ADR 0010). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyEntityLinks.mjs",
+      "target": "platform/web/study/studyEntityLinks.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0f0f05ace4991bfeb1a635ba39bd7105df25452a9c0cea95757db1519c576a98",
+      "sha256": "0f0f05ace4991bfeb1a635ba39bd7105df25452a9c0cea95757db1519c576a98",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyTimers.mjs",
+      "target": "platform/web/study/studyTimers.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7d9bc5f7abea20bc1a4b55fcf4647bae3dd7b1347b8b05b2a5229dde466018b2",
+      "sha256": "971c111e2837b8d4de762c903ca13610d0f3d51796161a63a80d02805ee73d6a",
+      "adjustedImports": true,
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Pomodoro icon resolved from the conventional /plugins/study.pomodoro/assets/ URLs; the former /api/plugin/icon routes do not exist. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): the study UI kit is shared by the platplus/2 panes, which answer its requests with their own functions. A subject chip of a linked task reads 任务：<title> from the host's reference view. Render the Pomodoro leaves with the same theme-aware secondary mask as the launcher. Use v2 module identities directly for workbench gestures."
+    },
+    {
+      "source": "3dworkbench/web/inlineCellEditor.mjs",
+      "target": "platform/web/inlineCellEditor.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0bc04d703793dfd1aec8c1e9ecf92195b177d564876f779f92c4abb31010b1ec",
+      "sha256": "9323d3f6d0df81ca028e070df5372a3a76348d0c39593c6088d94f21b702c2c8",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "study-kb/web/studyCalendarPlugin.mjs",
+      "target": "platform/web/study/studyCalendarPlugin.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "daaca3a933308f762ad5c18fea84fc4190190657ed81e0a19dd98bd70cc73cbf",
+      "sha256": "0d768c23913ee880262ddf6ef785db9574594dcb064efe432e1585aff8b49000",
+      "adjustedImports": true,
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Use v2 module identities directly for workbench gestures."
+    },
+    {
+      "source": "study-kb/web/studyTreeWorkspace.mjs",
+      "target": "platform/web/study/studyTreeWorkspace.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "40640795b9664df08f569149c1e3578cc90b6fea84ed1c0e38e3a46ae44a55d8",
+      "sha256": "e7f4b9602134be56588bd8701edf546754607a2092ea571180b1bd20653b8bc8",
+      "adjustedImports": true,
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Cache key of studySchedule.mjs bumped for the shared plan rules (ADR 0010). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Route node move commits through the unified module gesture host (ADR 0017). Use v2 module identities directly for workbench gestures. Use configured exchange actions for the official mind-map pane. Render the plugin’s own data exchange actions in the map and its library."
+    },
+    {
+      "source": "3dworkbench/web/pluginConfigManager.mjs",
+      "target": "platform/web/pluginConfigManager.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "987ad48cc3dd5b1e01087effffe53638033deffdbdaefc4ad83f6fd95e0b64f7",
+      "sha256": "ae779a316537b118ce98cd853c708bc2fad7e05e4bba0f3c92d5455a89690de6",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/treeMapping.mjs",
+      "target": "platform/web/treeMapping.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "27cb3d6ca99868ddbe7dd16ab8d87a5b3864f01e7e13fe9ef7fe6551cf824d99",
+      "sha256": "31e285fa1ee01dd7856a3bc3f2ca7f644e36ec6b72bc14b2546897d4846860eb",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/pluginDataEditor.mjs",
+      "target": "platform/web/pluginDataEditor.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7f9031fa6f3af7b830ca3c28f8bd3a100ea4e5e5a53f886f70bcd8250c60191c",
+      "sha256": "7f9031fa6f3af7b830ca3c28f8bd3a100ea4e5e5a53f886f70bcd8250c60191c",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/configFieldHelp.mjs",
+      "target": "platform/web/configFieldHelp.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3d666594445e2814e3204a06962cda35b3f6d61bf72332f69c26ebabfcfdd9b0",
+      "sha256": "a19b645e998713486dcf10230b26dd89b849fc2fcca9cbf2d169386affff1026",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/searchableCombobox.mjs",
+      "target": "platform/web/searchableCombobox.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "882a996933d6c0acb3ad2811937da523bf382ae219b132f10873d15f0fe901cc",
+      "sha256": "9725ba8946d01f603bef31f38d0c1b51bcec3f993803bff8bf8535bb7a4b6d27",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/tablePreview.mjs",
+      "target": "platform/web/tablePreview.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "fb571f3f0c5eb89453d0d1f344430ea4ba77e284b7808c1809594bbe272ff821",
+      "sha256": "af1db7fc3c19da6c0a031cf1514deafeb842cb45043e80534accadb1d7501cf9",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/workbenchPlatform.mjs",
+      "target": "platform/web/workbenchPlatform.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "f79cec72ddae091a63ec4aea438c7cdfeeae5050904045b89c22e3093ca7c092",
+      "sha256": "c06a31d33fb692fa343aa13cd9dc806f43c014c686d71ea31285d027b2f631d0",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/tableSurface.mjs",
+      "target": "platform/web/components/tableSurface.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "5270f47d4b3c0403acbedc2e12b1d20d8643b0fffbc00b2bcb2f95dac9a027ce",
+      "sha256": "9441243f579d222863987cd6ce0b34c357952b7cb9fb3b36bb36d334e8c36fe8",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/cellContent.mjs",
+      "target": "platform/web/cellContent.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "12d3d7da3c3bf7ab55f8fc85caff49d940194f145db947f743a273999b54d474",
+      "sha256": "bed4458a50f70842992ffdb00ea6faffc1d54ae1e41d67d82ace41fbdf9cdbb5",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/helpPanel.mjs",
+      "target": "platform/web/systemTools/helpPanel.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "96893ad75d02fc9a856e006a930682ebbec2ced9046daaa501aae7d993461aca",
+      "sha256": "d97fdacb80dfb538e0cd7686750123c265758112f22f2d8c91e3a58ac07df345",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/helpCatalog.mjs",
+      "target": "platform/web/systemTools/helpCatalog.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "42fda87f9a04e308e856ec39c4feda942300219ea526cdf1c1dd0ed8de0e5cc4",
+      "sha256": "668ead3b7e84107660c2bf186ff08956a003068523cb1083931219c10625ae49",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/manualReader.mjs",
+      "target": "platform/web/systemTools/manualReader.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "e3deb0a429cae0debb0dc0faeb5157bb664afb0a5c648283083b5a4800210607",
+      "sha256": "0fcf241a5cf482cbace8755fed84cab0ce4e4280562c7bc8b310a2b071d6c633",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/manualValidation.mjs",
+      "target": "platform/web/systemTools/manualValidation.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "d63060e1cf7ea976bf68ba0407b8f2f02b054a1ab246cc494a0c7794d6bcf20f",
+      "sha256": "02748f3e9d2a34ca42750559a63362bd4b4bf09a078da3bc2511bf1929a93c3a",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/help.css",
+      "target": "platform/web/systemTools/help.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "20e52f15e7de86e4dab8c5a22cbd5cfc1f9fc52f58d8a4ec9cc54f54d5d92100",
+      "sha256": "2bc3567e48e9385c2fe15aa1b7735174c9d1859b07e457f517efd353376260d3",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/collectionBundleActions.mjs",
+      "target": "platform/web/collectionBundleActions.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "1822e1334e7e4767da3e057e3c1557f8a012a9eab178ffd62bc12b592a0a5357",
+      "sha256": "b67a15cc4ab6c9de42b0bf69708d426a32df74a14b7a1e9f5cc7262741f2701a",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/cellWorkflow.mjs",
+      "target": "platform/web/cellWorkflow.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "9e240496183a995e8b087581bcb73cbe9492e0377fb506666ab3a8d7ea20e4b2",
+      "sha256": "83dd19cc9f0a8682292722ed967217f2b02aa03193f19c09fe4f4be36d11a70d",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/editorExpansion.mjs",
+      "target": "platform/web/components/editorExpansion.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "c62d96c1f4287af04e24cb8ba8d569fd813ac43c649842b31acbeb1568c15195",
+      "sha256": "c58efdad173126ff6471bd4cda0e0714445d447bf368dc37069c881caff47d58",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/planActions.mjs",
+      "target": "platform/web/planActions.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "f1cd18607d237583b9a9ce94774f86ec6658449eb3f00fd8c6e80b29f8c0d60f",
+      "sha256": "f1cd18607d237583b9a9ce94774f86ec6658449eb3f00fd8c6e80b29f8c0d60f",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/treeArticle.mjs",
+      "target": "platform/web/treeArticle.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "9f4c01701b955c38d466f4ec329283f7b93c7d19eedbe263898e36938e8bb0b6",
+      "sha256": "9f4c01701b955c38d466f4ec329283f7b93c7d19eedbe263898e36938e8bb0b6",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/manualDigest.mjs",
+      "target": "platform/web/systemTools/manualDigest.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "a539b35a61cfa7af57883f4c342c85a10f857a0fcfc262654171a9a379a5037e",
+      "sha256": "b58a4bf3de397f1bb37b552f927506a27b4e55386b530becbb668564544ebe17",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/articlePrint.mjs",
+      "target": "platform/web/components/articlePrint.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "08bb2add36aaf471132eadd9c3edea0c571d30816312f8abe4c96b4af4a50fd4",
+      "sha256": "08bb2add36aaf471132eadd9c3edea0c571d30816312f8abe4c96b4af4a50fd4",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "3dworkbench/web/components/articleTools.mjs",
+      "target": "platform/web/components/articleTools.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "8e0873d4b88214766f406216a41677d943028f839148bf50d3d3eb41a6ec405b",
+      "sha256": "8e0873d4b88214766f406216a41677d943028f839148bf50d3d3eb41a6ec405b",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "study-kb/web/studyEditorAutosave.mjs",
+      "target": "platform/web/study/studyEditorAutosave.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "29220a8e691e930c3f190ef061e45aad00913d2bebf4445e0b34c408e7fc2502",
+      "sha256": "29220a8e691e930c3f190ef061e45aad00913d2bebf4445e0b34c408e7fc2502",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyRequestId.mjs",
+      "target": "platform/web/study/studyRequestId.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "07bc08597eaa2cdd53d71504858ac8891838cdaefe3ae6998fde3f7dfe9d77bf",
+      "sha256": "07bc08597eaa2cdd53d71504858ac8891838cdaefe3ae6998fde3f7dfe9d77bf",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyEditorExit.mjs",
+      "target": "platform/web/study/studyEditorExit.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "126c7cb3bdeb8e140f9ef351203b7ae4a5301b9e3ac39ac9418d89eabe8e694a",
+      "sha256": "126c7cb3bdeb8e140f9ef351203b7ae4a5301b9e3ac39ac9418d89eabe8e694a",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyNodeInlineEditor.mjs",
+      "target": "platform/web/study/studyNodeInlineEditor.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "295b5e79090b47ddd3dd35774bee83bae3765c82bbb61616aff9ec188897fb78",
+      "sha256": "918fffe1321bcea566c1887e0a0b910d5e0efda59e5eb766cb4479de0eb81a85",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "3dworkbench/web/components/planCardList.mjs",
+      "target": "platform/web/components/planCardList.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6f048f6902a3ebff51cfd32b57c440c2a68e4294ca1614aa250a0663f4a25a04",
+      "sha256": "6f048f6902a3ebff51cfd32b57c440c2a68e4294ca1614aa250a0663f4a25a04",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+    },
+    {
+      "source": "study-kb/web/studyTasks.css",
+      "target": "platform/web/study/studyTasks.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "ac33d6591a408295dd3067d40fe82f526046b6e15398aa5abbaa9dcce1121ff4",
+      "sha256": "afcd163d4cae321537e957770eaa30cbc5e9c5c418bffd1f0b13139810575220",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyCalendar.css",
+      "target": "platform/web/study/studyCalendar.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "9a8c436ec86c5146d9b5ac909115b75c19299ad287af29b6c38651cbf98414cd",
+      "sha256": "9a8c436ec86c5146d9b5ac909115b75c19299ad287af29b6c38651cbf98414cd",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/studyAppearance.css",
+      "target": "platform/web/study/studyAppearance.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0c805b44534973dd646395745d8e7ee3edecd6facb9b5d2d807e5249b236d336",
+      "sha256": "0c805b44534973dd646395745d8e7ee3edecd6facb9b5d2d807e5249b236d336",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/styles.css",
+      "target": "platform/web/study/styles.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "87ee958ed8ea1bd864e5895d695e48dd69684930de56687a03d4346cd34ecbe3",
+      "sha256": "fe3cfcd1ac436aae78b52a1a27588fba7bfa4841568db0466f8dd4222358b4c3",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/marked.LICENSE.md",
+      "target": "platform/web/study/vendor/marked.LICENSE.md",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c",
+      "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/dompurify.LICENSE",
+      "target": "platform/web/study/vendor/dompurify.LICENSE",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "1b02e03c3fb4f87d476c128f0eb9def1f5a1709d28b180465228bd41574623b7",
+      "sha256": "1b02e03c3fb4f87d476c128f0eb9def1f5a1709d28b180465228bd41574623b7",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/web/vendor/highlight/LICENSE",
+      "target": "platform/web/study/vendor/highlight/LICENSE",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490",
+      "sha256": "6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490",
+      "adjustedImports": false,
+      "adaptation": "Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+    },
+    {
+      "source": "study-kb/tools/study_rrule.py",
+      "target": "plugins/official/tasks/backend/tasks_rrule.py",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3317285115ba02ffba996c3773d65ffac45bc22c2e1c02de13ed9fa23ab449bf",
+      "sha256": "a96469618528da5754b73e05310d89f6d2d953d342661218c256526e16bf3f6c",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into study.tasks, unchanged, as the recurrence rules of its occurrences."
+    },
+    {
+      "source": "study-kb/tools/study_fsrs.py",
+      "target": "plugins/official/review/backend/review_fsrs.py",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2b959a9709481fdb916d9a76842b1fbfa24e0baaf35920e5c1f9287643908e5a",
+      "sha256": "4238b1c29a41a3028a3b8c6621dfe54198d40acc4a40f2afe1db89a95e6edf0c",
+      "adjustedImports": true,
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into study.review, unchanged, as its scheduling algorithm."
+    },
+    {
+      "source": "3dworkbench/python/tree_model.py",
+      "target": "platform/backend/tree_model.py",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "9ab267c13531be7c1343a8ae1d8f172937d9f6ea8d162a14ddc0e377f6ed5a68",
+      "sha256": "3c87d1e02dde3d28afa78908a241d2ab9663cc34e56dc742b735da5cfa126772",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/python/plugin_units.py",
+      "target": "platform/backend/plugin_units.py",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2b3929ea0ea5a2132d6d47346b20970d76c2988dcb0ba0ab25e38dd7c5c1e591",
+      "sha256": "380e7fa4e73dcb8d8195c90c4b271e7c0d38ddb8e66f86a41fd500a45b7dfaaf",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.schedule/plugin.json",
+      "target": "plugins/official/tasks/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "d77d91c6c73672ce4d5aed6dad3089dfe5577196402cee41753622e971a45618",
+      "sha256": "29a8bea2d10b34bf4d5a259657101491fc1aec8e9a108126391ee47783e1ccab",
+      "adjustedImports": true,
+      "adaptation": "Adapt interfaces, workspace storage or test fixtures to PlatPlus while retaining the original source hash. Rewritten to platplus/1 (ADR 0004): like entities, slots and views; names moved to locales. Rewritten as a platplus/2 manifest (ADR 0016, redesign 9.2–9.6): abstract tables, modules with gestures, functions and checks; the operations of the source become functions of this plugin, run by the host on the tables it is bound to."
+    },
+    {
+      "source": "study-kb/plugins/study.schedule/icon.svg",
+      "target": "plugins/official/tasks/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "65dd3f224d78d56d1c4aff70e62a196ded45d153c10a6b74af4961f998acbda7",
+      "sha256": "65dd3f224d78d56d1c4aff70e62a196ded45d153c10a6b74af4961f998acbda7",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.calendar/plugin.json",
+      "target": "plugins/official/calendar/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "852a9d4d1d603b9678b7240973c87e5968b21819e11d575ea2a44d2d5de527a9",
+      "sha256": "04353843b5102ddce9333f4521ec7f2c5fc1b94db003180faab54b0160dd7836",
+      "adjustedImports": true,
+      "adaptation": "Adapt interfaces, workspace storage or test fixtures to PlatPlus while retaining the original source hash. Rewritten to platplus/1 (ADR 0004): like entities, slots and views; names moved to locales. Rewritten as a platplus/2 manifest (ADR 0016, redesign 9.2–9.6): abstract tables, modules with gestures, functions and checks; the operations of the source become functions of this plugin, run by the host on the tables it is bound to."
+    },
+    {
+      "source": "study-kb/plugins/study.calendar/icon.svg",
+      "target": "plugins/official/calendar/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2f7478017e2082f0770f679938b94b206b94b80658efa6211c693ee1102526f4",
+      "sha256": "2f7478017e2082f0770f679938b94b206b94b80658efa6211c693ee1102526f4",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.stopwatch/icon.svg",
+      "target": "plugins/official/stopwatch/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "b9b34a074338334b909ea0cd7c5733d90a833acfa4cebe7dc17432970591b90b",
+      "sha256": "b9b34a074338334b909ea0cd7c5733d90a833acfa4cebe7dc17432970591b90b",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.stopwatch/plugin.json",
+      "target": "plugins/official/stopwatch/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "58fd8c95a879ca830b447eb40e4366b1bf76048fe10de10ae83b1283bbea9728",
+      "sha256": "86f147bad1135f33d389b9d82fa91f3e80d1acbc38ffba3d786398a2941ce937",
+      "adjustedImports": true,
+      "adaptation": "Rewritten to platplus/1 (ADR 0004): a like entity over the stopwatch sessions and views named after the stopwatch tiers (mini, compact, wide, standard); names moved to locales. Actions run under the stopwatch.* operations of study.productivity. Rewritten as a platplus/2 manifest (ADR 0016, redesign 9.2–9.6): abstract tables, modules with gestures, functions and checks; the operations of the source become functions of this plugin, run by the host on the tables it is bound to."
+    },
+    {
+      "source": "study-kb/plugins/study.pomodoro/plugin.json",
+      "target": "plugins/official/pomodoro/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "88296647dfea144b2c910042805563bede5b0ec6bc71c3e799a8f0dbb454d1fe",
+      "sha256": "5ef996ba865605b0e0fe5d205b2c4decab61c3ef6c613f8fb78c466a0b4de498",
+      "adjustedImports": true,
+      "adaptation": "Adapt interfaces, workspace storage or test fixtures to PlatPlus while retaining the original source hash. Rewritten to platplus/1 (ADR 0004): like entities, slots and views; names moved to locales. Rewritten as a platplus/2 manifest (ADR 0016, redesign 9.2–9.6): abstract tables, modules with gestures, functions and checks; the operations of the source become functions of this plugin, run by the host on the tables it is bound to."
+    },
+    {
+      "source": "study-kb/plugins/study.pomodoro/icon-accent.svg",
+      "target": "plugins/official/pomodoro/assets/icon-accent.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "b0fa73838d07eab603dff5762252f78a0af4efa68ec650c6693ead2ad542cb6c",
+      "sha256": "c9a90584398376bd146dd845c3f09bf22ff9ab80e8c498278b64b7a806e22413",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.pomodoro/icon.svg",
+      "target": "plugins/official/pomodoro/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "53173a49d0ef6b0e91ec5ecb8ae8dba252ccf4269a2de6111d07c1e799bdceeb",
+      "sha256": "429135367cf14172458af652d07ca3a09fa4429cd52ba9470c73f6d73950c02f",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.node-tree/plugin.json",
+      "target": "plugins/official/mindmap/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "f6e7e79d61f09a47fb612db060478cc5b26e3ef3b5284758368dce7ba5667101",
+      "sha256": "202437aa51454ccdb8c3d526eb4c4ec79054a0fc8901101883b2676286f58baf",
+      "adjustedImports": true,
+      "adaptation": "Adapt interfaces, workspace storage or test fixtures to PlatPlus while retaining the original source hash. Rewritten to platplus/1 (ADR 0004): like entities, slots and views; names moved to locales. Rewritten as a platplus/2 manifest (ADR 0016, redesign 9.2–9.6): abstract tables, modules with gestures, functions and checks; the operations of the source become functions of this plugin, run by the host on the tables it is bound to."
+    },
+    {
+      "source": "study-kb/plugins/study.node-tree/icon.svg",
+      "target": "plugins/official/mindmap/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "dba582a7aad2087b5972c10462cab72a3399e70d589fd43ce5c7cdca9c9b201f",
+      "sha256": "aadc39e3436fb30f4f45a679f1a88e4a2d3e7d5651c9f62c7c3b357e72d38399",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/python/workbench_plugins.py",
+      "target": "platform/backend/workbench_plugins.py",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceSha256": "8607f83444e8749db0ef8fefa35ea196ae4cb5f07a998d4335a7454bbba3ba5b",
+      "sha256": "7997dce8eebacebc0a4f3aa6e6fec1ef73f8eeeda5d0da84c0cfb8ea94162dcb",
+      "adjustedImports": false,
+      "adaptation": "query_rows marks its statements as a saved query for the active operation guard (access_guard.saved_query), so operations that declare savedQueries may read what a saved map query reads (ADR 0008)."
+    },
+    {
+      "source": "3dworkbench/web/vendor/mermaid.LICENSE.txt",
+      "target": "platform/web/vendor/mermaid.LICENSE.txt",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceSha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
+      "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/web/vendor/dompurify.LICENSE",
+      "target": "platform/web/vendor/dompurify.LICENSE",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceSha256": "1b02e03c3fb4f87d476c128f0eb9def1f5a1709d28b180465228bd41574623b7",
+      "sha256": "1b02e03c3fb4f87d476c128f0eb9def1f5a1709d28b180465228bd41574623b7",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/python/file_assets.py",
+      "target": "platform/backend/file_assets.py",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceSha256": "35b1dd9d4213428133ccc2ed1e90bb427fd45e768e86463f776d804c155997c7",
+      "sha256": "35b1dd9d4213428133ccc2ed1e90bb427fd45e768e86463f776d804c155997c7",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/python/file_blob_store.py",
+      "target": "platform/backend/file_blob_store.py",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceSha256": "00030c9a446a823f62f57f581bb6d0ba1807ddac2e3cfac0a8dd67e2bd11aaa7",
+      "sha256": "80ebc0a2e4664ff6efa1d1f05a1fc6e094071b33ca9b2af9c02aac045acb1e73",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/python/file_references.py",
+      "target": "platform/backend/file_references.py",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceSha256": "3c12116aef00d173bbf4f6eb764b2354a550b9ef0e2a9a3568b02a0b47068a99",
+      "sha256": "aa3a632a5465e13bcd056ab5f636b7ebff048a196da9e1607274818cf81115bf",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/python/file_unit_resources.py",
+      "target": "platform/backend/file_unit_resources.py",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceSha256": "16908f261dc95a0e036575429ae14ce6b3b09e9c640e4fcefe24f4ac25e87600",
+      "sha256": "e22ef3f032d893e2d9149bf6bae1c8c0c18e713f7290b8875f5f9a434ddad5e0",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/tests/test_calendar.mjs",
+      "target": "tests/test_migrated_calendar.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "f9faa69d13b76f53f7d6036a9528fd28f0f7880efaff24e270c48ade3d051964",
+      "sha256": "462d57124ecad45859440f9d5de97bd95e2a782cfa44fcbba649ff5cc3d67af1",
+      "adjustedImports": true,
+      "adaptation": "Point regression fixtures at PlatPlus modules and isolated SQLite storage. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): imports the study UI kit from platform/web/study."
+    },
+    {
+      "source": "study-kb/tests/test_task_workspace.mjs",
+      "target": "tests/test_migrated_task_workspace.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": true,
+      "sourceSha256": "f44e1f5f478dc5acf2039b4fd2a5a578734f80e32d87b9a88a7d491dcd55eaf1",
+      "sha256": "6bbdf93878cd84a937864f94d09073ac337a3481d9f71804305fc6a3ed31dc27",
+      "adjustedImports": true,
+      "adaptation": "Run migrated UI tests against PlatPlus paths. The standalone stopwatch layout threshold belongs to the original host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): imports the study UI kit from platform/web/study."
+    },
+    {
+      "source": "study-kb/tests/test_study_timers.mjs",
+      "target": "tests/test_migrated_study_timers.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "bf11445e9e44d34fec97abf740a49ecf8c5a61f1a20226ecba9b05dea0310495",
+      "sha256": "062c5c1341a9cb920ff75c877087bb701692ce1138151c498f6ea27deeb79f24",
+      "adjustedImports": true,
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): imports the study UI kit from platform/web/study."
+    },
+    {
+      "source": "study-kb/plugins/study.table-grid/icon.svg",
+      "target": "plugins/official/table-grid/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "66bd74c69eb3ae2a20924645c736f8064ca7a8ad8ff0eec95bca004186faf9e6",
+      "sha256": "66bd74c69eb3ae2a20924645c736f8064ca7a8ad8ff0eec95bca004186faf9e6",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.table-grid/plugin.json",
+      "target": "plugins/official/table-grid/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "374395876ce80626d38f643c70e7b724868f57875e9c22bac82fd667729fc33c",
+      "sha256": "90c308cccc77344e3bd67e85f7e84918a7e887829ad4274fb07d87336dbfa9c0",
+      "adjustedImports": true,
+      "adaptation": "Migrated to platplus/2 as a system plugin with separate records.read, records.update and records.delete grants. The host preserves the existing rows input for per-pane binding and the compact and standard views."
+    },
+    {
+      "source": "study-kb/plugins/study.table-catalog/icon.svg",
+      "target": "plugins/official/table-catalog/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "44f752f58cbb2a8700edfcdb3736de3b1bbe0800141f2f125891a2fc92ca3786",
+      "sha256": "44f752f58cbb2a8700edfcdb3736de3b1bbe0800141f2f125891a2fc92ca3786",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.table-catalog/plugin.json",
+      "target": "plugins/official/table-catalog/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "599ab7935dfbbd2407d974179f18ae518e4266790112bf27ed0aa1db3fe9bbcd",
+      "sha256": "a28a6e9c637d8b52af0fede4289b63e49470fbd5255f2300f11a0257b8e31b28",
+      "adjustedImports": true,
+      "adaptation": "Migrated to platplus/2 with schema.list access, the view help target and the existing compact and standard views. Names remain in locales."
+    },
+    {
+      "source": "3dworkbench/web/components/tableGrid.mjs",
+      "target": "plugins/official/table-grid/web/main.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6e9fb7cc76d1c23d2535cd1ba59a4b6aae6c7f4e4e3f040878031e3bc8815a36",
+      "sha256": "8c74f6bc8ec7e2e63e6788af5a9d7ea223461f888c7c6107a0af8124f0d87ded",
+      "adjustedImports": true,
+      "adaptation": "Use the v2 host-scoped read service to list available sources. Existing pane bindings, pagination, row leases, version checks, delete impact and write notices remain. Refresh the visible rows and actions when grants change. The root uses the v2 view module for help."
+    },
+    {
+      "source": "3dworkbench/web/components/tableCatalog.mjs",
+      "target": "plugins/official/table-catalog/web/main.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "f3f98b26368cba8bdb0c2e24d7bf0c2f8ab55cab04c40d696490bf97bb27bbca",
+      "sha256": "fea094f64f414ca761094402ffac5f19feedb5e9b26ba36a2e6415c58208bc3d",
+      "adjustedImports": true,
+      "adaptation": "Use the v2 schema.list host capability to list business sources and open the grid pane bound to the selected source. Refresh visible sources when the operator grants or revokes catalog access."
+    },
+    {
+      "source": "study-kb/plugins/study.metrics/icon.svg",
+      "target": "plugins/official/metrics/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "11f2f97ca6a22669b8f76619ecb2f7b6ac3d0dec9170fee880ed4565d2ce2624",
+      "sha256": "11f2f97ca6a22669b8f76619ecb2f7b6ac3d0dec9170fee880ed4565d2ce2624",
+      "adjustedImports": false
+    },
+    {
+      "source": "study-kb/plugins/study.metrics/plugin.json",
+      "target": "plugins/official/metrics/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/system.git",
+      "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0206f2bed47e3990c19032a0a7662dada07f78de36aee9d650959951bafa4ece",
+      "sha256": "478f6bfce267b292176ea7a1ab1016a64f0fec4ea7a259da5517a90686b16a60",
+      "adjustedImports": true,
+      "adaptation": "Migrate to platplus/2 with owned dashboard settings, declared functions and explicit access to the scoped read-only query service."
+    },
+    {
+      "source": "3dworkbench/web/components/metricsPanel.mjs",
+      "target": "platform/web/components/metricsPanel.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3324e7cf708cb4e5012d097eb9149da09b903556a04a5a21d3b63ad0963a3eb9",
+      "sha256": "92f1c195810b477623e86f9ccc24a644342fcb04eb72fe7f682c6943d8b2a698",
+      "adjustedImports": true,
+      "adaptation": "Before taking a value or saving new SQL, show the measured read scope and let the user submit an approval request."
+    },
+    {
+      "source": "tools/workbench_api.py",
+      "target": "plugins/official/metrics/backend/study_metrics.py",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7daa2e7bbea17ca5581f83294961131ff04408a6b0c93c22ec374070a2153b11",
+      "sha256": "2acf87d130e9ef880ee21770f85a4a30da928e24f0b32d93f5c32f2ab7190584",
+      "adjustedImports": true,
+      "adaptation": "Run dashboard settings through v2 Context and SQLite measurement, approval and execution through the scoped query service. Keep existing metric identifiers and settings formats."
+    },
+    {
+      "source": "3dworkbench/plugins/official/table-print/icon.svg",
+      "target": "plugins/official/table-print/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7c272a85095dbe0c8809820c838534b2628265c7daaa528f17009f00d4efc6bb",
+      "sha256": "7c272a85095dbe0c8809820c838534b2628265c7daaa528f17009f00d4efc6bb",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/plugins/official/table-print/plugin.json",
+      "target": "plugins/official/table-print/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "59e01d96204c4d54545838869abbd354b6a80a3b034b809ceab97bda3f9dc854",
+      "sha256": "c5ef0d670cab08460460ee7f6b4387f6b83d03faee37d5e844161f5a156f63ca",
+      "adjustedImports": true,
+      "adaptation": "Migrated to platplus/2 with the read-only records.read capability, the existing per-pane binding and the compact and standard views."
+    },
+    {
+      "source": "3dworkbench/web/components/tablePrintPanel.mjs",
+      "target": "plugins/official/table-print/web/main.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "d1970558dfa79b2a448265e6d1f33f7b0ff5068113e127c10071b2a592cfbfdd",
+      "sha256": "2d26ab4807b1e4ff2bb812a00c0b88cd680eb99902c76c37eee6214e37956d3d",
+      "adjustedImports": true,
+      "adaptation": "Use the v2 host-scoped read service to list sources, retain printing from a per-pane binding in pages of 500 up to 2000 rows, and discard stale rows when grants change. The root uses the v2 view module for help."
+    },
+    {
+      "source": "3dworkbench/plugins/official/universal-visualizer/icon.svg",
+      "target": "plugins/official/universal-visualizer/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3664fcd27c6d2698620deea8634f81927abdd0b9c2f5a31b5f56ec0e6750e79e",
+      "sha256": "3664fcd27c6d2698620deea8634f81927abdd0b9c2f5a31b5f56ec0e6750e79e",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/plugins/official/universal-visualizer/plugin.json",
+      "target": "plugins/official/universal-visualizer/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0125c3f9bff85de56a4f6606645b63631ae35c81e30b03090c0ec0b6bf30db0f",
+      "sha256": "79dde41465ee0c3b2e4fb1e965a96aabf060951b58aeaf52f44c7873c62240a6",
+      "adjustedImports": true,
+      "adaptation": "Migrate the existing panes to platplus/2 and declare only file initialization, read and upload."
+    },
+    {
+      "source": "3dworkbench/web/components/universalVisualizerPanel.mjs",
+      "target": "platform/web/components/universalVisualizerPanel.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "f059ca0b791e267d07f1f06507bd245cf4d75b08728971d2c8e36bedefaaa6c6",
+      "sha256": "822a6f4801e2cd7bacae4a2ad9cd100d33d9defd5744e570dbdec90f682d117e",
+      "adjustedImports": true,
+      "adaptation": "Read and upload stored assets through the pane's scoped file client; retain visualization and direct local file preview."
+    },
+    {
+      "source": "3dworkbench/web/components/universalVisualizerPanel.css",
+      "target": "platform/web/components/universalVisualizerPanel.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "97bf2e970c586b693fd869a697d4d5d1eb1b423316a43761096b476fe6926edc",
+      "sha256": "97bf2e970c586b693fd869a697d4d5d1eb1b423316a43761096b476fe6926edc",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/plugins/official/sqlite-triggers/icon.svg",
+      "target": "plugins/official/sqlite-triggers/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "be9840bcba562993f1b42e3c7bf19010cc8e11fa4b123d8da4678c7295c52689",
+      "sha256": "be9840bcba562993f1b42e3c7bf19010cc8e11fa4b123d8da4678c7295c52689",
+      "adjustedImports": false
+    },
+    {
+      "source": "3dworkbench/plugins/official/sqlite-triggers/plugin.json",
+      "target": "plugins/official/sqlite-triggers/plugin.json",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6f0b8cfebfa1cc145b990fa040fd1694599025b9f9c8c166d2ef6d7c83667eda",
+      "sha256": "beb1c09346cb23d3fce83e7a9f101ffd0a55357b037a14851841bad43c69dd69",
+      "adjustedImports": true,
+      "adaptation": "Migrate the trigger panel to platplus/2 with separate listing, preview, creation and deletion services."
+    },
+    {
+      "source": "3dworkbench/web/sqliteTriggerPanel.mjs",
+      "target": "plugins/official/sqlite-triggers/web/main.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "b7836f42f796ad7b128f4fd48042ce45d4185684f2545f569cc8d4bb9dd6b923",
+      "sha256": "344f008f0987e14e5b712185d9fde8613e687a2ef1b07191f1e51dba0f7df379",
+      "adjustedImports": true,
+      "adaptation": "Use the pane's host service context and invalidate stale trigger previews when the input or editor changes."
+    },
+    {
+      "source": "3dworkbench/web/components/applicationLauncher.mjs",
+      "target": "platform/web/shell/applicationLauncher.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "b6f3092270a2eebcdaaffec8edacc619185f1095e3585fece442f9c561bfeafc",
+      "sha256": "af23583de7828b8a17b044f07d8e25bf8e97436460b05fd42b120a37f3238be5",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the old 3dworkbench shell for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Import paths point at the PlatPlus shell and current icons/sortable/touch modules."
+    },
+    {
+      "source": "3dworkbench/web/components/applicationLauncherState.mjs",
+      "target": "platform/web/shell/applicationLauncherState.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "b0c3b3016332ce2962826669b56c1207eec2d4e3c2c70f3e53977fc4750873c6",
+      "sha256": "b0c3b3016332ce2962826669b56c1207eec2d4e3c2c70f3e53977fc4750873c6",
+      "adjustedImports": false,
+      "adaptation": "Migrated from the old 3dworkbench shell for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Copied unchanged for pinned/directory state."
+    },
+    {
+      "source": "3dworkbench/web/components/applicationLauncher.css",
+      "target": "platform/web/shell/applicationLauncher.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "9a49823ccac24d35e1cfb15f6b55d358879c11bedd56a6549537e85868a4f257",
+      "sha256": "9a49823ccac24d35e1cfb15f6b55d358879c11bedd56a6549537e85868a4f257",
+      "adjustedImports": false,
+      "adaptation": "Migrated from the old 3dworkbench shell for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Copied as the shell visual source; only the stylesheet URL is supplied by the launcher module."
+    },
+    {
+      "source": "3dworkbench/web/components/anchoredPanel.mjs",
+      "target": "platform/web/shell/anchoredPanel.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2a79872d619d3dd7863bb0a7d1218de320c556b65610885d2717ab96c7543732",
+      "sha256": "2a79872d619d3dd7863bb0a7d1218de320c556b65610885d2717ab96c7543732",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the old 3dworkbench shell for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Import path points at the PlatPlus viewportGeometry module."
+    },
+    {
+      "source": "3dworkbench/web/pageTemplate.mjs",
+      "target": "platform/web/shell/pageTemplate.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2fefdcb34c45822d1433dd8e50f41469fdeda16bd9611a5cc828a8b1354c6e80",
+      "sha256": "7ebc084865f07a85c29e7d81a13ed9a1de9a8afdefac5fb4798834a8c04d8775",
+      "adjustedImports": true,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Page template format reused for host page templates."
+    },
+    {
+      "source": "3dworkbench/web/components/layoutThumbnail.mjs",
+      "target": "platform/web/shell/layoutThumbnail.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "2d18562abca6b1dbc677c466175c9d4950580b501459832a066c9799ff55c4f2",
+      "sha256": "2d18562abca6b1dbc677c466175c9d4950580b501459832a066c9799ff55c4f2",
+      "adjustedImports": true,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Layout thumbnail renderer reused for the PlatPlus page library."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/pageTemplates.css",
+      "target": "platform/web/shell/pageTemplates.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "7bdad7f951a964cf53bd7c06f47055322139c59e184c4a37635ea96ece7fa5e0",
+      "sha256": "7bdad7f951a964cf53bd7c06f47055322139c59e184c4a37635ea96ece7fa5e0",
+      "adjustedImports": false,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Page template dialog styles reused for the PlatPlus page library."
+    },
+    {
+      "source": "3dworkbench/web/components/dockBars.mjs",
+      "target": "platform/web/shell/dockBars.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "4007bfa43ddf241f6dad6eb778af9864d6c550c374311f5d0588c0427fda6e4b",
+      "sha256": "487a701643eb440192ce98fddf966ce4f430585214060be97f5cceaf7368f197",
+      "adjustedImports": true,
+      "adaptation": "The PlatPlus registry supplies one tool picker. The Dock positions it and manages its lifetime. Reuse the stylesheet loaded by the workbench shell and listen for load only on a dynamic stylesheet. Use the startup dock stylesheet and restore the original mount visibility."
+    },
+    {
+      "source": "3dworkbench/web/components/dockBars.css",
+      "target": "platform/web/shell/dockBars.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3c40ea16c38608ba5bed0fdd1483b52ad909808e43df8bc28d45e5a22cf9b122",
+      "sha256": "b27be623d061dc7dbf76225bd73d04d7fa5ec0e86ab953dce4ec2e640803ac2f",
+      "adjustedImports": false,
+      "adaptation": "The system toolbar uses one group surface, shared theme colors, accessible pin buttons and pane drop feedback."
+    },
+    {
+      "source": "3dworkbench/web/components/dockAllocation.mjs",
+      "target": "platform/web/shell/dockAllocation.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "024e27e0b20bc74bb3c53d4e5185da7e37f8b8219d55c07c58e5acb6a03bedad",
+      "sha256": "024e27e0b20bc74bb3c53d4e5185da7e37f8b8219d55c07c58e5acb6a03bedad",
+      "adjustedImports": true,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Dock width allocation reused."
+    },
+    {
+      "source": "3dworkbench/web/components/scrollEdges.mjs",
+      "target": "platform/web/shell/scrollEdges.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "14799b2b94b30acf4262cab19f9ea9e7b5ab5421bf76ef5dc442a1358ddc06a7",
+      "sha256": "14799b2b94b30acf4262cab19f9ea9e7b5ab5421bf76ef5dc442a1358ddc06a7",
+      "adjustedImports": true,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Dock scroll affordances reused."
+    },
+    {
+      "source": "plugins/official/component-lab/main.mjs",
+      "target": "plugins/official/component-lab/web/main.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "fbef3c794fb5b2669e9dde8c81f63648e3579c007f369e706844f4e51e72d6bc",
+      "sha256": "8807b768747e696cec6cb6b77cc113cda36e56fe27b36453303b75593039a892",
+      "adjustedImports": true,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Legacy component lab panel adapted to the current host mount contract."
+    },
+    {
+      "source": "plugins/official/component-lab/styles.css",
+      "target": "plugins/official/component-lab/web/styles.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3598e26ed06c513a4bf5cd2b5680bc107f39487108a9d9b6ed82d19bcd4a5726",
+      "sha256": "3598e26ed06c513a4bf5cd2b5680bc107f39487108a9d9b6ed82d19bcd4a5726",
+      "adjustedImports": false,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component lab styles reused."
+    },
+    {
+      "source": "plugins/official/component-lab/icon.svg",
+      "target": "plugins/official/component-lab/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "9368260315c2b5f590305607a01e4431feffae26f26496fc0454bf1108117a69",
+      "sha256": "9368260315c2b5f590305607a01e4431feffae26f26496fc0454bf1108117a69",
+      "adjustedImports": false,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component lab icon reused."
+    },
+    {
+      "source": "web/components/componentInventory.mjs",
+      "target": "plugins/official/component-lab/web/componentInventory.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6ac3979decf0c890aff41e2c67aaab211a11d144300cab6c627312b6f9c8e565",
+      "sha256": "6ac3979decf0c890aff41e2c67aaab211a11d144300cab6c627312b6f9c8e565",
+      "adjustedImports": false,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component inventory metadata reused."
+    },
+    {
+      "source": "web/components/componentRuntime.mjs",
+      "target": "plugins/official/component-lab/web/componentRuntime.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "0d51dc8db336ab280e59f692d14505baf722d1a8435ebbe3ff235af453ff3365",
+      "sha256": "0d51dc8db336ab280e59f692d14505baf722d1a8435ebbe3ff235af453ff3365",
+      "adjustedImports": false,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component lifecycle runtime reused."
+    },
+    {
+      "source": "web/components/lifecycleTrace.mjs",
+      "target": "plugins/official/component-lab/web/lifecycleTrace.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6a450c9b44d739ddb2306f2d7e8bfae3cfb35f033ebfec0ca474a298e0a4f19b",
+      "sha256": "6a450c9b44d739ddb2306f2d7e8bfae3cfb35f033ebfec0ca474a298e0a4f19b",
+      "adjustedImports": false,
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Lifecycle trace helper reused."
+    },
+    {
+      "source": "web/components/mermaidDesigner.mjs",
+      "target": "plugins/official/mermaid-designer/web/mermaidDesigner.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "580bcda82f5e78634f430799c1fc99a6b8f8d3ff5d7a4647b92610d3c85f0fa3",
+      "sha256": "9030590ea51f38a07af0879896caec239038324452a147b0018e66d866675e7f",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidDesigner.css",
+      "target": "plugins/official/mermaid-designer/web/mermaidDesigner.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "e6baa8f0d58c5e5c7dafe3588dfe7e1e3692825f973f3e344adf161e1b868eb5",
+      "sha256": "e6baa8f0d58c5e5c7dafe3588dfe7e1e3692825f973f3e344adf161e1b868eb5",
+      "adjustedImports": false,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidCanvas.mjs",
+      "target": "plugins/official/mermaid-designer/web/mermaidCanvas.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "603dac3bcee9c4516fe3640932705d23d4df72c43e4dccab08b663e2638af6c3",
+      "sha256": "777b64822fff96bc5f7fe2b517b78bab92ea9c73a488aa28f1f38768cddc9991",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidDocument.mjs",
+      "target": "plugins/official/mermaid-designer/web/mermaidDocument.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "07cff60dd5391f8d9cfc1bbda89d7e0b2ca145d2aab7d335f7017335796d7050",
+      "sha256": "07cff60dd5391f8d9cfc1bbda89d7e0b2ca145d2aab7d335f7017335796d7050",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidPalette.mjs",
+      "target": "plugins/official/mermaid-designer/web/mermaidPalette.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "1fd2ecca832a8cfd7a37daa56998a7c108ab4bfb28fd9be0548844f5df8d156d",
+      "sha256": "1fd2ecca832a8cfd7a37daa56998a7c108ab4bfb28fd9be0548844f5df8d156d",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidStore.mjs",
+      "target": "plugins/official/mermaid-designer/web/mermaidStore.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "80e7a9eb32c7dd34f762f35b2e81480a1b09f4ea386f69f0fb9cda24d14e4fd9",
+      "sha256": "1dc51aec19cc00474c09f58f404df775ad5f53744d34cab6fa4f27187eb6253b",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidRenderer.mjs",
+      "target": "plugins/official/mermaid-designer/web/mermaidRenderer.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "fb666d6e20c5d3007db13a259ccf43c5fa047b8f8c3305a134e735fe918dac55",
+      "sha256": "87d883a4e31d8471bf6e1f6c2254e488dded253da02b50674ed9b1a6ce818f25",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidBridge.mjs",
+      "target": "plugins/official/mermaid-designer/web/mermaidBridge.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "ec62384b10747ad2a1cbc67e0284f3680107fbfd88039f429d3b3c62575a0c30",
+      "sha256": "b823a6ed574bb1ec6e727e9abbb1a784bc4178ce465d66dfabff81911f00dfbd",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/components/mermaidBridge.css",
+      "target": "plugins/official/mermaid-designer/web/mermaidBridge.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "671aab0b8b1f2f13d08bf4f3c9116afddae33b87eed21b2c9a5c359661b052a8",
+      "sha256": "671aab0b8b1f2f13d08bf4f3c9116afddae33b87eed21b2c9a5c359661b052a8",
+      "adjustedImports": false,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "web/vendor/mermaid-flow/geometry.mjs",
+      "target": "plugins/official/mermaid-designer/assets/mermaid-flow/geometry.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "3b384b2c1f77cf9c510f09337c89101e1fc7ee7accffaac481e85ddb40c6640f",
+      "sha256": "3b384b2c1f77cf9c510f09337c89101e1fc7ee7accffaac481e85ddb40c6640f",
+      "adjustedImports": true,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "plugins/official/mermaid-designer/icon.svg",
+      "target": "plugins/official/mermaid-designer/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "c7b0a371049bb7f4bb3254ea82be1eba1f516abc0fcfa5c28526919f805557ae",
+      "sha256": "c7b0a371049bb7f4bb3254ea82be1eba1f516abc0fcfa5c28526919f805557ae",
+      "adjustedImports": false,
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+    },
+    {
+      "source": "plugins/official/plugin-manager/icon.svg",
+      "target": "plugins/official/plugin-manager/assets/icon.svg",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "11ab4b5fb85c08b64c4386702ec23c16d6d16287fac53de56b55b2661b90a123",
+      "sha256": "11ab4b5fb85c08b64c4386702ec23c16d6d16287fac53de56b55b2661b90a123",
+      "adjustedImports": false,
+      "adaptation": "Icon reused for the host-native plugin manager; its old platform API was not copied."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/themeService.mjs",
+      "target": "platform/web/systemTools/themeService.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "62f08fed78eec91402c667ef30a483ea5031edc084991a35c5a93924b801d983",
+      "sha256": "d2c42dd64f681e7b9f5b9aa727e6d1f2dcc75e8555f489c67ee4df0e0eec6c0d",
+      "adjustedImports": false,
+      "adaptation": "Preserve the PlatPlus default appearance and migrate its existing browser mode through the shared theme service."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/themeAssetStorage.mjs",
+      "target": "platform/web/systemTools/themeAssetStorage.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "65376a28f1b63d274ba49464badd9dd7d2246fffb9314cdc120c52156aa6ccd4",
+      "sha256": "65376a28f1b63d274ba49464badd9dd7d2246fffb9314cdc120c52156aa6ccd4",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/themeLibrary.mjs",
+      "target": "platform/web/systemTools/themeLibrary.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "53f508563072e5e35707a3e9b06a714e45e810dbf855ca10a56ddb0f50a1a734",
+      "sha256": "53f508563072e5e35707a3e9b06a714e45e810dbf855ca10a56ddb0f50a1a734",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/themePanel.mjs",
+      "target": "platform/web/systemTools/themePanel.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "92272ecef04c4cf56921fb9015a1b3cfcd6d5de3f22882079a7ba34a209da398",
+      "sha256": "92272ecef04c4cf56921fb9015a1b3cfcd6d5de3f22882079a7ba34a209da398",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/themeGallery.mjs",
+      "target": "platform/web/systemTools/themeGallery.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "a84f689f0a7285b6d70d7d491114c9e881d2d2216dc406c611b753d66b4f00ae",
+      "sha256": "a84f689f0a7285b6d70d7d491114c9e881d2d2216dc406c611b753d66b4f00ae",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/themePreview.mjs",
+      "target": "platform/web/systemTools/themePreview.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "159dd5a8c541a29b9a03b58a80349c2808881e730e6665bf2db3ceb1999167d1",
+      "sha256": "159dd5a8c541a29b9a03b58a80349c2808881e730e6665bf2db3ceb1999167d1",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/theme.css",
+      "target": "platform/web/systemTools/theme.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "6cba479695fbaf8d1e43aeb5eb2e7b51c85ac9f3b558754925024e27292b07ab",
+      "sha256": "6cba479695fbaf8d1e43aeb5eb2e7b51c85ac9f3b558754925024e27292b07ab",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/interfaceStyles.css",
+      "target": "platform/web/systemTools/interfaceStyles.css",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "b809fd11a8a8716cbd0085cc93ff5ddbfc53b320c101699e5507f5d17f380128",
+      "sha256": "b809fd11a8a8716cbd0085cc93ff5ddbfc53b320c101699e5507f5d17f380128",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/pageZoom.mjs",
+      "target": "platform/web/systemTools/pageZoom.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "754b1cc31a577108657d01c31213afbb1c4303cfa9d7f271e7ee953b15026fce",
+      "sha256": "754b1cc31a577108657d01c31213afbb1c4303cfa9d7f271e7ee953b15026fce",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/web/systemTools/appearanceMenu.mjs",
+      "target": "platform/web/systemTools/appearanceMenu.mjs",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "e7e2c5227b70d5a81f89e2b59e8604cfe32d756887b1f137721a91be5925b3b2",
+      "sha256": "10ab914653b8e5934346bb04c52479c456a563d9fa698214d98eaa2494ea6b83",
+      "adjustedImports": true,
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+    },
+    {
+      "source": "3dworkbench/python/theme_library.py",
+      "target": "platform/backend/theme_library.py",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "f5593804e6f419a64eeff172fd558ff559220e5f0d67e6de24c637ee3c1bac4b",
+      "sha256": "f5593804e6f419a64eeff172fd558ff559220e5f0d67e6de24c637ee3c1bac4b",
+      "adjustedImports": false,
+      "adaptation": "Reused by the PlatPlus theme setting and portable preset format."
+    },
+    {
+      "source": "3dworkbench/python/mermaid_units.py",
+      "target": "platform/backend/mermaid_units.py",
+      "sourceRepository": "https://github.com/naiheyudeshui/3dStudio.git",
+      "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
+      "sourceWorktreeModified": false,
+      "sourceSha256": "494d9b59938183aea1a192af50a9217f8f499c284d78293478ed66a47f2942ea",
+      "sha256": "494d9b59938183aea1a192af50a9217f8f499c284d78293478ed66a47f2942ea",
+      "adjustedImports": false
+    }
+  ],
+  "note": "Source provenance for the current foundation modules; original identifiers and hashes are preserved.",
+  "hashRule": "sha256 is computed over the target with CRLF read as LF (tooling/validate.py content_hash); sourceSha256 keeps the upstream value as originally recorded."
+}

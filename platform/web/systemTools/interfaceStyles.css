@@ -1,0 +1,147 @@
+/* Interface style is independent of palette, mode and wallpaper. Geometry and
+   hit testing belong to the components; materials must not move their bounds. */
+:root[data-wb-style] {
+  --control-radius: 10px;
+  --material-radius: 18px;
+}
+:root[data-wb-style] body :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px;
+}
+:root[data-wb-style] button:disabled { cursor:not-allowed; }
+:root[data-wb-style] :is(input,select,textarea) { accent-color:var(--accent); }
+:root[data-wb-style] button { touch-action:manipulation; }
+:root[data-wb-style="office"] button:enabled:active { border-color:var(--focus); }
+
+/* A continuous solid material over the wallpaper: controls are not glass. */
+:root[data-wb-style="neumorphic"] :is(.topbar,.wb-dock-bar,.wb-plan-header-bar,.wb-theme-gallery-header) {
+  background:var(--material);
+  border-color:var(--border);
+  box-shadow:var(--control-raised);
+  backdrop-filter:none;
+}
+:root[data-wb-style="neumorphic"] :is(.wb-plugin-content,.wb-table-catalog,.wb-table-grid,.wb-theme-panel) {
+  background:var(--material);
+}
+:root[data-wb-style="neumorphic"] :is(.wb-plan-card,.wb-theme-card,.wb-metric-card,.wb-metrics-card) {
+  background:var(--material);
+  border-radius:var(--material-radius);
+  border-color:var(--border);
+  box-shadow:var(--control-raised);
+}
+:root[data-wb-style="neumorphic"] :is(dialog,[role="dialog"],.wb-action-menu,.language-menu,.wb-popover,.wb-help-dialog) {
+  background:var(--material);
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  border-radius:var(--material-radius);
+  box-shadow:var(--surface-raised),0 12px 30px #0003;
+  backdrop-filter:none;
+}
+:root[data-wb-style="neumorphic"] dialog::backdrop { background:#0005; }
+:root[data-wb-style="neumorphic"] button {
+  background:var(--material);
+  color:var(--text);
+  border-color:var(--border);
+  box-shadow:var(--control-raised);
+  border-radius:var(--control-radius);
+  transition:box-shadow 140ms ease,background-color 140ms ease,border-color 140ms ease;
+}
+:root[data-wb-style="neumorphic"] button:enabled:hover { background:var(--hover); border-color:var(--border-strong); }
+:root[data-wb-style="neumorphic"] button:enabled:active {
+  box-shadow:var(--control-inset);
+  border-color:var(--focus);
+}
+:root[data-wb-style="neumorphic"] button:is([aria-pressed="true"],[aria-selected="true"],[aria-checked="true"],.active,.is-active) {
+  color:var(--accent);
+  background:var(--accent-soft);
+  box-shadow:var(--control-inset);
+  border-color:var(--accent);
+}
+:root[data-wb-style="neumorphic"] :is(button.primary,button[data-action="apply"]) {
+  background:var(--accent);
+  color:var(--accent-contrast);
+  border-color:var(--accent);
+}
+:root[data-wb-style="neumorphic"] button:is(.danger,.is-danger,.danger-text) {
+  color:var(--danger);
+  background:var(--material);
+  border-color:var(--danger);
+}
+:root[data-wb-style="neumorphic"] button:disabled {
+  color:var(--text-muted);
+  background:var(--material);
+  box-shadow:none;
+  border-color:var(--border);
+  filter:none;
+  opacity:.72;
+}
+:root[data-wb-style="neumorphic"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),select,textarea) {
+  background:var(--material);
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  border-radius:var(--control-radius);
+  box-shadow:var(--control-inset);
+}
+:root[data-wb-style="neumorphic"] :is(input,textarea)::placeholder { color:var(--text-muted); opacity:1; }
+:root[data-wb-style="neumorphic"] :is(input,select,textarea):disabled { box-shadow:none; cursor:not-allowed; }
+:root[data-wb-style="neumorphic"] :is(input[type="checkbox"],input[type="radio"]) {
+  appearance:none; position:relative; display:inline-grid; place-content:center; vertical-align:middle;
+  width:20px; height:20px; min-width:20px; min-height:20px; margin:0; padding:0;
+  border:1px solid var(--border-strong); border-radius:6px; background:var(--material); box-shadow:var(--control-inset);
+}
+:root[data-wb-style="neumorphic"] input[type="checkbox"]:is(:checked,:indeterminate) { background:var(--accent); border-color:var(--accent); }
+:root[data-wb-style="neumorphic"] input[type="checkbox"]:checked::after {
+  content:""; width:5px; height:10px; margin-top:-3px; border:solid var(--accent-contrast); border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+:root[data-wb-style="neumorphic"] input[type="checkbox"]:indeterminate::after { content:""; width:10px; height:2px; background:var(--accent-contrast); }
+:root[data-wb-style="neumorphic"] input[type="radio"] { border-radius:50%; }
+:root[data-wb-style="neumorphic"] input[type="radio"]:checked { border-color:var(--accent); background:radial-gradient(circle,var(--accent) 0 4px,var(--material) 5px); }
+:root[data-wb-style="neumorphic"] input[type="range"] { accent-color:var(--accent); background:transparent; }
+:root[data-wb-style="neumorphic"] input[type="range"]::-webkit-slider-runnable-track {
+  height:8px; border-radius:8px; background:var(--material); box-shadow:var(--control-inset);
+}
+:root[data-wb-style="neumorphic"] input[type="range"]::-webkit-slider-thumb {
+  appearance:none; margin-top:-5px; height:18px; width:18px; border-radius:50%; background:var(--accent); border:2px solid var(--material); box-shadow:var(--control-raised);
+}
+:root[data-wb-style="neumorphic"] input[type="range"] { appearance:none; min-height:28px; border:0; padding:0; box-shadow:none; }
+:root[data-wb-style="neumorphic"] input[type="range"]::-moz-range-track { height:8px; border-radius:8px; background:var(--material); box-shadow:var(--control-inset); }
+:root[data-wb-style="neumorphic"] input[type="range"]::-moz-range-thumb { height:16px; width:16px; border-radius:50%; border:2px solid var(--material); background:var(--accent); box-shadow:var(--control-raised); }
+
+/* Menus are one floating plate, not stacks of miniature floating buttons. */
+:root[data-wb-style="neumorphic"] :is(.wb-action-menu,.language-menu) button {
+  background:transparent; box-shadow:none; border-color:transparent;
+}
+:root[data-wb-style="neumorphic"] :is(.wb-action-menu,.language-menu) button:enabled:is(:hover,:focus-visible) { background:var(--hover); }
+:root[data-wb-style="neumorphic"] :is(.wb-action-menu,.language-menu) button[aria-checked="true"] { color:var(--accent); background:var(--accent-soft); }
+
+/* Data stays flat. Native checks and sort/expand handles keep their geometry. */
+:root[data-wb-style="neumorphic"] :is(table,.table-frame,.wb-tree-canvas,.wb-tree-viewport) {
+  background:var(--material); box-shadow:none;
+}
+:root[data-wb-style="neumorphic"] :is(th,.pane-title,.wb-tree-controls,.wb-tree-toolbar) { background:var(--material); }
+:root[data-wb-style="neumorphic"] :is(.wb-table-grid,.wb-tree-node-controls) button,
+:root[data-wb-style="neumorphic"] :is(.wb-bsp-grip,.wb-drag-grip,.wb-sortable-grip,.wb-pane-grip) {
+  box-shadow:none;
+}
+
+:root[data-wb-style] .wb-appearance-menu button { min-height:44px; }
+@container wb-theme (max-width:480px) {
+  :root[data-wb-style] .wb-theme-panel button { min-width:44px; min-height:44px; }
+}
+@container wb-pane (max-width:480px) {
+  :root[data-wb-style] .wb-unified-action { min-width:44px; min-height:44px; }
+}
+@media (pointer:coarse) {
+  .toolbar .icon-button { min-width:44px; min-height:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root[data-wb-style] :is(button,input,select,textarea) { transition:none; }
+}
+@media (forced-colors:active) {
+  :root[data-wb-style="neumorphic"] :is(button,input,select,textarea,dialog,[role="dialog"]) { box-shadow:none; forced-color-adjust:auto; border:1px solid ButtonText; }
+  :root[data-wb-style="neumorphic"] :is(input[type="checkbox"],input[type="radio"]) { appearance:auto; }
+  :root[data-wb-style="neumorphic"] input[type="checkbox"]::after { content:none; }
+}
+@media print {
+  :root[data-wb-style="neumorphic"] * { box-shadow:none !important; }
+}

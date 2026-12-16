@@ -1,0 +1,8 @@
+.wb-diagram-viewer{box-sizing:border-box;width:96vw;max-width:none;height:92dvh;max-height:96dvh;padding:12px;border:1px solid var(--border,#888);border-radius:16px;background:var(--panel-raised,#fff);color:var(--text,#222);overflow:hidden}
+.wb-diagram-viewer[open]{display:flex;flex-direction:column;gap:8px}
+.wb-diagram-viewer::backdrop{background:#0008}
+.wb-diagram-viewer>header{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.wb-diagram-viewer>header button{border:1px solid var(--border,#888);background:var(--panel,#eee);color:inherit;border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.wb-diagram-viewer>header button:focus-visible,.wb-diagram-viewport:focus-visible{outline:2px solid var(--focus,var(--accent,#397));outline-offset:-2px}
+.wb-diagram-viewport{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;cursor:grab;background:var(--panel,#fff);border-radius:8px}
+.wb-diagram-viewport:active{cursor:grabbing}

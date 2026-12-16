@@ -1,0 +1,54 @@
+{
+  "format": "platplus/2",
+  "id": "fx.cards",
+  "version": "1.0.0",
+  "tables": {
+    "cards": {
+      "fields": [
+        {"name": "id", "type": "string"},
+        {"name": "title", "type": "string", "constraints": {"required": true, "maxLength": 40}},
+        {"name": "minutes", "type": "integer", "constraints": {"minimum": 0}},
+        {"name": "done", "type": "boolean", "default": false},
+        {"name": "updated_at", "type": "datetime"}
+      ],
+      "key": ["id"],
+      "version": {"field": "updated_at", "kind": "timestamp"},
+      "guards": [
+        {"id": "keepLogged", "timing": "before", "events": ["delete"],
+         "checks": [{"when": "EXISTS(SELECT 1 FROM {log} WHERE {log.card_id}=OLD.{id})", "message": "已有记录的卡片不能删除"}]}
+      ]
+    },
+    "log": {
+      "fields": [
+        {"name": "id", "type": "string"},
+        {"name": "card_id", "type": "string", "constraints": {"required": true}},
+        {"name": "seconds", "type": "integer"},
+        {"name": "started_at", "type": "string"}
+      ],
+      "key": ["id"],
+      "references": [{"fields": ["card_id"], "table": "cards", "onDelete": "cascade"}],
+      "guards": [
+        {"id": "positive", "timing": "before", "events": ["insert"],
+         "checks": [{"when": "NEW.{seconds} IS NULL OR NEW.{seconds}<=0", "message": "记录时长必须大于零"}]}
+      ]
+    }
+  },
+  "modules": {
+    "cardItem": {"over": "cards", "read": ["id", "title", "minutes"], "gestures": {"drag": "source", "attach": "source"}},
+    "cardEditor": {"over": "cards", "read": ["*"], "write": ["title", "minutes"]}
+  },
+  "functions": {
+    "card.create": {"args": {"id": {"type": "string"}, "title": {"type": "string", "optional": true},
+                             "minutes": {"type": "integer", "optional": true}},
+                    "writes": ["cards:insert"], "returns": "cards", "handler": "cards:create"},
+    "card.rename": {"this": "cardEditor", "args": {"title": {"type": "string"}}, "reads": ["cards.*"],
+                    "writes": ["cards.title", "cards.updated_at"], "handler": "cards:rename"},
+    "card.delete": {"this": "cardItem", "reads": ["cards.*", "log.card_id"], "writes": ["cards:delete"], "handler": "cards:delete"},
+    "log.record": {"this": "cardItem", "args": {"work": {"shape": {"seconds": "integer", "started_at": "string"}}},
+                   "reads": ["log.*"], "writes": ["log:insert"], "returns": "log", "handler": "cards:record"},
+    "card.list": {"reads": ["cards.*", "log.*"], "handler": "cards:listing"}
+  },
+  "checks": {
+    "long": {"table": "cards", "fields": ["minutes"], "function": "cards:long"}
+  }
+}

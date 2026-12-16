@@ -1,0 +1,11 @@
+{
+  "format": "platplus/2",
+  "id": "study.table-grid",
+  "version": "2.0.0",
+  "capabilities": ["records.read", "records.update", "records.delete"],
+  "modules": {"view": {}},
+  "views": [
+    {"name": "compact", "when": {"widthBelowPx": 480}},
+    {"name": "standard"}
+  ]
+}

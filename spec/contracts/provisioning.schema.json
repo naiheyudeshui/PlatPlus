@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/provisioning/v1",
+  "title": "Trusted host-registered structure template; no executable package SQL",
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "version", "objects"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+    "version": {"type": "string", "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"},
+    "objects": {
+      "type": "array", "minItems": 1, "maxItems": 16,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object", "additionalProperties": false, "required": ["kind", "name", "columns"],
+            "properties": {
+              "kind": {"const": "table"},
+              "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 63},
+              "columns": {
+                "type": "array", "minItems": 1, "maxItems": 64,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["name", "type"],
+                  "properties": {
+                    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                    "type": {"enum": ["TEXT", "INTEGER", "REAL"]},
+                    "primaryKey": {"type": "boolean"},
+                    "nullable": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["kind", "name", "sql"],
+            "properties": {
+              "kind": {"const": "view"},
+              "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 63},
+              "sql": {"type": "string", "minLength": 1, "maxLength": 100000}
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/event/v1",
+  "title": "3dworkbench event envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event_id", "type", "source", "record", "occurred_at"],
+  "properties": {
+    "schema": {"const": "rsim.workbench.event/v1"},
+    "event_id": {"type": "string", "minLength": 8},
+    "type": {"enum": ["record.created", "record.updated", "record.deleted", "view.writeback.applied"]},
+    "source": {"type": "object"},
+    "record": {"type": "object"},
+    "occurred_at": {"type": "string", "minLength": 1}
+  }
+}

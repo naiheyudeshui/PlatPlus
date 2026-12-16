@@ -1,0 +1,58 @@
+{
+  "format": "platplus/2",
+  "id": "study.requirements",
+  "version": "0.2.0",
+  "tables": {
+    "trees": {
+      "fields": [
+        {"name":"id","type":"string"},
+        {"name":"title","type":"string","constraints":{"required":true,"minLength":1,"maxLength":500}},
+        {"name":"content_md","type":"string","default":"","constraints":{"maxLength":200000}},
+        {"name":"source_url","type":"string"},
+        {"name":"source_config_id","type":"string"},
+        {"name":"source_tree_name","type":"string"},
+        {"name":"source_node_id","type":"string"}
+      ],
+      "key": ["id"]
+    },
+    "nodes": {
+      "fields": [
+        {"name":"req_id","type":"string"},
+        {"name":"tree_id","type":"string","constraints":{"required":true}},
+        {"name":"parent_id","type":"string"},
+        {"name":"title","type":"string","constraints":{"required":true,"minLength":1,"maxLength":500}},
+        {"name":"content_md","type":"string","default":"","constraints":{"maxLength":200000}},
+        {"name":"revision","type":"integer"},
+        {"name":"position","type":"integer"},
+        {"name":"source_node_id","type":"string"}
+      ],
+      "key": ["req_id"],
+      "parent": "parent_id",
+      "version": {"field":"revision","kind":"counter"},
+      "references": [
+        {"fields":["tree_id"],"table":"trees","onDelete":"restrict"},
+        {"fields":["parent_id"],"table":"nodes","onDelete":"restrict"}
+      ]
+    }
+  },
+  "modules": {
+    "requirement": {
+      "over":"nodes",
+      "read":["*"],
+      "write":["title","content_md"],
+      "gestures":{"drop":"target"},
+      "attachable":{"evidence":{"shape":{"title":"string"},"cardinality":"many"}}
+    }
+  },
+  "functions": {
+    "tree.list":{"reads":["trees.*"],"handler":"requirements:list_trees"},
+    "tree.create":{"args":{"title":{"type":"string"}},"writes":["trees:insert"],"returns":"trees","handler":"requirements:create_tree"},
+    "requirement.list":{"args":{"tree_id":{"type":"string","key":"trees"}},"reads":["nodes.*"],"handler":"requirements:list_nodes"},
+    "requirement.create":{"args":{"req_id":{"type":"string"},"tree_id":{"type":"string","key":"trees"},"parent_id":{"type":"string","key":"nodes","optional":true},"title":{"type":"string"},"content_md":{"type":"string","optional":true}},"reads":["trees.*","nodes.*"],"writes":["nodes:insert"],"returns":"nodes","handler":"requirements:create_node"},
+    "requirement.edit":{"this":"requirement","args":{"title":{"type":"string"},"content_md":{"type":"string"}},"reads":["nodes.*"],"writes":["nodes.title","nodes.content_md","nodes.revision"],"returns":"nodes","handler":"requirements:edit_node"},
+    "requirement.move":{"this":"requirement","args":{"parent_id":{"type":"string","key":"nodes","optional":true}},"reads":["nodes.*"],"writes":["nodes.parent_id","nodes.content_md","nodes.position","nodes.revision"],"returns":"nodes","handler":"requirements:move_node"},
+    "requirement.delete":{"this":"requirement","args":{"confirm":{"type":"boolean"}},"reads":["nodes.*"],"writes":["nodes:delete"],"handler":"requirements:delete_node"},
+    "discussion.append":{"this":"requirement","args":{"round":{"type":"integer"},"section":{"type":"string","enum":["reply","response","next","conclusion"]},"text":{"type":"string"}},"reads":["nodes.*"],"writes":["nodes.title","nodes.content_md","nodes.revision"],"returns":"nodes","handler":"requirements:append_round"}
+  },
+  "views":[{"name":"default"}]
+}

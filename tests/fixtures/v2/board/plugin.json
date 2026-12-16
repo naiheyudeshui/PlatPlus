@@ -1,0 +1,37 @@
+{
+  "format": "platplus/2",
+  "id": "fx.board",
+  "version": "1.0.0",
+  "tables": {
+    "items": {
+      "fields": [
+        {"name": "id", "type": "string"},
+        {"name": "title", "type": "string"},
+        {"name": "minutes", "type": "integer"},
+        {"name": "slot", "type": "string"}
+      ],
+      "key": ["id"],
+      "guards": [
+        {"id": "closedSlot", "timing": "before", "events": ["insert", "update"],
+         "checks": [{"when": "NEW.{slot}='closed'", "message": "槽位已关闭"}]}
+      ]
+    }
+  },
+  "modules": {
+    "slot": {"gestures": {"drop": "target"}, "provides": {"slot": "string"}},
+    "itemBlock": {"over": "items", "read": ["*"], "write": ["slot", "minutes"],
+                  "gestures": {"drag": "source", "stretch": "source"}, "provides": {"minutes": "integer"}}
+  },
+  "functions": {
+    "item.create": {"args": {"id": {"type": "string"}, "title": {"type": "string", "optional": true},
+                             "slot": {"type": "string", "optional": true}},
+                    "writes": ["items:insert"], "returns": "items", "handler": "board:create"},
+    "item.place": {"this": "itemBlock", "args": {"slot": {"type": "string"}}, "reads": ["items.*"],
+                   "writes": ["items.slot"], "handler": "board:place"},
+    "item.resize": {"this": "itemBlock", "args": {"minutes": {"type": "integer"}}, "reads": ["items.*"],
+                    "writes": ["items.minutes"], "handler": "board:resize"}
+  },
+  "checks": {
+    "late": {"table": "items", "fields": ["slot"], "function": "board:late"}
+  }
+}

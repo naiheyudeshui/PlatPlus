@@ -1,0 +1,4 @@
+{"error": "'shape' is a required property",
+ "manifest": {"format": "platplus/2", "id": "bad.stopwatch", "version": "1.0.0",
+   "tables": {"spans": {"fields": [{"name": "id", "type": "string"}], "key": ["id"]}},
+   "modules": {"stopwatch": {"over": "spans", "attachable": {"subject": {"cardinality": "one"}}}}}}

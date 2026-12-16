@@ -1,0 +1,52 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "plugin:study.tasks",
+  "version": "2.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "list",
+  "pages": [
+    {
+      "pageId": "list",
+      "source": "docs/list.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "plugin.json",
+          "status": "specified"
+        }
+      ]
+    },
+    {
+      "pageId": "add",
+      "source": "docs/add.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "parentId": "list",
+      "sections": {
+        "usage": "task-title"
+      },
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "plugin.json",
+          "status": "specified"
+        }
+      ]
+    }
+  ],
+  "help": {
+    "taskCard": {
+      "pageId": "list"
+    },
+    "task.create": {
+      "pageId": "add",
+      "anchor": "task-title"
+    }
+  },
+  "dependencies": []
+}

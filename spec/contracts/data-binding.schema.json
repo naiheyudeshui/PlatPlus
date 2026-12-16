@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/data-binding/v1",
+  "title": "Workbench data binding draft (not a writeback grant)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["inputId", "contract", "source", "mapping"],
+  "properties": {
+    "inputId": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100},
+    "contract": {"enum": ["tree-nodes/v1", "review-cards/v1", "scalar-number/v1"]},
+    "source": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "name"],
+          "properties": {
+            "kind": {"enum": ["table", "view"]},
+            "name": {"type": "string", "minLength": 1, "maxLength": 255}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "sql", "parameters"],
+          "properties": {
+            "kind": {"const": "sql"},
+            "sql": {"type": "string", "minLength": 1, "maxLength": 100000},
+            "parameters": {
+              "type": "object", "maxProperties": 64,
+              "propertyNames": {"pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"},
+              "additionalProperties": {"anyOf": [{"type": "string"}, {"type": "number"}, {"type": "null"}]}
+            }
+          }
+        }
+      ]
+    },
+    "mapping": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "parent": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "card_id": {"type": "string", "minLength": 1},
+        "question": {"type": "string", "minLength": 1},
+        "answer": {"type": "string", "minLength": 1}
+      }
+    },
+    "allowEmpty": {"type": "boolean"},
+    "orphans": {"enum": ["error", "root"]}
+  }
+}

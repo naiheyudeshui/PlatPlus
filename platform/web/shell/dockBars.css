@@ -1,0 +1,138 @@
+﻿@import url("../components/dragGrip.css?v=20261118-leading-grip1");
+/* Host gutters own the external grips; plugin geometry still uses the shell. */
+.app-shell.wb-docked-shell{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;gap:0;padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));position:relative;isolation:isolate;min-height:0}
+.wb-docked-shell>.topbar[hidden]{display:none!important}
+.wb-docked-shell>.wb-workbench{grid-area:2/2;min-height:0;min-width:0;overflow:hidden}
+.wb-dock-lane{position:relative;display:flex;gap:8px;min-width:0;min-height:0;align-items:flex-start;padding:4px;z-index:100;pointer-events:none;overflow:visible;--wb-dock-light:color-mix(in srgb,var(--text) 14%,transparent);--wb-dock-shade:rgb(0 0 0 / .28)}
+.wb-dock-lane:empty{display:none}
+.wb-dock-top{grid-area:1/1/2/4;flex-wrap:wrap;justify-content:space-between;padding-left:24px;column-gap:28px;row-gap:8px;box-shadow:0 9px 16px -12px var(--wb-dock-shade)}
+.wb-dock-bottom{grid-area:3/1/4/4;flex-wrap:wrap;justify-content:space-between;padding-left:24px;column-gap:28px;row-gap:8px;box-shadow:0 -9px 16px -12px var(--wb-dock-shade)}
+.wb-dock-left{grid-area:2/1;flex-direction:column;align-items:center;padding-top:24px;gap:28px;box-shadow:9px 0 16px -12px var(--wb-dock-shade)}
+.wb-dock-right{grid-area:2/3;flex-direction:column;align-items:center;padding-top:24px;gap:28px;box-shadow:-9px 0 16px -12px var(--wb-dock-shade)}
+/* A faint key light plus diffuse shadow separates surfaces without a frame. */
+.wb-dock-lane::after{content:"";position:absolute;pointer-events:none}
+.wb-dock-top::after,.wb-dock-bottom::after{left:8px;right:8px;height:1px;background:linear-gradient(to right,transparent,var(--wb-dock-light) 25%,var(--wb-dock-light) 75%,transparent)}
+.wb-dock-top::after{bottom:0;box-shadow:0 2px 5px color-mix(in srgb,var(--text) 7%,transparent)}
+.wb-dock-bottom::after{top:0;box-shadow:0 -2px 5px color-mix(in srgb,var(--text) 7%,transparent)}
+.wb-dock-left::after,.wb-dock-right::after{top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,transparent,var(--wb-dock-light) 20%,var(--wb-dock-light) 80%,transparent)}
+.wb-dock-left::after{right:0;box-shadow:2px 0 5px color-mix(in srgb,var(--text) 7%,transparent)}
+.wb-dock-right::after{left:0;box-shadow:-2px 0 5px color-mix(in srgb,var(--text) 7%,transparent)}
+.wb-dock-group{position:relative;display:flex;align-items:center;gap:0;pointer-events:auto;max-width:100%;min-width:0;min-height:0;padding:4px;border:0;border-radius:14px;background:transparent;box-shadow:none;flex:0 1 auto;width:max-content}
+.wb-dock-group:is([data-dock-edge=top],[data-dock-edge=bottom]){flex:0 0 var(--wb-dock-width,auto);width:var(--wb-dock-width,max-content)}
+.wb-dock-group[data-dock-group=system]{gap:4px;border:1px solid var(--border-strong,var(--border));background:color-mix(in srgb,var(--panel) 96%,transparent);box-shadow:0 4px 16px #0002}
+.wb-dock-group .toolbar{flex:1 1 auto;gap:4px;flex-wrap:nowrap;justify-content:flex-start;align-items:center;min-width:0}
+.wb-dock-group[data-wrap-tools] .toolbar{flex-wrap:wrap}
+.wb-dock-group[data-dock-group=system] .toolbar>*{flex-shrink:0}
+.wb-dock-group .wb-system-tools[hidden]{display:none}
+.wb-dock-group[data-dock-group=system] .toolbar :is(.icon-button,.language-control,.language-button){width:40px;min-width:40px;height:40px;min-height:40px;flex-shrink:0}
+.wb-dock-group .wb-launcher-mount{min-width:0;flex:1 1 0}
+.wb-dock-group [data-dock-trigger]{display:grid;place-items:center;width:40px;min-width:40px;height:40px;min-height:40px;flex:0 0 40px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--accent);touch-action:auto;cursor:pointer}
+.wb-dock-group [data-dock-trigger] svg{width:24px;height:24px}
+.wb-dock-group[data-dock-group=apps] [data-dock-trigger]{background:var(--accent-soft)}
+.wb-dock-group[data-dock-group=pages] [data-dock-trigger]{background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--text)}
+.wb-dock-group [data-dock-trigger]:hover,.wb-dock-group [data-dock-trigger]:focus-visible{background:color-mix(in srgb,var(--accent) 24%,var(--panel))}
+.wb-dock-group [data-dock-trigger]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.wb-dock-group [data-dock-trigger=system][aria-expanded=true]{background:var(--accent-soft)}
+.wb-system-tool{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text)}
+.wb-system-tool:hover,.wb-system-tool:focus-visible{background:var(--accent-soft);border-color:transparent}
+.wb-system-tool:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.wb-system-tool.is-trash-target{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,var(--panel))}
+.wb-bsp-leaf[data-system-drop]::after{content:"";position:absolute;inset:1px;z-index:12;border:2px solid var(--accent);border-radius:inherit;pointer-events:none}
+.wb-bsp-leaf[data-system-drop=close]::after{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,transparent)}
+.wb-bsp-leaf[data-system-drop=blocked]::after{border-color:var(--danger);border-style:dashed}
+.wb-dock-group[data-dock-group=apps] .wb-launcher-shortcut,.wb-dock-group[data-dock-group=pages] .wb-page-pin{border:0;background:transparent;box-shadow:none}
+.wb-dock-group[data-dock-group=apps] .wb-launcher-shortcut:hover,.wb-dock-group[data-dock-group=pages] .wb-page-pin:hover{background:var(--accent-soft)}
+/* Every grip is outside normal flow and shares the plugin six-dot symbol. */
+.wb-dock-group>.wb-dock-grip{position:absolute;left:50%;top:-22px;transform:translateX(-50%);display:grid;place-items:center;width:40px;min-width:40px;height:20px;min-height:20px;padding:0;border:0;border-radius:6px;background:transparent;box-shadow:none;color:var(--text-muted);touch-action:none;cursor:grab;z-index:3}
+.wb-dock-group:is([data-dock-edge=top],[data-dock-edge=bottom])>.wb-dock-grip{left:-22px;top:4px;bottom:auto;transform:none;width:20px;min-width:20px;height:40px;min-height:40px}
+.wb-dock-group[data-dock-group=system]:is([data-dock-edge=top],[data-dock-edge=bottom])>.wb-dock-grip{left:-23px}
+.wb-dock-group>.wb-dock-grip .wb-drag-grip-dots{grid-template-columns:repeat(3,6px);grid-template-rows:repeat(2,6px)}
+.wb-dock-group:is([data-dock-edge=top],[data-dock-edge=bottom])>.wb-dock-grip .wb-drag-grip-dots{grid-template-columns:repeat(2,6px);grid-template-rows:repeat(3,6px)}
+.wb-dock-group>.wb-dock-grip:is(:hover,:focus-visible,:active,[aria-expanded=true]),.wb-dock-group.is-docking>.wb-dock-grip{background:var(--accent-soft);color:var(--accent)}
+.wb-dock-group.is-docking{outline:2px dashed var(--accent);opacity:.85}
+.wb-docked-shell.is-docking::after{content:none}
+.wb-dock-group.is-docking>.wb-dock-grip{cursor:grabbing}
+/* Global material buttons must not turn the toolbar grip into a raised pill. */
+:root body .wb-dock-group>.wb-dock-grip{background:transparent;box-shadow:none;border-color:transparent;border-radius:6px}
+:root body .wb-dock-group>.wb-dock-grip:is(:hover,:focus-visible,[aria-expanded=true]),:root body .wb-dock-group.is-docking>.wb-dock-grip{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+:root body .wb-dock-group>.wb-dock-grip:active{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 1px 2px #0002}
+/* One central button axis, including the symmetric scrollbar gutters. */
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]){flex-direction:column;width:64px;flex:0 1 auto;max-height:100%}
+.wb-dock-group[data-dock-group=apps]:is([data-dock-edge=left],[data-dock-edge=right]){flex:1 1 0;min-height:64px}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) :is(.wb-launcher-mount,.wb-application-launcher,.wb-launcher-pins,.wb-page-tools,.wb-page-pins,.toolbar){flex-direction:column;width:100%;min-width:0;min-height:0;align-items:center}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) :is(.wb-launcher-mount,.wb-application-launcher){flex:1 1 auto;align-self:stretch;height:100%;overflow:hidden}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .wb-page-pin{width:38px;min-width:38px;flex-basis:38px;padding:2px;font-size:0}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .toolbar{flex:0 0 auto}
+.wb-dock-group .wb-page-tools{overflow:visible;flex:1 1 auto;min-width:0}
+.wb-dock-group .wb-page-templates-button{flex:0 0 40px}
+.wb-dock-group .wb-page-pins{display:flex;align-items:center;gap:4px;flex:1 1 0;min-width:0;min-height:38px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior:contain}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .wb-page-tools{flex:0 1 auto}
+.wb-dock-group:is([data-dock-edge=left],[data-dock-edge=right]) .wb-page-tools>.wb-dock-scroll{flex:0 1 auto}
+/* Alpha masks reveal the saved wallpaper; glow overlays never receive input. */
+.wb-dock-scroll{position:relative;display:flex;flex:1 1 0;min-width:0;min-height:0;align-self:stretch;--wb-edge-start:0;--wb-edge-end:0}
+.wb-dock-scroll[hidden]{display:none}
+.wb-dock-scroll-content{flex:1 1 0;min-width:0;min-height:0;mask-image:linear-gradient(to right,transparent,#000 var(--wb-fade-start,0px),#000 calc(100% - var(--wb-fade-end,0px)),transparent)}
+.wb-dock-scroll::before,.wb-dock-scroll::after{content:"";position:absolute;z-index:2;pointer-events:none;width:10px;top:0;bottom:0;transition:opacity 100ms linear}
+.wb-dock-scroll::before{left:0;opacity:var(--wb-edge-start);background:radial-gradient(ellipse at left,color-mix(in srgb,var(--text) 15%,transparent),transparent 75%)}
+.wb-dock-scroll::after{right:0;opacity:var(--wb-edge-end);background:radial-gradient(ellipse at right,color-mix(in srgb,var(--text) 15%,transparent),transparent 75%)}
+.wb-dock-scroll[data-scroll-axis=y]{width:100%}
+.wb-dock-scroll[data-scroll-axis=y]>.wb-dock-scroll-content{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;mask-image:linear-gradient(to bottom,transparent,#000 var(--wb-fade-start,0px),#000 calc(100% - var(--wb-fade-end,0px)),transparent)}
+.wb-dock-group .wb-dock-scroll[data-scroll-fits] > .wb-dock-scroll-content.wb-dock-scroll-content { overflow:hidden; }
+.wb-dock-scroll[data-scroll-axis=y]::before,.wb-dock-scroll[data-scroll-axis=y]::after{left:0;right:0;width:auto;height:10px;bottom:auto}
+.wb-dock-scroll[data-scroll-axis=y]::before{top:0;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--text) 15%,transparent),transparent 75%)}
+.wb-dock-scroll[data-scroll-axis=y]::after{top:auto;bottom:0;background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--text) 15%,transparent),transparent 75%)}
+.wb-dock-group[data-dock-edge=bottom] .language-menu{top:auto;bottom:calc(100% + 6px)}
+.wb-dock-group[data-dock-edge=left] .language-menu{top:0;left:calc(100% + 6px);right:auto}
+.wb-dock-group[data-dock-edge=right] .language-menu{top:0;right:calc(100% + 6px)}
+.wb-dock-position-menu{position:fixed;z-index:500;display:grid;gap:4px;overflow:auto;padding:8px;border-radius:12px;border:1px solid var(--border-strong);background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
+.wb-dock-position-menu button{text-align:start;min-height:42px}
+.wb-dock-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.wb-dock-scroll::before,.wb-dock-scroll::after{transition:none}}
+@media(forced-colors:active){.wb-dock-scroll-content{mask-image:none!important}.wb-dock-lane::after{background:CanvasText}.wb-dock-scroll::before,.wb-dock-scroll::after{display:none}}
+
+/* Align against the button content row; a native horizontal scrollbar sits
+   below that row and must not shift the fixed entry down by half its height. */
+.wb-dock-group:is([data-dock-edge=top],[data-dock-edge=bottom]) :is(.wb-application-launcher,.wb-page-tools){align-items:flex-start}
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content{box-sizing:border-box;height:calc(40px + var(--wb-scrollbar-block,0px));min-height:40px;align-self:flex-start}
+/* Keep the horizontal thumb, but let the toolbar/wallpaper show through its track. */
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content{scrollbar-color:var(--text-muted) transparent}
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content::-webkit-scrollbar{height:6px;background:transparent}
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content::-webkit-scrollbar-track,
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content::-webkit-scrollbar-track-piece,
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content::-webkit-scrollbar-corner,
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content::-webkit-scrollbar-button{background:transparent;border:0;box-shadow:none}
+.wb-dock-scroll[data-scroll-axis=x]>.wb-dock-scroll-content::-webkit-scrollbar-thumb{background:var(--text-muted);border:0;border-radius:999px;box-shadow:none}
+
+.wb-dock-lane[data-aligned=true]{justify-content:flex-start}
+.wb-dock-top>[data-dock-push=true],.wb-dock-bottom>[data-dock-push=true]{margin-left:auto}
+.wb-dock-left>[data-dock-push=true],.wb-dock-right>[data-dock-push=true]{margin-top:auto}
+.wb-dock-group:is([data-dock-group=apps],[data-dock-group=pages]):is([data-dock-edge=left],[data-dock-edge=right]){flex:0 1 var(--wb-dock-height,auto);height:var(--wb-dock-height,auto);max-height:100%}
+.wb-dock-group .toolbar>[hidden]{display:none!important}
+.wb-dock-position-menu label{display:flex;align-items:center;gap:10px;padding:8px;cursor:pointer}
+
+.wb-dock-position-menu.wb-dock-position-grid{display:grid;grid-template-columns:repeat(4,40px);grid-template-rows:repeat(4,40px);gap:4px;padding:12px;width:max-content!important;min-width:0}
+.wb-dock-position-grid>button{display:grid;place-items:center;min-width:0;padding:4px;border:0;border-radius:9px;background:transparent;color:var(--text-muted)}
+.wb-dock-position-grid>button svg{width:30px;height:30px}
+.wb-dock-position-grid>button[data-dock-choice=auto] svg{width:36px;height:36px}
+.wb-dock-position-grid>button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--accent-soft);color:var(--accent)}
+.wb-dock-choice-screen{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.55}
+.wb-dock-choice-mark{fill:currentColor}
+
+.wb-dock-position-menu.wb-system-tool-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;gap:8px;padding:12px;background:var(--panel-raised,var(--panel));border:1px solid var(--border);box-shadow:var(--shadow);width:280px;max-width:calc(100vw - 16px)}
+.wb-system-tool-picker.is-dragging{opacity:.4;pointer-events:none}
+.wb-system-tool-picker .wb-system-picker-title{grid-column:1/-1;font-size:13px;line-height:20px;font-weight:600;padding:0 2px 4px;color:var(--text-muted)}
+.wb-system-tool-picker>.wb-system-picker-item{display:block;position:relative;min-width:0;border-radius:12px;background:var(--input);color:var(--text-muted)}
+.wb-system-picker-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;height:88px;padding:18px 4px 8px;border-radius:12px;background:transparent;color:inherit;border:1px solid transparent}
+.wb-system-picker-launch:hover{border-color:var(--accent)}
+.wb-system-picker-launch:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.wb-system-picker-item:has([aria-pressed=true]){color:var(--text);background:var(--accent-soft)}
+.wb-system-picker-icon{display:grid;place-items:center;width:26px;height:26px;pointer-events:none}
+.wb-system-picker-icon svg{width:24px;height:24px}
+.wb-system-picker-caption{font-size:12px;line-height:16px;max-width:100%;overflow-wrap:anywhere;pointer-events:none}
+.wb-system-tool-picker button.wb-system-picker-pin{position:absolute;right:2px;top:2px;display:grid;place-items:center;min-height:28px;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:8px;background:transparent;color:var(--accent)}
+.wb-system-picker-pin:hover{background:var(--panel-raised)}
+.wb-system-picker-pin:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.wb-system-picker-pin svg{width:16px;height:16px;pointer-events:none}
+.wb-system-picker-pin[aria-pressed=false] svg{opacity:.5;transform:rotate(35deg)}
+.wb-system-tool,.wb-system-picker-launch{user-select:none;-webkit-touch-callout:none}
+

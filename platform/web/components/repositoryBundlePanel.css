@@ -1,0 +1,49 @@
+.wb-repository-bundles {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  height: 100%;
+  min-width: 0;
+  padding: var(--wb-plugin-instance-padding, 10px);
+  gap: 12px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.wb-repository-bundles label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wb-repository-bundles input[type="file"] { max-width: 100%; }
+.wb-repository-bundle-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb-repository-bundles p { margin: 0; }
+.wb-repository-bundles ul { padding-inline-start: 1.5em; }
+.wb-repository-bundles fieldset { min-width: 0; margin-block: 8px; }
+.wb-bundle-versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wb-bundle-versions section { min-width: 0; }
+.wb-bundle-versions pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 16rem;
+  overflow: auto;
+}
+
+.wb-plugin-bundle-dialog {
+  width: min(38rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+.wb-plugin-bundle-dialog::backdrop { background: #0007; }
+.wb-plugin-bundle-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wb-plugin-bundle-dialog h2 { margin: 0; font-size: 1.15rem; }

@@ -1,0 +1,5 @@
+{"error": "this 必须是本插件的模块",
+ "manifest": {"format": "platplus/2", "id": "bad.calendar", "version": "1.0.0",
+   "tables": {"events": {"fields": [{"name": "id", "type": "string"}], "key": ["id"]}},
+   "modules": {"eventBlock": {"over": "events"}},
+   "functions": {"event.place": {"this": "study.tasks:taskCard", "handler": "calendar:place"}}}}

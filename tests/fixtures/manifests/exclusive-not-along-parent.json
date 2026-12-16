@@ -1,0 +1,5 @@
+{"error": "只能沿 spans 的 parent 字段",
+ "manifest": {"format": "platplus/2", "id": "bad.tree", "version": "1.0.0",
+   "tables": {"spans": {"fields": [{"name": "id", "type": "string"}, {"name": "group_id", "type": "string"}], "key": ["id"]}},
+   "modules": {"span": {"over": "spans", "attachable": {"subject": {"shape": {"title": "string"}, "cardinality": "one",
+                                                                     "exclusive": {"along": "group_id"}}}}}}}

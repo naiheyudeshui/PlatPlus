@@ -1,0 +1,25 @@
+/* Shared action surfaces: no viewport breakpoints or product-specific colors. */
+.wb-expandable-toolbar,.wb-drag-feedback {
+  --wb-action-radius:12px;
+  --wb-action-surface-radius:16px;
+  box-sizing:border-box; border:1px solid var(--border); border-radius:var(--wb-action-surface-radius);
+  color:var(--text); background:var(--panel-raised,var(--panel));
+  box-shadow:0 3px 12px #0000000c;
+}
+.wb-expandable-toolbar { display:inline-flex; align-items:flex-start; gap:2px; width:max-content; max-width:100%; min-width:0; min-height:44px; padding:3px; overflow:hidden; }
+.wb-expandable-toolbar[data-anchor="end"] { flex-direction:row-reverse; }
+.wb-expandable-toolbar .wb-expandable-toolbar-trigger { display:grid; place-items:center; flex:0 0 38px; width:38px; min-width:38px; height:38px; min-height:38px; padding:0; margin:0; border:0; border-radius:var(--wb-action-radius); background:transparent; color:var(--text-muted); }
+.wb-expandable-toolbar .wb-expandable-toolbar-trigger:hover,.wb-expandable-toolbar .wb-expandable-toolbar-trigger:focus-visible,.wb-expandable-toolbar .wb-expandable-toolbar-trigger[aria-expanded=true] { color:var(--accent); background:var(--accent-soft); }
+.wb-expandable-toolbar-trigger svg { transition:transform 200ms ease; }
+.wb-expandable-toolbar-trigger[aria-expanded=true] svg { transform:rotate(45deg); }
+.wb-expandable-toolbar-content { display:flex; align-items:center; flex-wrap:wrap; gap:2px; min-width:0; }
+.wb-expandable-toolbar-content[hidden] { display:none; }
+.wb-drag-feedback { position:fixed; z-index:10000; display:flex; align-items:center; gap:8px; max-width:240px; padding:10px 12px; pointer-events:none; border-color:var(--accent); box-shadow:0 10px 28px #0003; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.wb-drag-feedback svg { width:22px; height:22px; flex:none; }
+.wb-plan-card-handle { position:absolute; right:10px; top:10px; display:grid; place-items:center; width:40px; min-width:40px; height:36px; min-height:36px; padding:8px; border:0; border-radius:12px; background:transparent; color:var(--text-muted); cursor:grab; touch-action:none; }
+.wb-plan-card-handle > span { display:grid; grid-template-columns:repeat(3,3px); gap:3px; pointer-events:none; }
+.wb-plan-card-handle i { display:block; width:3px; height:3px; border-radius:50%; background:currentColor; }
+.wb-plan-card-handle:hover,.wb-plan-card-handle:focus-visible,.wb-plan-card-handle:active { background:var(--accent-soft); color:var(--accent); }
+.is-drag-source { outline:2px solid var(--accent); outline-offset:-2px; background:var(--accent-soft) !important; }
+.study-plan-card:has(.wb-plan-card-handle:active) { outline:2px solid var(--accent); outline-offset:-2px; }
+@media(prefers-reduced-motion:reduce) { .wb-expandable-toolbar-trigger svg { transition:none; } }

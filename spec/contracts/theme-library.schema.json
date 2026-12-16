@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workbench.theme-library/v1",
+  "title": "Named host themes and the connected-library default",
+  "description": "Runtime additionally enforces 128KiB, unique IDs and a valid defaultId reference. Images are managed library assets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "defaultId",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "workbench.theme-library/v1"
+    },
+    "defaultId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "config"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{1,100}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^(?!\\s*$)[^\\u0000-\\u001f]+$"
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "mode",
+              "preset",
+              "accent",
+              "page",
+              "panel",
+              "image",
+              "blur",
+              "overlay",
+              "surfaceOpacity",
+              "atmosphere"
+            ],
+            "properties": {
+              "version": {
+                "const": 3
+              },
+              "mode": {
+                "enum": [
+                  "dark",
+                  "light"
+                ]
+              },
+              "preset": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "page": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "panel": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "image": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "assetId",
+                      "width",
+                      "height",
+                      "name"
+                    ],
+                    "properties": {
+                      "assetId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$"
+                      },
+                      "width": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100000
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100000
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 120
+                      }
+                    }
+                  }
+                ]
+              },
+              "blur": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 40
+              },
+              "overlay": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 0.9
+              },
+              "surfaceOpacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "atmosphere": {
+                "enum": [
+                  "none",
+                  "grid",
+                  "glow"
+                ]
+              },
+              "paletteMode": {
+                "enum": [
+                  "auto",
+                  "custom"
+                ],
+                "description": "Optional for legacy themes; auto derives surfaces from accent and appearance, custom preserves chosen colors."
+              },
+              "palettes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dark",
+                  "light"
+                ],
+                "properties": {
+                  "dark": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "page",
+                      "panel"
+                    ],
+                    "properties": {
+                      "page": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      },
+                      "panel": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      }
+                    }
+                  },
+                  "light": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "page",
+                      "panel"
+                    ],
+                    "properties": {
+                      "page": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      },
+                      "panel": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

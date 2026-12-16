@@ -1,0 +1,15 @@
+{
+  "plugins": "official",
+  "connections": [
+    "mindmap>requirements",
+    "study.tasks.taskCard>study.calendar.timeGrid:drop:event.place",
+    "tasks>pomodoro",
+    "tasks>stopwatch",
+    "tasks>stopwatch-span",
+    "tasks>mindmap",
+    "mindmap>pomodoro",
+    "mindmap>stopwatch",
+    "mindmap>stopwatch-span"
+  ],
+  "port": 18844
+}

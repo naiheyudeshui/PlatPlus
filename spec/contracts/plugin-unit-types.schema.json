@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Persistent plugin unit type declarations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "label",
+      "dataInputs"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "dataInputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "contract"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            },
+            "contract": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]*(?:/[a-z0-9.-]+)+$"
+            },
+            "access": {
+              "enum": [
+                "read",
+                "write",
+                "read-write"
+              ],
+              "default": "read"
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "IDs must additionally be unique within each unitTypes/dataInputs array. A declaration grants no data access; adapters validate supported contracts."
+}

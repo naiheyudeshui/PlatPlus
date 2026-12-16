@@ -1,0 +1,125 @@
+/* Code blocks rendered by studyMarkdown.mjs (loaded by studyCodeHighlight.mjs).
+ *
+ * Syntax colours are semantic variables with one light and one dark set that
+ * follow the workbench theme (html[data-theme]); dark is the default like the
+ * workbench palette. highlight.js only supplies class names.
+ *
+ * Unlabeled fences are not auto-detected: guessing among the bundled grammars
+ * costs a full parse per language on every render (noticeable on phones in
+ * long articles), and notes often contain plain output or prose in fences,
+ * where a wrong guess paints misleading colours. Write ```sql etc. to colour.
+ */
+:root {
+  --code-text: #e6edf3;
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-comment: #8b949e;
+  --code-number: #79c0ff;
+  --code-literal: #79c0ff;
+  --code-function: #d2a8ff;
+  --code-type: #ffa657;
+  --code-builtin: #ffa657;
+  --code-variable: #ffa657;
+  --code-attribute: #79c0ff;
+  --code-tag: #7ee787;
+  --code-meta: #8fb9ff;
+  --code-operator: #c9d1d9;
+  --code-punctuation: #9da7b3;
+  --code-addition: #7ee787;
+  --code-addition-bg: #2ea04326;
+  --code-deletion: #ffa198;
+  --code-deletion-bg: #f8514926;
+}
+:root[data-theme="light"] {
+  --code-text: #1f2328;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-comment: #57606a;
+  --code-number: #0550ae;
+  --code-literal: #0550ae;
+  --code-function: #8250df;
+  --code-type: #953800;
+  --code-builtin: #953800;
+  --code-variable: #953800;
+  --code-attribute: #0550ae;
+  --code-tag: #116329;
+  --code-meta: #0550ae;
+  --code-operator: #24292f;
+  --code-punctuation: #57606a;
+  --code-addition: #116329;
+  --code-addition-bg: #dafbe1;
+  --code-deletion: #82071e;
+  --code-deletion-bg: #ffebe9;
+}
+
+.study-md code.hljs { color: var(--code-text); }
+.study-md .hljs-keyword,
+.study-md .hljs-doctag,
+.study-md .hljs-selector-tag,
+.study-md .hljs-template-tag,
+.study-md .hljs-meta .hljs-keyword { color: var(--code-keyword); }
+.study-md .hljs-string,
+.study-md .hljs-regexp,
+.study-md .hljs-char,
+.study-md .hljs-meta .hljs-string { color: var(--code-string); }
+.study-md .hljs-comment,
+.study-md .hljs-quote { color: var(--code-comment); font-style: italic; }
+.study-md .hljs-number { color: var(--code-number); }
+.study-md .hljs-literal,
+.study-md .hljs-symbol,
+.study-md .hljs-bullet { color: var(--code-literal); }
+.study-md .hljs-title,
+.study-md .hljs-title.function_,
+.study-md .hljs-section { color: var(--code-function); }
+.study-md .hljs-type,
+.study-md .hljs-class .hljs-title,
+.study-md .hljs-title.class_,
+.study-md .hljs-title.class_.inherited__ { color: var(--code-type); }
+.study-md .hljs-built_in { color: var(--code-builtin); }
+.study-md .hljs-variable,
+.study-md .hljs-template-variable,
+.study-md .hljs-params,
+.study-md .hljs-variable.language_ { color: var(--code-variable); }
+.study-md .hljs-attr,
+.study-md .hljs-attribute,
+.study-md .hljs-property,
+.study-md .hljs-selector-attr,
+.study-md .hljs-selector-pseudo { color: var(--code-attribute); }
+.study-md .hljs-tag,
+.study-md .hljs-name,
+.study-md .hljs-selector-id,
+.study-md .hljs-selector-class { color: var(--code-tag); }
+.study-md .hljs-meta,
+.study-md .hljs-link { color: var(--code-meta); }
+.study-md .hljs-operator { color: var(--code-operator); }
+.study-md .hljs-punctuation { color: var(--code-punctuation); }
+.study-md .hljs-addition { color: var(--code-addition); background: var(--code-addition-bg); }
+.study-md .hljs-deletion { color: var(--code-deletion); background: var(--code-deletion-bg); }
+.study-md .hljs-emphasis { font-style: italic; }
+.study-md .hljs-strong { font-weight: 700; }
+
+/* The copy button lives inside the block, so moving from the code to the
+ * button never leaves the hover area. It never hides: muted at rest, accented
+ * while the block is hovered or focused, so touch screens (no hover) always
+ * see and reach it. No viewport/pointer media query: pane styling contract. */
+.study-code-block { position: relative; max-width: 100%; }
+.study-code-block > pre { padding-right: 46px; }
+.study-code-copy {
+  position: absolute; top: 6px; right: 6px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 4px;
+  min-width: 34px; height: 34px; padding: 0 8px; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: 7px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--text-muted);
+  font-size: 12px; line-height: 1; white-space: nowrap; cursor: pointer; opacity: 1;
+  user-select: none; -webkit-user-select: none;
+  transition: opacity .12s ease, color .12s ease, border-color .12s ease;
+}
+.study-code-copy svg { flex: none; width: 16px; height: 16px; }
+.study-code-block:hover .study-code-copy,
+.study-code-block:focus-within .study-code-copy,
+.study-code-copy:hover,
+.study-code-copy:focus-visible { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.study-code-copy[data-state="done"] { color: var(--success, var(--accent)); border-color: color-mix(in srgb, var(--success, var(--accent)) 55%, var(--border)); }
+.study-code-copy[data-state="failed"] { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 55%, var(--border)); }
+.study-code-copy-status:empty { display: none; }
+@media print { .study-code-copy { display: none; } .study-code-block > pre { padding-right: 10px; } }

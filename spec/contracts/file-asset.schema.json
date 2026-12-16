@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/file-asset.schema.json",
+  "title": "Managed runtime user-file metadata",
+  "type": "object",
+  "required": ["assetId", "sha256", "bytes", "mediaType", "name"],
+  "properties": {
+    "assetId": {"$ref": "#/$defs/assetId"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "bytes": {"type": "integer", "minimum": 0},
+    "mediaType": {"type": "string", "maxLength": 255, "pattern": "^[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 255},
+    "workspaceId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "url": {"type": "string", "pattern": "^/api/platform/files/[0-9a-f-]{36}/content$"},
+    "revision": {"type": "integer", "minimum": 1}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "assetId": {"type": "string", "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"},
+    "reference": {
+      "type": "object", "required": ["kind", "assetId"], "additionalProperties": false,
+      "properties": {"kind": {"const": "asset"}, "assetId": {"$ref": "#/$defs/assetId"}}
+    }
+  }
+}

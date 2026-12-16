@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlatPlus</title>
+  <link rel="icon" href="data:,">
+  <style>
+    [hidden] { display: none !important; }
+    .app-shell[inert] { visibility: hidden; }
+  </style>
+  <script>
+    try {
+      const theme = JSON.parse(localStorage.getItem('workbench-theme') || 'null');
+      if ([2, 3, 4].includes(theme?.version)) {
+        if (theme.mode === 'dark' || theme.mode === 'light') document.documentElement.dataset.theme = theme.mode;
+        if (/^#[0-9a-f]{6}$/i.test(theme.page)) document.documentElement.style.setProperty('--page', theme.page);
+      } else if (localStorage.getItem('platplus.theme') === 'dark' || localStorage.getItem('study-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/platform/web/workbench.css">
+  <link rel="stylesheet" href="/platform/web/pluginWorkspace.css">
+  <link rel="stylesheet" href="/platform/web/shell/pageTemplates.css">
+  <link rel="stylesheet" href="/platform/web/shell/dockBars.css" data-workbench-dock-style>
+  <link rel="stylesheet" href="/platform/web/systemTools/theme.css?v=20261202-styles" data-wb-theme-style="true">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <p id="workbench-loading" role="status">正在打开工作台…</p>
+  <div class="app-shell" inert>
+  <header class="topbar" hidden>
+    <nav aria-label="工作台操作">
+      <div id="app-launcher" data-application-launcher></div>
+      <div id="page-tools" class="wb-page-pins"></div>
+      <div id="system-tools" class="toolbar wb-system-tools" role="group" aria-label="已固定的系统工具" hidden></div>
+    </nav>
+  </header>
+  <main id="workspace" class="wb-workbench wb-bsp-workspace" aria-label="插件工作区">
+    <section class="wb-bsp-host" aria-label="插件工作区"></section>
+  </main>
+  <p id="status" class="wb-workbench-status" role="status"></p>
+  </div>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

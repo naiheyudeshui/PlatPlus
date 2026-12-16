@@ -1,0 +1,21 @@
+{
+  "about": "Plan rules of study.tasks (ADR 0010, 0016). Every copy of the rules is measured against these cases: tasks_plan.py, the task functions, the calendar functions writing the shared task table and web/study/studyPlanRules.mjs.",
+  "cases": [
+    {"why": "timed plan within a day", "start_at": "2026-11-26T09:00", "due_at": "2026-11-26T17:00", "duration_min": 60, "ok": true},
+    {"why": "plan crossing into the next day", "start_at": "2026-11-26T22:00", "due_at": null, "duration_min": 2880, "ok": true},
+    {"why": "seven days is the longest plan", "start_at": "2026-11-26T09:00", "due_at": null, "duration_min": 10080, "ok": true},
+    {"why": "longer than seven days", "start_at": "2026-11-26T09:00", "due_at": null, "duration_min": 10081, "ok": false},
+    {"why": "zero length", "start_at": "2026-11-26T09:00", "due_at": null, "duration_min": 0, "ok": false},
+    {"why": "all-day item with a multi-day estimate", "start_at": "2026-11-26", "due_at": null, "duration_min": 4320, "ok": true},
+    {"why": "deadline at the start is not later", "start_at": "2026-11-26T09:00", "due_at": "2026-11-26T09:00", "duration_min": null, "ok": false},
+    {"why": "deadline before the start", "start_at": "2026-11-26T09:00", "due_at": "2026-11-26T08:59", "duration_min": null, "ok": false},
+    {"why": "all-day item with a timed deadline", "start_at": "2026-11-26", "due_at": "2026-11-26T17:00", "duration_min": null, "ok": true},
+    {"why": "all-day item due the same day", "start_at": "2026-11-26", "due_at": "2026-11-26", "duration_min": null, "ok": true},
+    {"why": "all-day item due at the first minute of its day", "start_at": "2026-11-26", "due_at": "2026-11-26T00:00", "duration_min": null, "ok": false},
+    {"why": "all-day item due the evening before", "start_at": "2026-11-27", "due_at": "2026-11-26T23:00", "duration_min": null, "ok": false},
+    {"why": "timed item due by the end of its day", "start_at": "2026-11-26T09:00", "due_at": "2026-11-26", "duration_min": 30, "ok": true},
+    {"why": "timed item due the day before", "start_at": "2026-11-27T09:00", "due_at": "2026-11-26", "duration_min": null, "ok": false},
+    {"why": "deadline only", "start_at": null, "due_at": "2026-11-26T17:00", "duration_min": null, "ok": true},
+    {"why": "start only", "start_at": "2026-11-26", "due_at": null, "duration_min": null, "ok": true}
+  ]
+}

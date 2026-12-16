@@ -1,0 +1,41 @@
+{
+  "format": "platplus/2",
+  "id": "study.metrics",
+  "version": "3.0.0",
+  "capabilities": ["query.read"],
+  "tables": {
+    "settings": {
+      "fields": [{"name": "key", "type": "string"}, {"name": "value", "type": "string"}],
+      "key": ["key"]
+    }
+  },
+  "modules": {"view": {}},
+  "functions": {
+    "metrics.read": {"handler": "study_metrics:values", "reads": ["settings.*"], "savedQueries": true},
+    "metrics.definitions": {"handler": "study_metrics:definitions", "reads": ["settings.*"]},
+    "metrics.dashboard": {"handler": "study_metrics:dashboard", "reads": ["settings.*"]},
+    "metrics.preview": {"handler": "study_metrics:preview", "args": {"sql": {"type": "string"}}, "savedQueries": true},
+    "metrics.saveDefinition": {
+      "handler": "study_metrics:save_definition",
+      "args": {"id": {"type": "string"}, "label": {"type": "string"}, "sql": {"type": "string"},
+               "format": {"type": "string", "optional": true}},
+      "reads": ["settings.*"],
+      "writes": ["settings:insert", "settings.value"],
+      "savedQueries": true
+    },
+    "metrics.deleteDefinition": {
+      "handler": "study_metrics:delete_definition", "args": {"id": {"type": "string"}},
+      "reads": ["settings.*"], "writes": ["settings:insert", "settings.value"], "savedQueries": true
+    },
+    "metrics.saveDashboard": {
+      "handler": "study_metrics:save_dashboard", "args": {"settings": {"type": "string"}},
+      "reads": ["settings.*"], "writes": ["settings:insert", "settings.value"], "savedQueries": true
+    }
+  },
+  "views": [
+    {"name": "ticker", "when": {"heightBelowPx": 120}},
+    {"name": "list", "when": {"widthBelowPx": 288}},
+    {"name": "wide", "when": {"minWidthPx": 576}},
+    {"name": "grid"}
+  ]
+}

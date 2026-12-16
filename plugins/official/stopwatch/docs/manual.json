@@ -1,0 +1,33 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "plugin:study.stopwatch",
+  "version": "2.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "use",
+  "pages": [
+    {
+      "pageId": "use",
+      "source": "docs/use.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "plugin.json",
+          "status": "specified"
+        }
+      ]
+    }
+  ],
+  "help": {
+    "stopwatch": {
+      "pageId": "use"
+    },
+    "spanRow": {
+      "pageId": "use"
+    }
+  },
+  "dependencies": []
+}

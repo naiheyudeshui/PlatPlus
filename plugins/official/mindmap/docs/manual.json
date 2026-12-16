@@ -1,0 +1,33 @@
+{
+  "schema": "workbench.plugin-manual/v2",
+  "documentId": "plugin:study.mindmap",
+  "version": "2.0.0",
+  "defaultLocale": "zh-CN",
+  "entryPageId": "nodes",
+  "pages": [
+    {
+      "pageId": "nodes",
+      "source": "docs/nodes.md",
+      "locale": "zh-CN",
+      "audience": "user",
+      "kind": "guide",
+      "sections": {},
+      "evidence": [
+        {
+          "kind": "design",
+          "path": "plugin.json",
+          "status": "specified"
+        }
+      ]
+    }
+  ],
+  "help": {
+    "nodeCard": {
+      "pageId": "nodes"
+    },
+    "canvas": {
+      "pageId": "nodes"
+    }
+  },
+  "dependencies": []
+}

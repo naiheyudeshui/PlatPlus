@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.platplus.invalid/contracts/interaction-preset.schema.json",
+  "title": "Workbench preset: derived write connections confirmed for a shipped workbench",
+  "description": "Rules are derived from plugin declarations (boundTo, slots.accepts, slots.provides). A preset only names derived action rules to confirm on first start; stored decisions take precedence afterwards. Read-only rules need no entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "confirm"],
+  "properties": {
+    "schema": {"const": "platplus.interaction-preset/v1"},
+    "confirm": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation", "source", "target"],
+        "properties": {
+          "operation": {
+            "description": "plugin:operation",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z0-9][a-z0-9-]*)+:[a-z][A-Za-z0-9]*(?:\\.[a-z][A-Za-z0-9]*)+$"
+          },
+          "source": {"$ref": "#/$defs/end", "description": "plugin/entity the dragged record belongs to"},
+          "target": {"$ref": "#/$defs/end", "description": "plugin/slot that receives it"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "end": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z0-9][a-z0-9-]*)+/[A-Za-z][A-Za-z0-9_.]{0,79}$"}
+  }
+}

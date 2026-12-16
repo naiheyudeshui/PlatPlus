@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/plugin-manual.schema.json",
+  "title": "Author-side manual publication and optional pure example validator",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "help"],
+  "properties": {
+    "schema": {"const": "workbench.plugin-manual/v1"},
+    "help": {
+      "type": "object", "maxProperties": 1000,
+      "additionalProperties": {
+        "$ref": "help-topics-v2.schema.json#/properties/topics/items/properties/docRef"
+      }
+    },
+    "validation": {
+      "description": "Trusted author-build code only. A synchronous exported function throws on invalid data. Never executed during package inspection or installation.",
+      "type": "object", "additionalProperties": false,
+      "required": ["module", "export", "contract", "files"],
+      "properties": {
+        "module": {"type": "string", "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.m?js$", "maxLength": 240},
+        "export": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "maxLength": 120},
+        "contract": {"type": "string", "minLength": 1, "maxLength": 120},
+        "files": {"type": "array", "maxItems": 1000, "uniqueItems": true, "items": {"type": "string", "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$", "maxLength": 240}}
+      }
+    }
+  }
+}

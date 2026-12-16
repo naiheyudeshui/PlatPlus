@@ -1,0 +1,4 @@
+{"error": "函数只能读写本插件的抽象表",
+ "manifest": {"format": "platplus/2", "id": "bad.timer", "version": "1.0.0",
+   "tables": {"runs": {"fields": [{"name": "id", "type": "string"}], "key": ["id"]}},
+   "functions": {"run.log": {"writes": ["study.tasks:worklog:insert"], "handler": "timer:log"}}}}

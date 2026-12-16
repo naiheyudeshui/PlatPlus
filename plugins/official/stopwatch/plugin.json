@@ -1,0 +1,64 @@
+{
+ "format": "platplus/2",
+ "id": "study.stopwatch",
+ "version": "3.0.0",
+ "tables": {
+  "spans": {
+   "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "parent_id", "type": "string"},
+    {"name": "seq", "type": "integer", "default": 0, "constraints": {"minimum": 0}},
+    {"name": "status", "type": "string", "constraints": {"required": true, "enum": ["running", "paused", "done"]}},
+    {"name": "started_at", "type": "string", "constraints": {"required": true}},
+    {"name": "last_resumed_at", "type": "string"},
+    {"name": "ended_at", "type": "string"},
+    {"name": "elapsed_seconds", "type": "integer", "default": 0, "constraints": {"minimum": 0}},
+    {"name": "created_at", "type": "string"},
+    {"name": "updated_at", "type": "datetime"}
+   ],
+   "key": ["id"],
+   "parent": "parent_id",
+   "version": {"field": "updated_at", "kind": "timestamp"},
+   "references": [{"fields": ["parent_id"], "table": "spans", "onDelete": "cascade"}],
+   "guards": [
+    {"id": "twoLevels", "timing": "before", "events": ["insert", "update"],
+     "checks": [{"when": "NEW.{parent_id} IS NOT NULL AND EXISTS(SELECT 1 FROM {spans} WHERE {id}=NEW.{parent_id} AND {parent_id} IS NOT NULL)",
+                 "message": "分段只能挂在总计时下面"}]},
+    {"id": "oneActiveTotal", "timing": "before", "events": ["insert", "update"],
+     "checks": [{"when": "NEW.{parent_id} IS NULL AND NEW.{status}<>'done' AND EXISTS(SELECT 1 FROM {spans} WHERE {parent_id} IS NULL AND {id}<>NEW.{id} AND {status}<>'done')",
+                 "message": "秒表已经开始"}]},
+    {"id": "insideTotal", "timing": "before", "events": ["insert", "update"],
+     "checks": [{"when": "NEW.{parent_id} IS NOT NULL AND EXISTS(SELECT 1 FROM {spans} WHERE {id}=NEW.{parent_id} AND (julianday(NEW.{started_at})<julianday({started_at}) OR ({ended_at} IS NOT NULL AND NEW.{ended_at} IS NOT NULL AND julianday(NEW.{ended_at})>julianday({ended_at}))))",
+                 "message": "分段必须落在总计时的范围内"},
+                {"when": "NEW.{parent_id} IS NOT NULL AND EXISTS(SELECT 1 FROM {spans} WHERE {parent_id}=NEW.{parent_id} AND {id}<>NEW.{id} AND julianday({started_at})<julianday(coalesce(NEW.{ended_at},'9999-12-31')) AND julianday(NEW.{started_at})<julianday(coalesce({ended_at},'9999-12-31')))",
+                 "message": "同一总计时下的分段不能重叠"}]}
+   ]
+  }
+ },
+ "modules": {
+  "stopwatch": {"over": "spans", "read": ["*"], "gestures": {"drop": "target", "click": "source"},
+                "attachable": {"subject": {"shape": {"title": "string"}, "cardinality": "one", "exclusive": {"along": "parent_id"}}}},
+  "spanRow": {"over": "spans", "read": ["*"], "gestures": {"drop": "target", "click": "source"},
+              "attachable": {"subject": {"shape": {"title": "string"}, "cardinality": "one", "exclusive": {"along": "parent_id"}}}}
+ },
+ "functions": {
+  "watch.state": {"args": {"history": {"type": "integer", "optional": true}}, "reads": ["spans.*"], "handler": "stopwatch:state"},
+  "watch.start": {"reads": ["spans.*"], "writes": ["spans:insert"], "returns": "spans", "handler": "stopwatch:start"},
+  "watch.pause": {"this": "stopwatch", "reads": ["spans.*"],
+                  "writes": ["spans.status", "spans.elapsed_seconds", "spans.last_resumed_at", "spans.updated_at"], "returns": "spans",
+                  "handler": "stopwatch:pause"},
+  "watch.resume": {"this": "stopwatch", "reads": ["spans.*"], "writes": ["spans.status", "spans.last_resumed_at", "spans.updated_at"],
+                   "returns": "spans", "handler": "stopwatch:resume"},
+  "watch.lap": {"this": "stopwatch", "reads": ["spans.*"], "writes": ["spans:insert"], "calls": ["span.close"], "returns": "spans",
+                "handler": "stopwatch:lap"},
+  "watch.finish": {"this": "stopwatch", "reads": ["spans.*"], "calls": ["span.close"], "returns": "spans", "handler": "stopwatch:finish"},
+  "watch.reset": {"this": "stopwatch", "reads": ["spans.*"], "writes": ["spans:delete"], "handler": "stopwatch:reset"},
+  "span.close": {"this": "spanRow", "reads": ["spans.*"],
+                 "writes": ["spans.status", "spans.elapsed_seconds", "spans.ended_at", "spans.last_resumed_at", "spans.updated_at"],
+                 "returns": "spans", "handler": "stopwatch:close"}
+ },
+ "views": [
+  {"name": "compact", "when": {"widthBelowPx": 576}},
+  {"name": "full"}
+ ]
+}

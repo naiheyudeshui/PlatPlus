@@ -1,0 +1,10 @@
+{
+  "schema":"workbench.plugin-manual/v2",
+  "documentId":"plugin:study.requirements",
+  "version":"0.1.0",
+  "defaultLocale":"zh-CN",
+  "entryPageId":"requirements",
+  "pages":[{"pageId":"requirements","source":"docs/use.md","locale":"zh-CN","audience":"user","kind":"guide","sections":{},"evidence":[{"kind":"design","path":"plugin.json","status":"specified"}]}],
+  "help":{"requirement":{"pageId":"requirements"},"requirement.create":{"pageId":"requirements"},"requirement.move":{"pageId":"requirements"},"requirement.delete":{"pageId":"requirements"},"discussion.append":{"pageId":"requirements"}},
+  "dependencies":[]
+}

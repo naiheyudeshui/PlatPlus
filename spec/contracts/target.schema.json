@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/target.schema.json",
+  "title": "Stable instance-local target declaration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "kind": {
+      "enum": [
+        "root",
+        "page",
+        "control",
+        "handle",
+        "item",
+        "region"
+      ]
+    },
+    "parent": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "labelKey": {
+      "$ref": "common.schema.json#/$defs/token"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/token"
+      },
+      "uniqueItems": true
+    },
+    "dynamic": {
+      "type": "boolean"
+    }
+  }
+}

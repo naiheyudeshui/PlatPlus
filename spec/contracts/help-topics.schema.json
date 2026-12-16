@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/help-topics.schema.json",
+  "title": "Packaged localized target help topics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "topics"
+  ],
+  "properties": {
+    "schema": {
+      "const": "workbench.help-topics/v1"
+    },
+    "topics": {
+      "type": "array",
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "target",
+          "titleKey",
+          "bodyKey",
+          "severity",
+          "purpose",
+          "presentation"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/token"
+          },
+          "target": {
+            "$ref": "common.schema.json#/$defs/token"
+          },
+          "titleKey": {
+            "$ref": "common.schema.json#/$defs/token"
+          },
+          "bodyKey": {
+            "$ref": "common.schema.json#/$defs/token"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "purpose": {
+            "enum": [
+              "reference",
+              "guidance"
+            ]
+          },
+          "presentation": {
+            "enum": [
+              "popover",
+              "dialog",
+              "inline"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

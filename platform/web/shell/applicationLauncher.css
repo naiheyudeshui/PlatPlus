@@ -1,0 +1,63 @@
+/* Host chrome only: these breakpoints never select a plugin presentation. */
+body:has(.wb-launcher-topbar) { min-width: 0; }
+.topbar.wb-launcher-topbar { display:flex; flex-wrap:nowrap; align-items:center; gap:6px; min-width:0; min-height:48px; padding:6px; container:wb-launcher-bar / inline-size; }
+.wb-launcher-topbar > .topbar-primary { display:contents; }
+.wb-launcher-topbar .toolbar { flex:0 0 auto; width:auto; min-width:0; align-items:center; flex-wrap:nowrap; gap:5px; }
+.wb-launcher-mount { display:flex; flex:1 1 0; min-width:0; }
+.wb-application-launcher { display:flex; flex:1 1 0; align-items:center; min-width:0; gap:8px; }
+.wb-application-launcher .wb-launcher-icon-button { display:grid; place-items:center; width:38px; height:38px; min-width:38px; min-height:38px; flex:0 0 38px; padding:0; border-radius:8px; color:var(--accent); background:var(--accent-soft); border:1px solid transparent; cursor:pointer; }
+.wb-launcher-grid { display:grid; grid-template-columns:repeat(3,4px); grid-template-rows:repeat(3,4px); gap:3px; }
+.wb-launcher-grid i { background:currentColor; border-radius:1px; }
+.wb-launcher-panel-search { min-height:40px; height:40px; min-width:0; padding:7px 11px; border:1px solid var(--border); border-radius:8px; background:var(--input,var(--panel)); color:var(--text); font:inherit; font-size:16px; box-sizing:border-box; }
+.wb-application-launcher .wb-launcher-pins { --wb-sortable-size:38px; position:relative; display:flex; align-items:center; flex:1 1 0; gap:4px; min-width:38px; min-height:38px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; overscroll-behavior-x:contain; }
+.wb-launcher-pins .wb-launcher-shortcut { display:grid; place-items:center; width:38px; height:38px; min-height:38px; min-width:38px; flex:0 0 38px; padding:0; cursor:pointer; border-radius:8px; }
+.wb-launcher-app-icon { display:inline-grid; place-items:center; width:24px; height:24px; flex:0 0 24px; }
+.wb-launcher-app-icon .wb-plugin-icon { width:24px; height:24px; }
+.wb-launcher-app-icon { color:var(--accent,var(--text)); }
+.wb-launcher-fallback { display:grid; place-items:center; width:24px; height:24px; color:var(--accent); }
+.wb-launcher-fallback > svg { width:100%; height:100%; }
+.wb-launcher-fallback[hidden] { display:none; }
+.wb-launcher-panel.wb-app-menu { display:flex; flex-direction:column; gap:8px; min-width:0; max-width:calc(100vw - 16px); box-sizing:border-box; padding:12px; border:1px solid var(--border-strong); border-radius:12px; background:var(--panel-raised); color:var(--text); overflow:hidden; }
+.wb-launcher-panel[hidden] { display:none; }
+.wb-launcher-panel.is-dragging { opacity:.85; }
+.wb-launcher-title { font-size:14px; }
+.wb-launcher-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.wb-launcher-search-toggle { display:grid; place-items:center; box-sizing:border-box; flex:0 0 40px; width:40px; height:40px; min-width:40px; min-height:40px; padding:0; color:var(--accent); background:var(--accent-soft); border:1px solid var(--border); border-radius:8px; }
+.wb-launcher-search-toggle svg { display:block; width:24px; height:24px; pointer-events:none; }
+.wb-launcher-panel-search { flex:0 0 38px; width:100%; }
+.wb-launcher-panel-search[hidden] { display:none; }
+.wb-launcher-shortcut,.wb-launcher-result { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.wb-launcher-hint { margin:0; font-size:11px; color:var(--text-muted); }
+.wb-launcher-results { position:relative; display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); align-content:start; gap:8px; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.wb-launcher-row { position:relative; display:grid; min-width:0; border-radius:10px; }
+.wb-launcher-row:hover { background:var(--accent-soft); }
+.wb-launcher-row .wb-launcher-result { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:9px; width:100%; min-width:0; min-height:112px; padding:18px 6px 8px; border-radius:10px; cursor:pointer; font-size:13px; text-align:center; }
+.wb-launcher-row a.wb-launcher-result { box-sizing:border-box; color:inherit; text-decoration:none; }
+.wb-launcher-result .wb-launcher-app-icon,.wb-launcher-result .wb-plugin-icon { width:40px; height:40px; flex-basis:40px; }
+.wb-launcher-result .wb-launcher-fallback { width:40px; height:40px; font-size:20px; border-radius:10px; }
+.wb-launcher-app-name { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; width:100%; min-height:2.6em; line-height:1.3; overflow-wrap:anywhere; white-space:normal; }
+.wb-launcher-row-actions { position:absolute; top:1px; right:1px; display:flex; z-index:1; }
+.wb-launcher-row-actions button { display:grid; place-items:center; width:28px; height:28px; min-width:28px; min-height:28px; padding:0; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--text-muted); font-size:15px; }
+.wb-launcher-row-actions button:hover,.wb-launcher-row-actions button[aria-pressed="true"] { color:var(--accent); }
+.wb-launcher-row-actions button:hover { background:var(--panel-raised); border-color:var(--border); }
+.wb-launcher-pin[aria-pressed=false] svg { opacity:.5; transform:rotate(35deg); }
+.wb-launcher-status,.wb-launcher-empty { margin:0; color:var(--text-muted); font-size:12px; overflow-wrap:anywhere; }
+.wb-launcher-status:empty { display:none; }
+.wb-launcher-empty,.wb-launcher-clear { grid-column:1 / -1; }
+.wb-launcher-empty { padding:14px 8px; }
+.wb-launcher-clear { min-height:36px; }
+.wb-application-launcher button:focus-visible,.wb-launcher-panel button:focus-visible,.wb-launcher-panel a:focus-visible,.wb-launcher-panel-search:focus-visible { outline:2px solid var(--focus,var(--accent)); outline-offset:-2px; }
+.wb-application-launcher .is-drop-target { outline:2px dashed var(--accent); outline-offset:-2px; }
+.wb-launcher-topbar .wb-help-hint { display:none; }
+.wb-bsp-leaf.is-launcher-active { outline:2px solid var(--accent); outline-offset:-2px; }
+@container wb-launcher-bar (max-width:700px) {
+  .wb-application-launcher { gap:4px; }
+}
+@container wb-launcher-bar (max-width:440px) {
+  .wb-launcher-topbar .toolbar { gap:2px; --toolbar-button-size:32px; }
+  .wb-launcher-topbar .toolbar .icon-button,.wb-launcher-topbar .toolbar .language-control,.wb-launcher-topbar .toolbar .language-button { width:32px; min-width:32px; height:36px; min-height:36px; flex-basis:32px; }
+  .wb-application-launcher .wb-launcher-icon-button,.wb-launcher-pins .wb-launcher-shortcut { width:32px; min-width:32px; flex-basis:32px; height:36px; min-height:36px; }
+  .wb-application-launcher .wb-launcher-pins { --wb-sortable-size:32px; min-width:32px; min-height:36px; gap:2px; }
+  .wb-launcher-panel.wb-app-menu { padding:9px; }
+  .wb-launcher-row-actions button { min-width:32px; min-height:32px; width:32px; height:32px; }
+}

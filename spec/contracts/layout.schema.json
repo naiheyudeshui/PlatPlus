@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/layout/bsp/v1",
+  "title": "3dworkbench BSP layout",
+  "type": "object",
+  "required": ["schema", "revision", "tree"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "workbench.layout.bsp/v1" },
+    "revision": { "type": "integer", "minimum": 0 },
+    "tree": { "$ref": "#/$defs/node" }
+  },
+  "$defs": {
+    "leaf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "pluginId", "instanceId"],
+      "properties": {
+        "kind": { "const": "leaf" },
+        "id": { "type": "string", "minLength": 1 },
+        "pluginId": { "type": "string", "minLength": 1 },
+        "instanceId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "orientation", "ratio", "first", "second"],
+      "properties": {
+        "kind": { "const": "split" },
+        "id": { "type": "string", "minLength": 1 },
+        "orientation": { "enum": ["horizontal", "vertical"] },
+        "ratio": { "type": "number", "minimum": 0.15, "maximum": 0.85 },
+        "first": { "$ref": "#/$defs/node" },
+        "second": { "$ref": "#/$defs/node" }
+      }
+    },
+    "node": { "oneOf": [{ "$ref": "#/$defs/leaf" }, { "$ref": "#/$defs/split" }] }
+  }
+}

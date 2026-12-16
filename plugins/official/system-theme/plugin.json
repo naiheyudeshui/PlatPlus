@@ -1,0 +1,7 @@
+{
+  "format": "platplus/2",
+  "id": "official.system-theme",
+  "version": "2.0.0",
+  "capabilities": ["theme.manage"],
+  "views": [{"name": "default"}]
+}

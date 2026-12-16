@@ -1,0 +1,7 @@
+{
+  "format": "platplus/2",
+  "id": "system.help",
+  "version": "1.0.0",
+  "capabilities": ["help.show"],
+  "views": [{"name": "reader"}]
+}

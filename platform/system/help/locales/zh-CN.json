@@ -1,0 +1,5 @@
+{
+  "plugin.name": "帮助",
+  "plugin.description": "把帮助拖到控件上查看对应章节，或拖到空窗格打开完整手册。",
+  "operation.help.show": "查看帮助"
+}

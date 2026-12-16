@@ -1,0 +1,7 @@
+{
+  "format": "platplus/2",
+  "id": "study.repository-bundles",
+  "version": "0.1.0",
+  "modules": {"view": {}},
+  "views": [{"name": "default"}]
+}

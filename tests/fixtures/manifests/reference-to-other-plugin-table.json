@@ -1,0 +1,4 @@
+{"error": "只能指向本插件的抽象表",
+ "manifest": {"format": "platplus/2", "id": "bad.worklog", "version": "1.0.0",
+   "tables": {"log": {"fields": [{"name": "id", "type": "string"}, {"name": "task_id", "type": "string"}], "key": ["id"],
+                      "references": [{"fields": ["task_id"], "table": "tasks"}]}}}}

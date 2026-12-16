@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsim.local/3dworkbench/help/v1",
+  "title": "Contextual plugin help topic (plain text, no executable actions)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pluginId", "locales"],
+  "properties": {
+    "pluginId": {"$ref": "#/$defs/token"},
+    "page": {"$ref": "#/$defs/token"},
+    "action": {"$ref": "#/$defs/token"},
+    "commandIds": {
+      "type": "array", "uniqueItems": true,
+      "items": {"$ref": "#/$defs/token"}
+    },
+    "locales": {
+      "type": "object", "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {"zh": {"$ref": "#/$defs/text"}, "en": {"$ref": "#/$defs/text"}}
+    }
+  },
+  "$defs": {
+    "token": {"type": "string", "pattern": "^[a-zA-Z0-9_.-]+$"},
+    "text": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "hint", "body"],
+      "properties": {
+        "title": {"type": "string", "pattern": "\\S"},
+        "hint": {"type": "string", "pattern": "\\S"},
+        "body": {"type": "string", "pattern": "\\S"}
+      }
+    }
+  }
+}

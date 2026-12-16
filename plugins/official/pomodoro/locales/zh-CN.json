@@ -1,0 +1,8 @@
+{
+  "plugin.name": "番茄钟",
+  "function.timer.start": "用它开始番茄钟",
+  "field.sessions.task_text": "所做事宜",
+  "field.sessions.note_text": "备注",
+  "field.sessions.planned_seconds": "番茄钟时长",
+  "field.projects.name": "项目名称"
+}
