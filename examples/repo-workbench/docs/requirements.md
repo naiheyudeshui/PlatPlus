@@ -1,5 +1,14 @@
 # 仓库需求开发管理
 
-[打开需求管理手册](/help?document=plugin%3Astudy.requirements&page=requirements)，查看怎么讨论需求、关联导图节点，以及 Agent 怎么查询和续办。
+初次使用可以在「需求管理」里点「查找」，搜索样例问题 `Q-DEMO-002`，选中候选，再点问题标题。到「讨论记录」里填写「本轮内容」并保存。点「返回」就能回到需求树。
 
-[打开仓库导入导出手册](/help?document=plugin%3Astudy.repository-bundles)，查看怎么预览冲突、迁移需求和备份。
+要追查需求来自哪里，点工具栏的「显示联动」，再点节点上的「导图」标签。要补充来源，把思维导图和需求管理都切到大纲，从导图拖动节点标题到对应需求的标题上。
+
+- [需求管理手册](/help?document=plugin%3Astudy.requirements&page=requirements) 说明如何续写讨论、确认结论，以及 Agent 怎样查询和续办。
+- [思维导图手册](/help?document=plugin%3Astudy.mindmap&page=nodes) 说明如何整理节点、查找关联和单独导出导图。
+
+## 选择要分享的内容
+
+只分享一条需求及其下级时，在需求详情点「导出所选节点」。分享整棵树时，点「返回方案」，点树卡片上的齿轮，再点「导出需求树」。文件会附带相关讨论和导图证据。
+
+要一起迁移需求、导图和连接设置，请打开「全部应用」，选择「仓库导入导出」。在「导出范围」里选好要搬走的数据，点「导出 JSON」。在目标工作区打开同一工具，选文件、预览差异，核对后再确认合并。具体步骤见[仓库导入导出手册](/help?document=plugin%3Astudy.repository-bundles)。

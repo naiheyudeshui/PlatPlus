@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { safeHelpUrl } from "./helpCatalog.mjs";
 import { renderManualPage } from "./manualReader.mjs";
 
@@ -209,7 +210,11 @@ export function renderHelpPanel(panel, context = {}) {
     if (!view.URL?.createObjectURL) { status.hidden = false; status.textContent = locale === "en" ? "This browser cannot download files." : "此浏览器暂不支持文件下载。"; return; }
     const url = view.URL.createObjectURL(new view.Blob([markdown], { type: "text/markdown;charset=utf-8" })), link = make("a"); link.href = url; link.download = "workbench-manual.md"; document.body.append(link); link.click(); link.remove(); view.setTimeout(() => view.URL.revokeObjectURL(url), 0);
   };
-  search.addEventListener("input", paintToc); back.addEventListener("click", onBack); download.addEventListener("click", onDownload);
+  const helpSearch = bindSearchBox({
+    input: search, onInput: paintToc,
+    getResults: () => [...toc.querySelectorAll("button")].filter(button => button.getClientRects().length),
+  });
+  back.addEventListener("click", onBack); download.addEventListener("click", onDownload);
   audience.addEventListener("change", paintToc);
   previous.addEventListener("click", () => { if (historyPosition > 0) void openManual(history[--historyPosition], false); }); next.addEventListener("click", () => { if (historyPosition < history.length - 1) void openManual(history[++historyPosition], false); });
   const unsubscribe = helpCatalog.subscribe(refresh), onLanguage = () => refresh();
@@ -220,7 +225,7 @@ export function renderHelpPanel(panel, context = {}) {
   panel.refresh = refresh; panel.navigate = navigate; panel.openManual = openManual;
   const resizeObserver = typeof view.ResizeObserver === "function" ? new view.ResizeObserver(() => context.diagnostics?.write({kind:"layout",source:"manual-reader",pluginId:"official.system-help",instanceId:context.instanceId,width:root.clientWidth,height:root.clientHeight,clientHeight:article.clientHeight,scrollHeight:article.scrollHeight,browserWidth:view.innerWidth,browserHeight:view.innerHeight},"debug")) : null;
   resizeObserver?.observe(root);
-  panel.dispose = () => { if (disposed) return; context.onReadingState?.({source:structuredClone(frozenContext),selected,ref:currentManual?.ref,history:structuredClone(history),historyPosition,query:search.value,scroll:article.scrollTop,audience:audience.value,collapsed:[...collapsed]}); disposed = true; resizeObserver?.disconnect(); manualRequest++; searchRequest++; clearTimeout(searchTimer); manualController?.abort(); searchController?.abort(); unsubscribeManuals?.(); unsubscribe(); observer?.disconnect(); document.removeEventListener("workbench:languagechange", onLanguage); document.removeEventListener("workbench:localechange", onLanguage); search.removeEventListener("input", paintToc); back.removeEventListener("click", onBack); download.removeEventListener("click", onDownload); root.remove(); };
+  panel.dispose = () => { if (disposed) return; context.onReadingState?.({source:structuredClone(frozenContext),selected,ref:currentManual?.ref,history:structuredClone(history),historyPosition,query:search.value,scroll:article.scrollTop,audience:audience.value,collapsed:[...collapsed]}); disposed = true; resizeObserver?.disconnect(); manualRequest++; searchRequest++; clearTimeout(searchTimer); manualController?.abort(); searchController?.abort(); unsubscribeManuals?.(); unsubscribe(); observer?.disconnect(); document.removeEventListener("workbench:languagechange", onLanguage); document.removeEventListener("workbench:localechange", onLanguage); helpSearch.dispose(); back.removeEventListener("click", onBack); download.removeEventListener("click", onDownload); root.remove(); };
   const saved = context.readingState; if (saved?.audience) audience.value = saved.audience;
   if (saved) { frozenContext=structuredClone(saved.source || initial); selected=saved.selected; collapsed=new Set(saved.collapsed || []); history=structuredClone(saved.history || []); historyPosition=saved.historyPosition ?? -1; refresh(); search.value=saved.query || ""; paintToc(); if (saved.ref) void openManual(saved.ref,false).then(() => { if (!disposed) article.scrollTop=saved.scroll || 0; }); }
   else navigate(frozenContext);

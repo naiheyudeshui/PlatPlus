@@ -1,0 +1,23 @@
+{
+  "id": "wb.drag-grip",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {"zh-CN": "拖动手柄", "en": "Drag grip"},
+  "description": {
+    "zh-CN": "用六个圆点标出能拖动的区域，试着沿滑轨移动手柄。",
+    "en": "Mark a draggable area with a six-dot grip and try sliding it along a track."
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/dragGrip.mjs",
+  "style": "platform/web/components/dragGrip.css",
+  "capabilities": ["mount", "dispose"],
+  "distribution": {"mode": "runtime", "sourceId": "platplus", "version": "1.0.0"},
+  "compatibility": "native",
+  "demo": "drag-grip",
+  "events": ["change"],
+  "properties": {
+    "position": {"title": "初始位置百分比", "type": "number", "minimum": 0, "maximum": 100, "default": 25}
+  },
+  "slots": {},
+  "services": []
+}

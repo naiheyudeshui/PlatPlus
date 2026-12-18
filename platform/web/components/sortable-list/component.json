@@ -1,0 +1,20 @@
+{
+  "id": "wb.sortable-list",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {"zh-CN": "列表排序", "en": "Sortable list"},
+  "description": {
+    "zh-CN": "拖动列表项预览插入位置，或用键盘调整顺序。",
+    "en": "Drag an item to preview its new position or reorder it with the keyboard."
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/sortableList.mjs",
+  "capabilities": ["mount", "dispose"],
+  "distribution": {"mode": "runtime", "sourceId": "platplus", "version": "1.0.0"},
+  "compatibility": "native",
+  "demo": "sortable-list",
+  "events": ["commit"],
+  "properties": {},
+  "slots": {},
+  "services": []
+}

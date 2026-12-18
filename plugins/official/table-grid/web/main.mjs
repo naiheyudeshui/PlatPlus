@@ -1,3 +1,4 @@
+import { renderTableChoices } from '/platform/web/components/dropdown/index.mjs';
 // General table: reads one approved table or view through its own pane binding.
 // Every granted edit is a recorded
 // records.update call; plugins that judge the row record their verdicts (ADR 0011).
@@ -72,23 +73,7 @@ export function mount(container, context) {
   const say = text => { if (!disposed) status.textContent = text; };
   const objectOf = name => session.objects.find(item => item.name === name);
 
-  function drawPicker() {
-    const current = session.binding?.source || '';
-    const empty = make('option', '选择表或视图…');
-    empty.value = '';
-    const groups = [['table', '表'], ['view', '视图']].map(([kind, title]) => {
-      const group = make('optgroup');
-      group.label = title;
-      group.append(...session.objects.filter(item => item.kind === kind).map(item => {
-        const option = make('option', item.name);
-        option.value = item.name;
-        return option;
-      }));
-      return group;
-    });
-    picker.replaceChildren(empty, ...groups);
-    picker.value = current;
-  }
+  const drawPicker = () => renderTableChoices(picker, session.objects, session.binding?.source);
 
   function render() {
     const result = session.result;

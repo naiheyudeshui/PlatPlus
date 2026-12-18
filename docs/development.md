@@ -28,6 +28,12 @@
 
 插件通过 `mount(container, context)` 挂载。context 提供请求函数、实例 ID、页面会话状态、选中的 `presentation` 和 `showHelp`。插件返回 `dispose()` 以清理实例资源，可以同时返回 `updatePresentation(next)` 更新已有界面。两个实例各有状态。
 
+## 寻找和复用组件
+
+先看[19 个插件的组件清单](component-inventory.md)。从「公共组件实验室」试用，再打开[完整手册](../platform/system/help/docs/components.md)查入口、参数、事件和示例。开发者和 Agent 都在组件旁改[说明书源码](../platform/web/components/README.md)，手册和实验室从同一份源码生成。
+
+新增公开组件后运行 `python tooling/build_component_catalog.py`，提交更新的目录和帮助。用 `python tooling/build_component_catalog.py --check` 检查是否漏生成。安装了 Playwright 和 Edge 时，用 `python tooling/component_lab_browser.py` 验证真实操作、布局保存和生成插件的安装，用 `python examples/repo-workbench/browser_check.py` 验证导图与需求联动。[组件边界与验收](decisions/0025-public-components.md)
+
 ## 窗格尺寸与展示
 
 窗格级 CSS 和 MJS 统一使用 `wb-pane` 的内容盒，用 CSS px 表示。插件清单的 `views` 用像素声明自动展示条件。[窗格尺寸统一标准](pane-sizing.md)说明分割、测量、排版、切换、旧声明转换和浏览器验收的完整流程。

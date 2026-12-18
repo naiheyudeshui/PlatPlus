@@ -1,21 +1,28 @@
 /** REQ-APP-002: edit local requirements and display the host's evidence references. */
 import {renderMarkdown} from '/platform/web/study/studyMarkdown.mjs';
 import {createTreeWorkspace} from '/platform/web/treeWorkspace.mjs';
-import {exportPluginBundle, openPluginBundleImport} from '/platform/web/components/repositoryBundlePanel.mjs';
-
+import {treeExchange,treeRows,toneNode} from '/platform/web/components/treeControls.mjs';
+import {createLibrary} from '/platform/web/components/plan-library/index.mjs';
+import {actionButton} from '/platform/web/components/button/index.mjs';
+import {createToolbar} from '/platform/web/components/toolbar/index.mjs';
+import {relationLoader} from '/platform/web/components/relation-badge/index.mjs';
+import {confirmWorkbenchAction} from '/platform/web/components/dialogs.mjs';
+import {createSearchBox} from '/platform/web/components/search-box/index.mjs';
 const stages = new Map([
-  ['OPEN', ['待定', '#b98316']],
-  ['DRAFT', ['草案', '#8172c2']],
-  ['ACCEPTED', ['已确认', '#258290']],
-  ['IN_PROGRESS', ['实施中', '#267bc4']],
-  ['IMPLEMENTED', ['待验证', '#6b63ba']],
-  ['VERIFIED', ['已验证', '#388454']],
-  ['BLOCKED', ['阻塞', '#c05b51']],
-  ['DEFERRED', ['暂缓', '#7b8496']],
-  ['RESOLVED', ['已答', '#388454']],
-  ['CLOSED', ['已回收', '#7b8496']],
+  ['OPEN', ['待定', 'var(--warning)']],
+  ['DRAFT', ['草案', 'var(--view-accent)']],
+  ['ACCEPTED', ['已确认', 'var(--accent)']],
+  ['IN_PROGRESS', ['实施中', 'var(--accent)']],
+  ['IMPLEMENTED', ['待验证', 'var(--warning)']],
+  ['VERIFIED', ['已验证', 'var(--success)']],
+  ['BLOCKED', ['阻塞', 'var(--danger)']],
+  ['DEFERRED', ['暂缓', 'var(--text-muted)']],
+  ['RESOLVED', ['已答', 'var(--success)']],
+  ['SUMMARY', ['已总结', 'var(--text-muted)']],
+  ['CLOSED', ['已回收', 'var(--text-muted)']],
 ]);
 function stageFor(node) {
+  if (node.req_id.startsWith('DISCUSS-') && (node.status === 'CLOSED' || node.title.startsWith('[已总结]'))) return 'SUMMARY';
   if (stages.has(node.status)) return node.status;
   const prefix = /^\[([^\]]+)\]/.exec(node.title)?.[1];
   if (prefix === 'DRAFT') return 'DRAFT';
@@ -46,167 +53,200 @@ export function mount(container, context) {
   };
   const listen = (element, event, handle) => element.addEventListener(event, handle, { signal: abort.signal });
   const page = build('section');
-  page.className = 'pp-requirements';
+  page.className = 'pp-requirements study-tree-workspace is-browsing-tree';
   const stylesheet = build('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = new URL('./style.css', import.meta.url);
   page.append(stylesheet);
-  const heading = build('h2', '需求管理');
-  const trees = build('select');
-  const treeIntro = build('details');
-  const treeBody = build('div');
-  treeIntro.append(build('summary', '需求树说明'), treeBody);
-  treeIntro.hidden = true;
+
+  const home = build('section');
+  const viewer = build('section');
+  const detail = build('section');
   const status = build('p');
-  status.setAttribute('role', 'status');
-  const treeForm = build('form');
-  const treeTitle = build('input');
-  treeTitle.required = true;
-  treeTitle.maxLength = 500;
-  treeForm.append(label('树名称', treeTitle), build('button', '创建需求树'));
-  const editor = build('form');
-  const identifier = build('input');
-  identifier.required = true;
-  identifier.placeholder = 'REQ-APP-001 或 Q-APP-001';
-  identifier.maxLength = 80;
-  const parent = build('select');
-  const title = build('input');
-  title.required = true;
-  title.maxLength = 500;
-  const body = build('textarea');
-  body.rows = 5;
-  body.maxLength = 200000;
-  const submit = build('button', '保存需求');
-  const clear = build('button', '新建需求');
-  clear.type = 'button';
-  const bodyLabel = label('正文 Markdown', body);
-  editor.append(label('需求编号', identifier), label('父需求', parent), label('需求标题', title), bodyLabel, submit);
-  const placement = build('form');
-  const destination = build('select');
-  const move = build('button', '移动需求');
-  const remove = build('button', '删除需求');
-  remove.type = 'button';
-  placement.append(label('移动到', destination), move, remove);
-  const selectedStage = build('p');
-  selectedStage.className = 'pp-requirement-stage';
-  const graphEvidence = build('div');
-  graphEvidence.className = 'pp-requirement-graph-evidence';
-  const discussion = build('section');
-  discussion.setAttribute('aria-label', '讨论记录');
-  discussion.hidden = true;
-  const history = build('div');
-  const rawDiscussion = build('details');
-  const rawBody = build('pre');
-  rawDiscussion.append(build('summary', '查看正文 Markdown'), rawBody);
-  const replyForm = build('form');
-  const replyText = build('textarea');
-  replyText.rows = 4;
-  replyText.required = true;
-  replyText.maxLength = 200000;
-  const action = build('select');
-  const replyButton = build('button', '保存本轮内容');
-  replyForm.append(label('讨论操作', action), label('本轮内容', replyText), replyButton);
-  discussion.append(history, replyForm, rawDiscussion);
-  const list = build('div');
-  list.className = 'pp-requirements-tree';
-  list.setAttribute('role', 'region');
-  list.setAttribute('aria-label', '需求节点');
-  const actions = build('div');
-  actions.className = 'pp-requirements-actions';
-  const importButton = build('button', '导入需求');
-  const exportTree = build('button', '导出需求树');
-  const exportNode = build('button', '导出所选节点');
-  for (const button of [importButton, exportTree, exportNode]) button.type = 'button';
-  actions.append(clear, importButton, exportTree, exportNode);
-  page.append(heading, label('需求树', trees), treeIntro, treeForm, actions, status, list, selectedStage,
-    graphEvidence, editor, placement, discussion);
+  const exchange = treeExchange(page, context, '需求');
+  home.className = 'pp-req-home';
+  viewer.className = 'study-tree-viewer pp-requirements-tree';
+  viewer.setAttribute('aria-label','需求节点');
+  detail.className = 'pp-req-detail';
+  status.className = 'study-tree-status';
+  status.setAttribute('role','status');
+  page.append(home,viewer,detail,status);
   container.replaceChildren(page);
 
-  let editing = null;
-  let availableNodes = [];
-  let changingPlacement = false;
-  let generation = 0;
-  let session = null;
-  let disposeImport;
-  const run = async action => {
-    status.textContent = '';
-    try { await action(); } catch (error) { status.textContent = error.message; }
+  let session, tree, nodes = [], generation = 0, mode, editing, dirty = false, saving = false;
+  let noticeTimer, picker, returnFocus, refreshPending=false;
+  const btn = (label,icon,run)=>actionButton(doc,{label,icon,run});
+  const say = (text='',kind='')=>{
+    clearTimeout(noticeTimer);
+    status.textContent=text;
+    status.dataset.state=kind;
+    if (text && !kind) noticeTimer=setTimeout(()=>say(),3200);
   };
-  const option = (value, name) => {
-    const element = build('option', name);
-    element.value = value;
-    return element;
+  const run = async action=>{
+    try { await action(); }
+    catch (error) { if(!abort.signal.aborted) say(error.message,'error'); }
   };
-  function updatePlacement(node) {
-    placement.hidden = !node;
-    if (!node) return;
-    const excluded = new Set([node.req_id]);
-    const children = new Map();
-    for (const entry of availableNodes) {
-      if (!children.has(entry.parent_id)) children.set(entry.parent_id, []);
-      children.get(entry.parent_id).push(entry.req_id);
+  const library = createLibrary(home,{
+    title:'需求管理', storageKey:'platplus.requirements.order',onError:e=>say(e.message,'error'),
+    actions:[btn('新建需求树','plus',()=>showForm('tree')),exchange.importButton()],
+    buttons:row=>[exchange.exportButton('导出需求树',{tree:row.id},say)],
+    onOpen:id=>{state.treeId=id; state.showLibrary=false; run(refresh);}
+  });
+  function view(active) {
+    for(const panel of [home,viewer,detail]) panel.hidden=active!==panel;
+    if (active !== detail) {
+      picker?.dispose(); picker=null;
+      mode=null; editing=null; dirty=false;
+      detail.replaceChildren();
     }
-    const pending = [node.req_id];
-    while (pending.length) {
-      for (const key of children.get(pending.pop()) ?? []) {
-        if (!excluded.has(key)) {
-          excluded.add(key);
-          pending.push(key);
-        }
-      }
-    }
-    const isQuestion = node.req_id.startsWith('Q-');
-    const options = availableNodes.filter(item => !excluded.has(item.req_id))
-      .map(item => option(item.req_id, item.req_id));
-    if (!isQuestion) options.unshift(option('', '根级'));
-    destination.replaceChildren(...options);
-    destination.value = node.parent_id ?? '';
-    destination.disabled = changingPlacement;
-    move.disabled = changingPlacement || !options.length;
-    remove.hidden = isQuestion;
-    remove.disabled = changingPlacement || excluded.size > 1 || JSON.parse(node.evidence || '[]').length > 0;
+    say();
   }
-  function select(node = null) {
-    editing = node;
-    updatePlacement(node);
-    identifier.value = node?.req_id ?? '';
-    identifier.readOnly = Boolean(node);
-    parent.value = node?.parent_id ?? '';
-    parent.disabled = Boolean(node);
-    title.value = node?.title ?? '';
-    body.value = node?.content_md ?? '';
-    const rounds = node?.discussion || [];
-    clear.hidden = !state.treeId;
-    exportTree.disabled = !state.treeId;
-    exportNode.disabled = !node;
-    selectedStage.hidden = !node;
-    selectedStage.textContent = node ? `${node.req_id} · ${stages.get(stageFor(node))?.[0] || '未标注状态'}` : '';
-    graphEvidence.replaceChildren(...(node ? [evidenceList(node)].filter(Boolean) : []));
-    editor.hidden = !state.treeId || Boolean(rounds.length);
-    discussion.hidden = !rounds.length;
-    replyText.value = '';
-    if (!rounds.length) return;
-    rawDiscussion.open = false;
-    rawBody.textContent = node.content_md;
-    history.replaceChildren();
-    for (const round of rounds) {
-      history.append(build('h3', `第 ${round.number} 轮`));
-      for (const [heading, value] of [['本轮问题', round.question], ['用户回复', round.reply], ['Agent 回复', round.response]]) {
-        if (!value) continue;
-        const detail = build('div');
-        renderMarkdown(value, detail);
-        history.append(build('h4', heading), detail);
+  function back() {
+    if(saving) return;
+    const leave = () => {
+      if (refreshPending) {
+        refreshPending=false;
+        const returnTo = mode==='read' ? null : editing;
+        view(tree && !state.showLibrary ? viewer : home);
+        if (returnTo && !state.showLibrary) showForm('read',returnTo);
+        run(refresh);
+        return;
       }
+      if (mode==='edit' || mode==='move' || (mode==='create' && editing)) {
+        showForm('read',editing);
+        return;
+      }
+      view(tree && !state.showLibrary ? viewer : home);
+      if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
+    };
+    if(!dirty) return leave();
+    void confirmWorkbenchAction({document:doc,owner:page,title:'放弃未保存的修改？',
+      message:'返回后，这份草稿会丢失。',confirmLabel:'放弃修改',signal:abort.signal}).then(ok=>{if(ok) leave();});
+  }
+  function treeHome() {
+    state.showLibrary=true;
+    view(home);
+    session?.dispose(); session=null;
+    viewer.replaceChildren();
+  }
+  function parentChoices(exclude) {
+    const skipped = new Set(exclude ? [exclude] : []);
+    const list = [];
+    // requirement.list returns parents before children.
+    for(const node of nodes) {
+      if(skipped.has(node.parent_id)) skipped.add(node.req_id);
+      else if(!skipped.has(node.req_id)) list.push({id:node.req_id,label:node.req_id,description:node.title});
     }
-    const latest = rounds.at(-1);
-    replyForm.hidden = node.questionStatus !== 'OPEN';
-    const actions = latest.response ? [['next', '开启下一轮'], ['conclusion', '记录已确认结论']]
-      : latest.reply ? [['response', '记录 Agent 回复']] : [['reply', '回复或追问']];
-    action.replaceChildren(...actions.map(([value, name]) => option(value, name)));
+    return [{id:'',label:'根级',description:tree.title},...list];
+  }
+  function parentPicker(name, current='', exclude) {
+    const options=parentChoices(exclude);
+    picker=createSearchBox({document:doc,placeholder:'根级',ariaLabel:name,fill:true,
+      getOptions:q=>options.filter(item=>(item.label+item.description).toLowerCase().includes(q.toLowerCase())),
+      onSelect:()=>{dirty=true;}});
+    picker.setValue(current);
+    return label(name,picker.element);
+  }
+  function parentId() {
+    const value = picker.input.value.trim();
+    if (value && value!=='根级' && !nodes.some(row=>row.req_id===value)) throw new Error('请从候选列表选择需求编号');
+    return value==='根级' ? '' : value;
+  }
+  function save(button, fn, text) {
+    if (saving) return;
+    saving=true;
+    button.disabled=true;
+    run(async()=>{
+      const result=await fn();
+      dirty=false; refreshPending=false;
+      if(result.tree) { state.treeId=result.tree.id; state.showLibrary=false; }
+      const key=result.node?.req_id;
+      const previous=mode;
+      mode=null;
+      await refresh(key);
+      if(key) showForm('read',nodes.find(row=>row.req_id===key) || result.node);
+      if(previous==='read' && key) detail.querySelector('article')?.scrollTo(0,detail.querySelector('article').scrollHeight);
+      say(text);
+    }).finally(()=>{saving=false;button.disabled=false;});
+  }
+  function submit(form,name,fn,text) {
+    const button=build('button',name);
+    button.className='primary';
+    form.append(button);
+    form.onsubmit=e=>{e.preventDefault(); save(button,fn,text);};
+  }
+  function field(tag,max,value='') {
+    const input=build(tag);
+    input.maxLength=max;
+    input.value=value;
+    input.required=true;
+    return input;
+  }
+  function writeForm(content,node) {
+    const form=build('form');
+    const title=field('input',500,mode==='edit'?node.title:'');
+    if(mode==='tree') {
+      form.append(label('树名称',title));
+      submit(form,'创建需求树',()=>context.call('tree.create',{args:{title:title.value}}),'已创建需求树');
+    } else if(mode==='move') {
+      form.append(parentPicker('移动到',node.parent_id??'',node.req_id));
+      submit(form,'移动需求',()=>{
+        const id=parentId();
+        if(id===(node.parent_id??'')) throw new Error('请选择另一个父需求');
+        return context.call('requirement.move',{this:node.req_id,expected:node.revision,args:id?{parent_id:id}:{}});
+      },'位置已更新');
+    } else {
+      const id=field('input',80);
+      id.placeholder='REQ-APP-001 或 Q-APP-001';
+      if(mode==='create') form.append(label('需求编号',id),parentPicker('父需求',node?.req_id));
+      const body=field('textarea',200000,mode==='edit'?node.content_md:'');
+      body.required=false;
+      body.rows=12;
+      form.append(label('需求标题',title),label('正文 Markdown',body));
+      submit(form,'保存需求',()=>{
+        const args={title:title.value,content_md:body.value};
+        if(mode==='edit') return context.call('requirement.edit',{this:node.req_id,expected:node.revision,args});
+        const parent=parentId();
+        return context.call('requirement.create',{args:{...args,req_id:id.value.trim(),tree_id:tree.id,
+          ...(parent?{parent_id:parent}:{})}});
+      },'需求已保存');
+    }
+    content.append(form);
+    form.querySelector('input')?.focus();
+  }
+  function renderDiscussion(content,node) {
+    const discussion=build('section');
+    discussion.setAttribute('aria-label','讨论记录');
+    discussion.className='pp-rounds';
+    const rounds=node.discussion;
+    content.append(discussion);
+    for (const round of rounds) {
+      const block=build('section');
+      block.append(build('h3','第 '+round.number+' 轮'));
+      for (const [heading,value] of [['本轮问题',round.question],['用户回复',round.reply],['Agent 回复',round.response]]) {
+        if(!value) continue;
+        const detail=build('div');
+        renderMarkdown(value,detail);
+        block.append(build('h4',heading),detail);
+      }
+      discussion.append(block);
+    }
     if (node.discussionConclusion) {
-      const outcome = build('div');
-      renderMarkdown(node.discussionConclusion, outcome);
-      history.append(build('h3', '结论'), outcome);
+      const outcome=build('div');
+      renderMarkdown(node.discussionConclusion,outcome);
+      discussion.append(build('h3','结论'),outcome);
+    }
+    if(node.questionStatus==='OPEN') {
+      const latest=rounds.at(-1);
+      const choices=latest.response ? [['next','开启下一轮'],['conclusion','记录已确认结论']]
+        : latest.reply ? [['response','记录 Agent 回复']] : [['reply','回复或追问']];
+      const form=build('form'), select=build('select'), text=field('textarea',200000);
+      for(const [value,name] of choices) {const opt=build('option',name);opt.value=value;select.append(opt);}
+      text.rows=4;
+      form.append(label('讨论操作',select),label('本轮内容',text));
+      submit(form,'保存本轮内容',()=>context.call('discussion.append',{this:node.req_id,expected:node.revision,
+        args:{round:latest.number,section:select.value,text:text.value}}),'讨论已保存');
+      discussion.append(form);
     }
   }
   function evidenceList(node) {
@@ -223,148 +263,125 @@ export function mount(container, context) {
     }
     return sources;
   }
-  function decorateNode(element, {data: node}) {
-    element.dataset.ppModule = 'requirement';
-    element.dataset.ppKey = node.req_id;
-    const stage = stageFor(node);
-    if (!stage) return;
-    const [, color] = stages.get(stage);
-    element.dataset.requirementStatus = stage;
-    element.style.setProperty('--requirement-tone', color);
-    const background = element.querySelector('.wb-tree-node-background');
-    if (!background) return;
-    const svg = tag => doc.createElementNS('http://www.w3.org/2000/svg', tag);
-    const gradient = svg('linearGradient');
-    gradient.id = element.querySelector('clipPath').id + '-status';
-    gradient.setAttribute('x2', '100%');
-    gradient.setAttribute('y2', '45%');
-    const start = svg('stop'), end = svg('stop');
-    end.setAttribute('offset', '85%');
-    start.setAttribute('class', 'pp-requirement-gradient-start');
-    end.setAttribute('class', 'pp-requirement-gradient-end');
-    gradient.append(start, end);
-    element.querySelector('defs').append(gradient);
-    background.style.fill = `url(#${gradient.id})`;
+
+  function showForm(next,node=null) {
+    if(!detail.hidden && dirty && next!=='read') { say('请先保存本轮内容或返回。','error');return; }
+    if(detail.hidden) returnFocus=doc.activeElement;
+    picker?.dispose(); picker=null;
+    view(detail);
+    editing=node; mode=next; dirty=false;
+    const content=build('article');
+    const controls=[];
+    const backButton=btn('返回','back',back);
+    const heading={tree:'新建需求树',create:'新建需求',edit:'编辑需求',move:'移动需求',intro:tree?.title};
+    if(mode==='read') {
+      const stage=stages.get(stageFor(node));
+      const tag=build('span',node.req_id+' · '+(stage?.[0]||'未标注状态'));
+      tag.className='pp-rel-badge';
+      if(stage) tag.style.setProperty('--tone',stage[1]);
+      const headingText=node.title.replace(/^\[[^\]]+\]\s*/,'').replace(new RegExp('^'+node.req_id+'\\s*'),'');
+      content.append(tag,build('h2',headingText||node.req_id));
+      const evidence=evidenceList(node);
+      if(evidence) content.append(build('h3','关联来源'),evidence);
+      const hasDiscussion=!!node.discussion?.length;
+      if(!hasDiscussion) controls.push(btn('编辑需求','edit',()=>showForm('edit',node)));
+      controls.push(btn('新增子需求','plus',()=>showForm('create',node)),
+        btn('移动需求','next',()=>showForm('move',node)),
+        exchange.exportButton('导出所选节点',{tree:tree.id,node:node.req_id},say));
+      if(!node.req_id.startsWith('Q-')) {
+        const remove=btn('删除需求','delete',async button=>{
+          if(dirty || saving) return;
+          const ok=await confirmWorkbenchAction({document:doc,owner:page,title:'删除需求',
+            message:node.req_id+' · '+node.title,signal:abort.signal});
+          if(ok) save(button,()=>context.call('requirement.delete',{this:node.req_id,expected:node.revision,args:{confirm:true}}),'需求已删除');
+        });
+        remove.disabled=!!evidence || nodes.some(child=>child.parent_id===node.req_id);
+        if(remove.disabled) remove.title='请先处理子需求和关联来源';
+        controls.push(remove);
+      }
+      if(hasDiscussion) renderDiscussion(content,node);
+      else {
+        const md=build('div');
+        const text=node.content_md.replace(/^\s*\x60\x60\x60(?:yaml|yml)\s*\n[\s\S]*?\n\x60\x60\x60\s*/i,'');
+        const first=text.match(/^# (.+)(?:\n|$)/);
+        const heading=first?.[1].trim().replace(/（(?:待定|已总结|已回收|已答)）$/,'');
+        const duplicate=first && [node.title,headingText,node.req_id+' '+headingText].includes(heading);
+        renderMarkdown((duplicate?text.slice(first[0].length):text).trim() || '暂无正文',md);
+        content.append(md);
+      }
+      const raw=build('details');
+      raw.append(build('summary','查看正文 Markdown'),build('pre',node.content_md));
+      content.append(raw);
+    } else content.append(build('h2',heading[mode]));
+    detail.replaceChildren(createToolbar(doc,{label:'需求操作',left:[backButton],center:controls}),content);
+    if(mode==='intro') {
+      const md=build('div');
+      renderMarkdown(tree.content_md,md);
+      content.append(md);
+    } else if(mode!=='read') writeForm(content,node);
+    if(mode==='read'||mode==='intro') backButton.focus({preventScroll:true});
   }
-  function renderTree(previous) {
+  function draw(previous, key) {
     session?.dispose();
-    const entries = new Map(availableNodes.map(node => [node.req_id, {
-      id: node.req_id, parent_id: node.parent_id, title: requirementTitle(node), data: node, children: [],
-    }]));
-    const roots = [];
-    for (const node of entries.values()) {
-      const parent = entries.get(node.parent_id);
-      if (parent) parent.children.push(node);
-      else roots.push(node);
+    const {roots}=treeRows(nodes,row=>({id:row.req_id,parent_id:row.parent_id,title:requirementTitle(row)}));
+    const toolbarActions=[btn('新建需求','plus',()=>showForm('create'))];
+    if(tree.content_md) toolbarActions.push(btn('需求树说明','help',()=>showForm('intro')));
+    const folded=new Set(previous?.collapsed || (nodes.length>16?nodes.map(n=>n.parent_id).filter(Boolean):[]));
+    if(key) {
+      const byKey=new Map(nodes.map(n=>[n.req_id,n]));
+      let current=byKey.get(key);
+      while(current?.parent_id){folded.delete(current.parent_id);current=byKey.get(current.parent_id);}
     }
-    list.hidden = !state.treeId;
-    session = createTreeWorkspace(list, {
-      roots, renderMarkdown, showRefresh: false, initialMode: previous?.mode || 'outline',
-      initialRoot: previous?.root, initialState: {...previous, selectedId: editing?.req_id},
-      onSelect: node => { if (node && node.data !== editing) select(node.data); },
-      decorateNode, renderOutlineDetail: node => evidenceList(node.data),
+    session=createTreeWorkspace(viewer,{
+      roots,title:tree.title,renderMarkdown,minScale:0.92,searchText:row=>row.data.content_md,showRefresh:false,toolbarActions,
+      initialMode:previous?.mode || (container.clientWidth<540?'outline':'graph'),initialRoot:previous?.root,
+      initialState:{...previous,collapsed:[...folded],selectedId:key??previous?.selectedId},
+      loadRelations:relationLoader(context,'requirement'),
+      onOpenNode:row=>showForm('read',row.data),onBack:treeHome,
+      decorateNode(el,{data:node}) {
+        el.dataset.ppModule='requirement';
+        el.dataset.ppKey=node.req_id;
+        const stage=stageFor(node);
+        if(stage) {el.dataset.requirementStatus=stage;toneNode(el,stages.get(stage)[1]);}
+      },
+      renderOutlineDetail:row=>evidenceList(row.data)
     });
   }
-  async function refresh() {
-    const current = ++generation;
-    const { trees: available } = await context.call('tree.list', { write: false });
-    if (abort.signal.aborted || current !== generation) return;
-    state.treeId = available.some(tree => tree.id === state.treeId) ? state.treeId : available[0]?.id;
-    trees.replaceChildren(...available.map(tree => option(tree.id, tree.title)));
-    if (state.treeId) trees.value = state.treeId;
-    const intro = available.find(tree => tree.id === state.treeId)?.content_md;
-    treeIntro.hidden = !intro;
-    if (intro) renderMarkdown(intro, treeBody);
-    clear.hidden = !state.treeId;
-    editor.hidden = !state.treeId || Boolean(editing?.discussion?.length);
-    const { nodes } = state.treeId ? await context.call('requirement.list', { args: { tree_id: state.treeId }, write: false }) : { nodes: [] };
-    if (abort.signal.aborted || current !== generation) return;
-    availableNodes = nodes;
-    const previous = parent.value;
-    parent.replaceChildren(option('', '根级'), ...nodes.map(node => option(node.req_id, node.req_id)));
-    parent.value = nodes.some(node => node.req_id === previous) ? previous : '';
-    if (editing && !nodes.some(node => node.req_id === editing.req_id)) select();
-    renderTree(session?.getState());
-    updatePlacement(editing);
-    exportTree.disabled = !state.treeId;
-  }
-  function changePlacement(action, args) {
-    const current = editing;
-    changingPlacement = true;
-    updatePlacement(current);
-    run(async () => {
-      const result = await context.call(action, {this: current.req_id, expected: current.revision, args});
-      await refresh();
-      if (editing === current) select(result.node);
-      renderTree(session?.getState());
-      status.textContent = result.node ? '位置已更新' : '需求已删除';
-    }).finally(() => { changingPlacement = false; updatePlacement(editing); });
-  }
-  listen(placement, 'submit', event => {
-    event.preventDefault();
-    if (!editing || destination.value === (editing.parent_id ?? '')) return;
-    changePlacement('requirement.move', destination.value ? {parent_id: destination.value} : {});
-  });
-  listen(remove, 'click', () => {
-    if (editing && doc.defaultView.confirm(`删除 ${editing.req_id}「${editing.title}」？`)) {
-      changePlacement('requirement.delete', {confirm: true});
+  async function refresh(key) {
+    const token=++generation;
+    if (dirty || (mode && mode!=='read')) {
+      refreshPending=true;
+      if(dirty) say('数据已有更新。已保留草稿，保存时将检查版本。','error');
+      return;
     }
-  });
-  listen(trees, 'change', () => { state.treeId = trees.value; select(); run(refresh); });
-  listen(clear, 'click', () => { select(); renderTree(session?.getState()); });
-  listen(importButton, 'click', () => {
-    disposeImport = openPluginBundleImport(page, context, '导入需求');
-  });
-  async function download(button, node) {
-    button.disabled = true;
-    await run(async () => {
-      await exportPluginBundle(page, context, {tree: state.treeId, node});
-      status.textContent = node ? `已导出 ${node} 及其子节点` : '已导出当前需求树';
-    });
-    exportTree.disabled = !state.treeId;
-    exportNode.disabled = !editing;
+    const {trees}=await context.call('tree.list',{write:false});
+    if(abort.signal.aborted || token!==generation) return;
+    const active=trees.find(t=>t.id===state.treeId) || (trees.length===1?trees[0]:null);
+    const result=active ? await context.call('requirement.list',{args:{tree_id:active.id},write:false}) : {nodes:[]};
+    const pending=session?.waitForDetails();
+    if(pending) await pending;
+    if(abort.signal.aborted || token!==generation) return;
+    library.update(trees.map(t=>({...t,name:t.title})),active?.id);
+    if(dirty || (mode && mode!=='read')) {
+      refreshPending=true;
+      if(dirty) say('数据已有更新。已保留草稿，保存时将检查版本。','error');
+      return;
+    }
+    const previous=tree?.id===active?.id?session?.getState():null;
+    tree=active;
+    nodes=result.nodes;
+    if(!tree || state.showLibrary) {const explicit=state.showLibrary;treeHome();state.showLibrary=explicit;return;}
+    state.treeId=tree.id;
+    const current=mode==='read'?nodes.find(row=>row.req_id===editing?.req_id):null;
+    if(!current) view(viewer);
+    draw(previous,key);
+    if(current && (current.revision!==editing?.revision || current.evidence!==editing?.evidence)) showForm('read',current);
   }
-  listen(exportTree, 'click', () => void download(exportTree));
-  listen(exportNode, 'click', () => { if (editing) void download(exportNode, editing.req_id); });
-  listen(replyForm, 'submit', event => {
-    event.preventDefault();
-    const current = editing;
-    if (!current?.discussion?.length) return;
-    replyButton.disabled = true;
-    run(async () => {
-      const {node} = await context.call('discussion.append', {this: current.req_id, expected: current.revision,
-        args: {round: current.discussion.at(-1).number, section: action.value, text: replyText.value}});
-      await refresh();
-      if (editing === current) select(node);
-      status.textContent = '讨论已保存';
-    }).finally(() => { replyButton.disabled = false; });
-  });
-  listen(treeForm, 'submit', event => {
-    event.preventDefault();
-    run(async () => {
-      const { tree } = await context.call('tree.create', { args: { title: treeTitle.value } });
-      state.treeId = tree.id;
-      treeTitle.value = '';
-      select();
-      await refresh();
-    });
-  });
-  listen(editor, 'submit', event => {
-    event.preventDefault();
-    submit.disabled = true;
-    run(async () => {
-      const args = { title: title.value, content_md: body.value };
-      const { node } = editing
-        ? await context.call('requirement.edit', { this: editing.req_id, expected: editing.revision, args })
-        : await context.call('requirement.create', { args: { ...args, req_id: identifier.value.trim(), tree_id: state.treeId,
-          ...(parent.value ? { parent_id: parent.value } : {}) } });
-      await refresh();
-      select(node);
-      renderTree(session?.getState());
-      status.textContent = '需求已保存';
-    }).finally(() => { submit.disabled = false; });
-  });
-  select();
+  listen(detail,'input',()=>{dirty=true;});
+  listen(detail,'keydown',event=>{if(event.key==='Escape'&&!event.defaultPrevented) back();});
+  view(home);
   run(refresh);
-  return { dataChanged() { return run(refresh); }, dispose() { abort.abort(); session?.dispose(); disposeImport?.(); } };
+  return {dataChanged(){return run(refresh);},dispose(){
+    abort.abort(); clearTimeout(noticeTimer); session?.dispose(); library.dispose(); exchange.dispose(); picker?.dispose();
+  }};
 }

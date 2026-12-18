@@ -1,0 +1,36 @@
+{
+  "id": "wb.mermaid-store",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "name": {
+    "zh-CN": "图表存储",
+    "en": "Diagram storage"
+  },
+  "description": {
+    "zh-CN": "在内存中试用图表的保存、重读和删除。",
+    "en": "Save, reload and delete a diagram in an in-memory library."
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/mermaidStore.mjs",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "mermaid-store",
+  "designable": false,
+  "events": [
+    "save",
+    "load",
+    "remove",
+    "error"
+  ],
+  "properties": {},
+  "slots": {},
+  "services": []
+}

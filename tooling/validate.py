@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'platform/backend'))
 from build_dev_manual import check_generated
+from build_component_catalog import build as build_components
 from contracts import SCHEMAS
 from validate_repo import check_repository
 from validate_requirements import check_snapshot
@@ -25,6 +26,7 @@ def main():
     repository_plugins = check_repository(ROOT, workbench.PLUGINS)
     requirement_nodes = check_snapshot(ROOT)
     check_generated(ROOT)
+    build_components(ROOT, check=True)
     for path in SCHEMAS.glob('*.schema.json'):
         Draft202012Validator.check_schema(json.loads(path.read_text(encoding='utf-8')))
     v2 = [manifest_v2.load_plugin(ROOT / folder) for folder in PLUGINS_V2]

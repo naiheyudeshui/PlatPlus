@@ -1,0 +1,38 @@
+{
+  "id": "wb.action-menu",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "操作菜单"
+  },
+  "description": {
+    "zh-CN": "在按钮旁列出一组命令。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/actionMenu.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "action-menu",
+  "designable": true,
+  "events": [
+    "action"
+  ],
+  "properties": {
+    "label": {
+      "title": "按钮名称",
+      "type": "string",
+      "default": "更多操作"
+    }
+  },
+  "slots": {},
+  "services": []
+}

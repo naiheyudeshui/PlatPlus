@@ -1,0 +1,24 @@
+{
+  "id": "wb.editor-expansion",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {"zh-CN": "放大编辑", "en": "Expandable editor"},
+  "description": {
+    "zh-CN": "把当前输入框放大到独立编辑页，返回时保留草稿和选区。",
+    "en": "Expand a text area into an editing page while preserving the draft and selection."
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/editorExpansion.mjs",
+  "style": "platform/web/components/editorExpansion.css",
+  "capabilities": ["mount", "dispose"],
+  "distribution": {"mode": "runtime", "sourceId": "platplus", "version": "1.0.0"},
+  "compatibility": "native",
+  "demo": "editor-expansion",
+  "events": ["expanded", "input"],
+  "properties": {
+    "title": {"title": "编辑页标题", "type": "string", "default": "讨论记录"},
+    "text": {"title": "初始草稿", "type": "string", "default": "选中这行中的几个字，再点右下角的放大按钮。"}
+  },
+  "slots": {},
+  "services": []
+}

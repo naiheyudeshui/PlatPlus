@@ -1,0 +1,39 @@
+{
+  "id": "wb.responsive-action-group",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "窄屏折叠操作组",
+    "en": "Responsive actions"
+  },
+  "description": {
+    "zh-CN": "宽窗直接显示按钮，窄窗用一个菜单提供相同的操作。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/responsiveActionGroup.mjs",
+  "style": "platform/web/pluginWorkspace.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "responsive-action-group",
+  "designable": false,
+  "events": [
+    "action"
+  ],
+  "properties": {
+    "label": {
+      "title": "折叠菜单名称",
+      "type": "string",
+      "default": "更多操作"
+    }
+  },
+  "slots": {},
+  "services": []
+}

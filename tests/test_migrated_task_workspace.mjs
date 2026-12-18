@@ -161,6 +161,20 @@ test('calendar day, week and month cover their boundaries',async()=>{
   assert.equal(ui.api.calendarRange('2026-11-29','week')[0],'2026-11-23');
   const month=Array.from(ui.api.calendarRange('2028-02-15','month'));assert.ok(month.includes('2028-02-29'));assert.equal(month.length%7,0);ui.dom.window.close();
 });
+test('calendar suggestions exclude preloaded neighbors and include overnight events on the displayed day',async()=>{
+  const {api,dom}=await loadUI('studyCalendarPlugin.mjs');
+  const events = [
+    {start_at:'2026-12-01T23:00',duration_min:60},
+    {start_at:'2026-12-01T23:00',duration_min:61},
+    {start_at:'2026-12-02',all_day:1},
+    {start_at:'2026-12-03',all_day:1},
+    {start_at:'2026-12-09',all_day:1},
+    {start_at:null},
+  ];
+  assert.deepEqual(api.currentCalendarItems(events,'2026-12-02','day'),events.slice(1,3));
+  assert.deepEqual(api.currentCalendarItems(events,'2026-12-02','week'),events.slice(1,4));
+  dom.window.close();
+});
 test('calendar migrates five-day preferences and keeps the selected date through week, reload and day view',async()=>{
   const {api,panel,dom}=await loadUI('studyCalendarPlugin.mjs');
   const storage='study-calendar:date-selection';

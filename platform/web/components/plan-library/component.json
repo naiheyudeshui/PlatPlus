@@ -1,0 +1,40 @@
+{
+  "id": "wb.plan-card-list",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "资料卡片与列表"
+  },
+  "description": {
+    "zh-CN": "查找、打开、拖动资料，或在齿轮菜单导出。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/plan-library/index.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "plan-library",
+  "designable": true,
+  "events": [
+    "open",
+    "create",
+    "export"
+  ],
+  "properties": {
+    "title": {
+      "title": "列表标题",
+      "type": "string",
+      "default": "项目"
+    }
+  },
+  "slots": {},
+  "services": []
+}

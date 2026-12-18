@@ -1,3 +1,6 @@
+import {bindSearchBox} from './components/search-box/index.mjs';
+import {createToolbar} from './components/toolbar/index.mjs';
+import {createRelations} from './components/relation-badge/index.mjs';
 import { layoutRect, layoutScale, layoutViewport } from "./viewportGeometry.mjs";
 import { treeClipboard, registerTreeSurface, treeSurfaceAt } from './treeTransfers.mjs';
 import { createDragFeedback } from './components/dragFeedback.mjs';
@@ -68,12 +71,13 @@ export function filterTree(roots, selectedIds) {
   return { roots: result, addedAncestors: keep.size - new Set(selectedIds.map(String)).size };
 }
 
-export function createTreeWorkspace(root, { roots, detailFields = [], renderMarkdown, onSelect, decorateNode, renderOutlineDetail, onBack, onRefresh, showRefresh = true, onEdit, onInlineEdit, onMove, onReorder, onDelete, onCopy, onPaste, onExportArticle, onUndo, onRedo, canUndo = false, canRedo = false, initialRoot = "", initialMode = "graph", initialState = null, title = "" }) {
+export function createTreeWorkspace(root, { roots, detailFields = [], searchText, minScale = 0, externalMode = false, externalSearch = false, actionsHost, renderMarkdown, onSelect, onOpenNode, toolbarActions = [], loadRelations, decorateNode, renderOutlineDetail, onBack, onRefresh, showRefresh = true, onEdit, onInlineEdit, onMove, onReorder, onDelete, onCopy, onPaste, onExportArticle, onUndo, onRedo, canUndo = false, canRedo = false, initialRoot = "", initialMode = "graph", initialState = null, title = "" }) {
   const index = indexTree(roots);
   const workspaceId = ++treeWorkspaceSequence;
   let focus = initialRoot && index.has(String(initialRoot)) ? String(initialRoot) : "";
   let mode = initialMode === "outline" ? "outline" : "graph";
   let zoom = initialState?.zoom || 1;
+  let fitAll = initialState?.fitAll ?? false;
   let outlineScrollTop = Math.max(0, Number(initialState?.outlineScrollTop) || 0);
   let outlineRestoreFrame = null;
   let disposed = false;
@@ -245,11 +249,12 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
     documentTab.element.classList.add("wb-tree-context-title");
     header.append(documentTab.element);
   }
-  const toolbar = make("div", null, "wb-tree-toolbar");
-  toolbar.setAttribute("role", "group");
-  toolbar.setAttribute("aria-label", "树图工具栏");
-  const navigation = make("div", null, "wb-tree-navigation");
-  const tools = make("div", null, "wb-tree-toolbar-scroll");
+  const toolbar = createToolbar(root.ownerDocument,{label:'树图工具栏'});
+  const [navigation, tools, modes] = toolbar.children;
+  const relations = loadRelations && createRelations(root.ownerDocument, {
+    keys:[...index.keys()],load:loadRelations,redraw:()=>draw(), initial:initialState?.relations
+  });
+  tools.append(...toolbarActions);
   tools.setAttribute("role", "group");
   tools.setAttribute("aria-label", "树图操作");
   const tip = make("div", null, "wb-tree-tip");
@@ -365,7 +370,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
   if (onPaste) tools.append(pasteButton);
   pasteButton.addEventListener('click', () => { void pasteNode().catch(error => { status.textContent = `粘贴失败：${error.message}`; }); });
   const unregisterSurface = registerTreeSurface(browser, { canPaste: () => !disposed && !browser.hidden && !transferBusy && Boolean(onPaste), paste: pasteNode });
-  tools.append(restore, findButton, ...(showRefresh ? [refresh] : []));
+  tools.append(restore, ...(externalSearch ? [] : [findButton]), ...(showRefresh ? [refresh] : []));
   browser.addEventListener("keydown", (event) => {
     if (!(event.ctrlKey || event.metaKey) || event.altKey || event.isComposing || event.repeat
         || event.target.closest?.("input,textarea,select,[contenteditable]")) return;
@@ -382,9 +387,13 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
     if (key === "y" || event.shiftKey) { if (canRedo) void runHistory(onRedo); }
     else if (canUndo) void runHistory(onUndo);
   });
-  navigation.prepend(back);
-  toolbar.append(navigation, tools, viewSwitch);
-  header.append(toolbar);
+  if (onBack) navigation.prepend(back);
+  if (!externalMode) modes.append(viewSwitch);
+  if (relations) tools.append(relations.button);
+  if (actionsHost && externalMode && externalSearch && !onBack) {
+    actionsHost.replaceChildren(...tools.childNodes);
+  } else header.append(toolbar);
+  if (relations) header.append(relations.panel);
   const status = make("p", null, "action-hint wb-tree-status");
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
@@ -401,11 +410,12 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
     }
   }) : null;
   statusObserver?.observe(status, { childList: true, characterData: true, subtree: true });
-  const findPanel = make("div", null, "wb-tree-find-panel"); findPanel.hidden = true;
+  const findPanel = make("div", null, "wb-tree-find-panel"); findPanel.hidden = !initialState?.findOpen;
   const positionFindPanel = () => {
     findPanel.style.top = `${header.offsetHeight + 4}px`;
   };
   const findInput = make("input"); findInput.type = "search"; findInput.placeholder = "查找标题或节点内容"; findInput.setAttribute("aria-label", "查找标题或节点内容");
+  findInput.value = initialState?.findQuery || "";
   const findCount = make("span", "0 / 0", "wb-tree-find-count");
   const findPrevious = iconButton("上一个匹配", '<path d="m6 15 6-6 6 6"/>');
   const findNext = iconButton("下一个匹配", '<path d="m6 9 6 6 6-6"/>');
@@ -434,6 +444,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
     return { scope, frontier: [...scope.values()].filter(node => shown.has(node.id) && node.children?.length && collapsed.has(node.id)) };
   };
   collapseAll.addEventListener('click', () => {
+    if (minScale) { pan = {x:0,y:0}; zoom = 1; fitAll = false; }
     for (const [id, node] of currentBranchState().scope) {
       if (node.children?.length) collapsed.add(id);
       expandedContent.delete(id);
@@ -512,8 +523,8 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
   let svg = null;
   let dimensions = { width: 1, height: 1 };
   let findMatches = [];
-  let findIndex = -1;
-  let findComposing = false;
+  let findIndex = initialState?.findIndex ?? -1;
+
   let nodeMenu = null;
   const closeNodeMenu = ({ restoreFocus = false } = {}) => {
     const targetId = nodeMenu?.dataset.nodeId;
@@ -689,7 +700,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
     }
     return false;
   };
-  const searchableText = (node) => [node.title, ...contentFields(node).map((field) => node.data?.[field.column])].filter(Boolean).join("\n").toLocaleLowerCase();
+  const searchableText = (node) => [node.title, searchText?.(node), ...contentFields(node).map((field) => node.data?.[field.column])].filter(Boolean).join("\n").toLocaleLowerCase();
   const updateFindMatches = () => {
     const query = findQuery().toLocaleLowerCase();
     findMatches = query ? [...index.values()].filter((node) => nodeInFocus(node) && searchableText(node).includes(query)) : [];
@@ -717,23 +728,31 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
   const goToFindMatch = (direction = 1) => {
     updateFindMatches(); if (!findMatches.length) return;
     findIndex = (findIndex + direction + findMatches.length) % findMatches.length;
-    const node = findMatches[findIndex]; selectedId = node.id;
+    reveal(findMatches[findIndex].id);
+    findCount.textContent = (findIndex+1)+' / '+findMatches.length;
+  };
+  function reveal(id) {
+    const node = index.get(String(id));
+    if(!node || disposed) return;
+    if(!nodeInFocus(node)) focus='';
+    selectedId = node.id;
+    if (minScale) fitAll = false;
     onSelect?.(node);
     let parent = node.parent_id; while (parent) { collapsed.delete(parent); parent = index.get(parent)?.parent_id; }
     const query = findQuery().toLocaleLowerCase();
-    const bodyHit = contentFields(node).some((field) => String(node.data?.[field.column] ?? "").toLocaleLowerCase().includes(query));
+    const bodyHit = query && contentFields(node).some((field) => String(node.data?.[field.column] ?? "").toLocaleLowerCase().includes(query));
     if (bodyHit) expandedContent.add(node.id);
     draw();
     if (mode === "outline") requestAnimationFrame(() => [...list.querySelectorAll("[data-node-id]")].find((item) => item.dataset.nodeId === node.id)?.scrollIntoView({ block: "center" }));
     else centerSelected();
-    findCount.textContent = `${findIndex + 1} / ${findMatches.length}`;
-  };
+  }
   const resize = () => {
     positionFindPanel();
     if (!svg) return;
     const editing=[...inlineBodies.values()].some(body=>body.wbCellEditor?.active);
     if(editing)scaleLocked=true;
-    const scale = editing||scaleLocked ? lastScale : Math.min(Math.max(canvas.clientWidth || 800, 200) / dimensions.width, Math.max(canvas.clientHeight || 600, 200) / dimensions.height, 1);
+    const fitScale = Math.min(Math.max(canvas.clientWidth || 800, 200) / dimensions.width, Math.max(canvas.clientHeight || 600, 200) / dimensions.height, 1);
+    const scale = editing||scaleLocked ? lastScale : fitAll ? fitScale : Math.max(fitScale, minScale);
     lastScale=scale;
     svg.style.width = `${dimensions.width * scale * zoom}px`;
     svg.style.height = `${dimensions.height * scale * zoom}px`;
@@ -776,6 +795,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
     }
     positionFindPanel();
     restore.disabled = !focus;
+    restore.hidden = !focus;
     viewport.hidden = mode !== "graph";
     canvas.hidden = mode !== "graph"; list.hidden = mode !== "outline";
     graphView.setAttribute("aria-pressed", String(mode === "graph"));
@@ -813,7 +833,11 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
         select.addEventListener("click", () => {
           selectedId = String(node.id);
           onSelect?.(node);
-          if (contentFields(node).length) toggleContent(index.get(String(node.id)));
+          if (onOpenNode) {
+            list.querySelector('[aria-current="true"]')?.removeAttribute('aria-current');
+            select.setAttribute('aria-current','true');
+            onOpenNode(node);
+          } else if (contentFields(node).length) toggleContent(index.get(String(node.id)));
           else if (!onSelect) draw();
           else {
             list.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
@@ -822,7 +846,8 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
         });
         select.addEventListener("dblclick", (event) => { event.preventDefault(); selectedId = String(node.id); void requestEdit("content"); });
         row.append(toggle, select); list.append(row);
-        if (onSelect && String(node.id) === selectedId) select.setAttribute("aria-current", "true");
+        relations?.decorate(row,node);
+        if ((onSelect || onOpenNode) && String(node.id) === selectedId) select.setAttribute("aria-current", "true");
         const supplement = renderOutlineDetail?.(node);
         if (supplement) row.append(supplement);
         if (expandedContent.has(String(node.id))) list.append(contentBody(node));
@@ -847,23 +872,24 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
     const nodeWidths = new Map();
     const titleTextWidths = new Map();
     const titleWidths = new Map();
-    const availableNodeWidth = Math.max(360, Math.min(760, (canvas.clientWidth || 900) / Math.max(zoom, 1) - 48));
+    const multipleLayers = minScale && [...visible.values()].some(node => node.depth > 1);
+    const preferred = multipleLayers ? ((canvas.clientWidth || 900) - 128) / 2 : 760;
+    const availableNodeWidth = Math.max(minScale ? 320 : 360, Math.min(preferred, (canvas.clientWidth || 900) / Math.max(zoom, 1) - 48));
     const estimateTextWidth = (value) => Array.from(String(value || "")).reduce((sum, character) => sum + (/^[\u0000-\u007f]$/.test(character) ? 9 : 16), 0);
     for (const node of visible.values()) {
-      const titleEstimate = estimateTextWidth(node.title) + 32;
+      const titleEstimate = estimateTextWidth(node.title) + (minScale ? 36 + (node.children?.length ? 44 : 0) : 32);
       const contentEstimate = expandedContent.has(node.id) ? Math.min(500, Math.max(0, ...contentFields(node).map((field) => Math.min(500, estimateTextWidth(String(node.data?.[field.column] ?? "")) / 3)))) : 0;
       const width = Math.min(availableNodeWidth, Math.max(300, titleEstimate, contentEstimate + 48));
       nodeWidths.set(node.id, width);
-      titleWidths.set(node.id, width - 44);
-      titleTextWidths.set(node.id, width - 84);
     }
     const levelWidths = new Map();
     for (const node of visible.values()) levelWidths.set(node.depth - 1, Math.max(levelWidths.get(node.depth - 1) || 0, nodeWidths.get(node.id)));
     for (const node of visible.values()) {
       const width = levelWidths.get(node.depth - 1);
       nodeWidths.set(node.id, width);
-      titleWidths.set(node.id, width - 44);
-      titleTextWidths.set(node.id, width - 84);
+      const titleWidth = width - (node.children?.length ? 44 : 0);
+      titleWidths.set(node.id, titleWidth);
+      titleTextWidths.set(node.id, titleWidth - (contentFields(node).length ? 40 : 0));
     }
     const draftTitleHeights=new Map();
     for(const node of visible.values()){
@@ -892,7 +918,8 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
       }
       lines.push({ text: line, start: lineStart }); linesById.set(node.id, lines);
     }
-    const titleHeight = (node) => draftTitleHeights.get(node.id) || Math.max(64, (linesById.get(node.id) || []).length * 22 + 24);
+    const labelSpace = node => relations?.has(node.id) && !draftTitleHeights.has(node.id) ? 28 : 0;
+    const titleHeight = (node) => draftTitleHeights.get(node.id) || Math.max(64, (linesById.get(node.id) || []).length * 22 + 24) + labelSpace(node);
     const nodeHeight = (node) => titleHeight(node) + (expandedContent.has(node.id) ? contentHeight(node) : 0);
     const layoutNodes=()=>{positions.clear();heights.clear();
     for (const node of [...visible.values()].reverse()) {
@@ -945,7 +972,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
       const title = svgNode("title"); title.textContent = node.title; group.append(title);
       const label = svgNode("text", { class: "wb-tree-node-title", "xml:space": "preserve" });
       const lines = linesById.get(node.id);
-      const startY = (titleHeight(node) - lines.length * 22) / 2 + 16;
+      const startY = (titleHeight(node) - labelSpace(node) - lines.length * 22) / 2 + 16;
       const query = findQuery();
       const ranges = findRanges(node.title, query);
       lines.forEach((line, lineIndex) => {
@@ -963,13 +990,17 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
           const piece = text.slice(local, Math.max(endLocal, local + 1));
           const width = Array.from(piece).reduce((sum, character) => sum + (/[\u0000-\u007f]/.test(character) ? 9 : 16), 0);
           if (hit) surface.append(svgNode("rect", { x, y: y - 13, width: Math.max(width, 1), height: 18, rx: 2, class: "wb-tree-find-hit" }));
-          const span = svgNode("tspan", { x, y }); span.textContent = piece; label.append(span);
+          const span = svgNode("tspan", { x, y });
+          if (hit) span.setAttribute("class", "pp-find-text");
+          span.textContent = piece; label.append(span);
           x += width; local += piece.length;
         }
         if (!text) { const span = svgNode("tspan", { x: 14, y }); span.textContent = ""; label.append(span); }
       });
       surface.append(label);
       decorateNode?.(group, node);
+      if (onOpenNode) { group.removeAttribute('aria-haspopup'); group.removeAttribute('aria-expanded'); }
+      if (!draftTitleHeights.has(node.id)) relations?.decorate(group,node,{height:titleHeight(node),width:titleTextWidth});
       label.addEventListener("click", (event) => { event.stopPropagation(); if(!holdsContentSelection()){rememberTap(node,event);selectNode(node.id, { menu: true });} });
       label.addEventListener("dblclick", (event) => { event.preventDefault();event.stopPropagation(); selectedId = node.id;if(onInlineEdit)void startInline(node.id,'title');else void requestEdit("content"); });
       group.addEventListener("click", (event) => {
@@ -985,7 +1016,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
         if(onInlineEdit)void startInline(node.id,'title');else void requestEdit("content");
       });
      group.addEventListener("keydown", (event) => {
-       if (event.key === " " || event.key === "ContextMenu" || (event.key === "F10" && event.shiftKey)) {
+       if ((onOpenNode && event.key === "Enter") || event.key === " " || event.key === "ContextMenu" || (event.key === "F10" && event.shiftKey)) {
          event.preventDefault(); event.stopPropagation(); selectNode(node.id, { menu: true, focusFirst: true });
        }
      });
@@ -1105,7 +1136,6 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
         group.addEventListener("pointercancel", () => { pointerDrag = null; clearExternal(); group.classList.remove("is-dragging"); dragGhost?.remove(); dragGhost = null; clearDropPreview(); });
         group.addEventListener('lostpointercapture', () => { if (pointerDrag) { pointerDrag = null; clearExternal(); group.classList.remove('is-dragging'); dragGhost?.remove(); dragGhost = null; clearDropPreview(); } });
       }
-      const showContentControl = true;
       const control = (label, glyph, x, width, top, height, action, expanded, disabled = false, kind = "") => {
         const button = svgNode("g", { transform: `translate(${x},${top})`, role: "button", tabindex: disabled ? -1 : 0, "aria-label": label, "aria-expanded": expanded, "aria-disabled": disabled, class: `wb-tree-node-control${kind ? ` wb-tree-${kind}-control` : ""}` });
         button.append(svgNode("rect", { width, height, class: "wb-tree-control-background" }));
@@ -1127,11 +1157,21 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
         surface.append(button);
       };
       const childControlHeight = titleHeight(node);
-      control(`展开或收起子树 ${node.title}`, node.children?.length ? collapsed.has(node.id) ? "+" : "−" : "·", titleWidth, nodeWidth - titleWidth, 0, childControlHeight, () => {
+      // Keep the expanded branch visible, even when the full tree is taller than its pane.
+      if (node.children?.length) control(`展开或收起子树 ${node.title}`, collapsed.has(node.id) ? "+" : "−", titleWidth, nodeWidth - titleWidth, 0, childControlHeight, () => {
+        const before = minScale && layoutRect(group);
         if (collapsed.has(node.id)) collapsed.delete(node.id); else collapsed.add(node.id);
         draw();
+        if (before) {
+          const replacement = [...canvas.querySelectorAll('.wb-tree-graph-node')].find(item => item.dataset.nodeId === node.id);
+          if (!replacement) return;
+          const bounds = layoutRect(canvas), after = layoutRect(replacement);
+          pan.x += Math.max(bounds.left + 10, Math.min(after.left, bounds.right - after.width - 10)) - after.left;
+          pan.y += Math.max(bounds.top + 10, Math.min(before.top, bounds.bottom - after.height - 10)) - after.top;
+          resize();
+        }
       }, !collapsed.has(node.id), !node.children?.length, "child");
-      control(`展开或收起内容 ${node.title}`, expandedContent.has(node.id) ? "▴" : "▾", titleTextWidth, titleWidth - titleTextWidth, 0, titleHeight(node), () => toggleContent(node), expandedContent.has(node.id), !contentFields(node).length, "content");
+      if (contentFields(node).length) control(`展开或收起内容 ${node.title}`, expandedContent.has(node.id) ? "▴" : "▾", titleTextWidth, titleWidth - titleTextWidth, 0, titleHeight(node), () => toggleContent(node), expandedContent.has(node.id), !contentFields(node).length, "content");
       if (expandedContent.has(node.id)) {
         const body = contentBody(node);
         const foreign = svgNode("foreignObject", { x: 0, y: titleHeight(node), width: nodeWidth, height: contentHeight(node) });
@@ -1147,12 +1187,13 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
           const h=size.title+size.body;
           for(const shape of [group.querySelector('clipPath rect'),group.querySelector('.wb-tree-node-background'),group.querySelector('.wb-tree-node-frame')]){shape.setAttribute('width',w);shape.setAttribute('height',h);}
           foreign.setAttribute('y',size.title);foreign.setAttribute('width',w);foreign.setAttribute('height',size.body);
-          const heading=body.wbCellEditor.titleElement?.closest('foreignObject');if(heading){heading.setAttribute('width',w-84);heading.setAttribute('height',size.title);}
-          for(const [kind,x,cw] of [['content',w-84,40],['child',w-44,44]]){
-            const c=group.querySelector('.wb-tree-'+kind+'-control');c.setAttribute('transform',`translate(${x},0)`);
+          const childStart = w - (node.children?.length ? 44 : 0);
+          const heading=body.wbCellEditor.titleElement?.closest('foreignObject');if(heading){heading.setAttribute('width',childStart-40);heading.setAttribute('height',size.title);}
+          for(const [kind,x] of [['content',childStart-40],['child',childStart]]){
+            const c=group.querySelector('.wb-tree-'+kind+'-control');if (!c) continue;c.setAttribute('transform',`translate(${x},0)`);
             c.querySelector('.wb-tree-control-background').setAttribute('height',size.title);c.querySelector('.wb-tree-control-focus').setAttribute('height',size.title-8);c.querySelector('text').setAttribute('y',size.title/2);
           }
-          group.querySelector('.wb-tree-node-separators').setAttribute('d',`M${w-44},0 V${size.title} M0,${size.title} H${w}`);
+          group.querySelector('.wb-tree-node-separators').setAttribute('d',`M${childStart},0 V${size.title} M0,${size.title} H${w}`);
           group.querySelector('.wb-tree-insert-before').setAttribute('d',`M8,2 H${w-8}`);group.querySelector('.wb-tree-insert-after').setAttribute('d',`M8,${h-2} H${w-8}`);
           layoutNodes();
           for(const n of visible.values()){const pos=positions.get(n.id),g=[...nodesLayer.children].find(g=>g.dataset.nodeId===n.id);g?.setAttribute('transform',`translate(${pos.horizontal},${pos.vertical-titleHeight(n)/2})`);}
@@ -1168,7 +1209,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
         }
       }
       const separators = svgNode("path", { d: `M${titleWidth},0 V${titleHeight(node)}${expandedContent.has(node.id) ? ` M0,${titleHeight(node)} H${nodeWidth}` : ""}`, class: "wb-tree-node-separators" });
-      surface.append(separators);
+      if (node.children?.length || expandedContent.has(node.id)) surface.append(separators);
       group.append(svgNode("rect", { width: nodeWidth, height: nodeHeight(node), rx: 10, class: "wb-tree-node-frame" }));
       group.append(svgNode("path", { d: `M8,2 H${nodeWidth - 8}`, class: "wb-tree-insert-marker wb-tree-insert-before" }));
       group.append(svgNode("path", { d: `M8,${nodeHeight(node) - 2} H${nodeWidth - 8}`, class: "wb-tree-insert-marker wb-tree-insert-after" }));
@@ -1209,6 +1250,7 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
       for(const group of canvas.querySelectorAll('.wb-tree-graph-node')){const selected=group.dataset.nodeId===selectedId;group.classList.toggle('is-selected',selected);group.setAttribute('aria-pressed',String(selected));}
       resize();
     }else draw();
+    if (menu && onOpenNode) { onOpenNode(index.get(selectedId)); return; }
     focusSelectedNode(nodeId);
     if (menu) requestAnimationFrame(() => {if(editingAtSelection||!inlineBodies.get(String(nodeId))?.wbCellEditor?.active)openNodeMenu(nodeId, { focusFirst });});
   };
@@ -1352,19 +1394,27 @@ export function createTreeWorkspace(root, { roots, detailFields = [], renderMark
   restore.addEventListener("click", () => { focus = ""; draw(); });
   zoomIn.addEventListener("click", () => { zoom = Math.min(zoom * 1.4, zoomLimit()); resize(); });
   zoomOut.addEventListener("click", () => { zoom = Math.max(zoom / 1.4, 0.15); resize(); });
-  fit.addEventListener("click", () => { scaleLocked=false;zoom = 1; pan = { x: 0, y: 0 }; resize(); });
+  fit.addEventListener("click", () => { scaleLocked=false;fitAll=true;zoom = 1; pan = { x: 0, y: 0 }; resize(); });
   findButton.addEventListener("click", () => { findPanel.hidden = !findPanel.hidden; if (!findPanel.hidden) { positionFindPanel(); findInput.focus(); updateFindMatches(); } });
   findClose.addEventListener("click", () => { findPanel.hidden = true; findInput.value = ""; findMatches = []; findIndex = -1; draw(); });
   const runFindInput = () => { findIndex = -1; updateFindMatches(); if (findMatches.length) goToFindMatch(1); };
-  findInput.addEventListener("compositionstart", () => { findComposing = true; });
-  findInput.addEventListener("compositionend", () => { findComposing = false; runFindInput(); });
-  findInput.addEventListener("input", (event) => { if (findComposing || event.isComposing) return; runFindInput(); });
-  findInput.addEventListener("keydown", (event) => { if (findComposing || event.isComposing || event.keyCode === 229) return; if (event.key === "Enter") { event.preventDefault(); goToFindMatch(event.shiftKey ? -1 : 1); } else if (event.key === "Escape") { findPanel.hidden = true; } });
+  const searchBox = bindSearchBox({input:findInput, onInput:runFindInput,
+    getOptions: keyword => [...index.values()].filter(node => nodeInFocus(node) && searchableText(node).includes(keyword.trim().toLocaleLowerCase()))
+      .map(node => ({id:node.id,label:node.title,description:index.get(node.parent_id)?.title || workspaceTitle || '根级'})),
+    onSelect(item) {
+      if (!findQuery()) findInput.value = item.label;
+      updateFindMatches();
+      findIndex = findMatches.findIndex(node => node.id === item.id) - 1;
+      goToFindMatch(1);
+    }, onSubmit: (_,event) => goToFindMatch(event.shiftKey ? -1 : 1),
+    onEscape: () => { findPanel.hidden = true; findButton.focus(); }
+  });
   findPrevious.addEventListener("click", () => goToFindMatch(-1));
   findNext.addEventListener("click", () => goToFindMatch(1));
   findSubmit.addEventListener("click", () => { findIndex = -1; goToFindMatch(1); });
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   observer?.observe(canvas);
   draw();
-  return { dispose: () => { disposed = true; root.ownerDocument.removeEventListener('pointerdown',repeatTapThroughMenu,true); for(const body of inlineBodies.values())body.wbCellEditor?.dispose(); inlineBodies.clear(); historyGroup.dispose(); expansionGroup.dispose(); clearTimeout(statusTimer); statusObserver?.disconnect(); pointerDrag = null; clearExternal(); dragGhost?.remove(); unsubscribeClipboard(); unregisterSurface(); if (outlineRestoreFrame !== null) window.cancelAnimationFrame?.(outlineRestoreFrame); closeNodeMenu(); observer?.disconnect(); }, editInline:startInline, showDetail, setMode, getState: () => ({ root: focus, mode, selectedId, zoom, scale:scaleLocked?lastScale:undefined, pan: { ...pan }, outlineScrollTop: mode === "outline" && outlineRestoreFrame === null ? list.scrollTop : outlineScrollTop, collapsed: [...collapsed], expandedContent: [...expandedContent] }) };
+  relations?.start();
+  return { reveal, waitForDetails:()=>relations?.waitForClose(), dispose: () => { searchBox.dispose(); actionsHost?.replaceChildren(); relations?.dispose(); disposed = true; root.ownerDocument.removeEventListener('pointerdown',repeatTapThroughMenu,true); for(const body of inlineBodies.values())body.wbCellEditor?.dispose(); inlineBodies.clear(); historyGroup.dispose(); expansionGroup.dispose(); clearTimeout(statusTimer); statusObserver?.disconnect(); pointerDrag = null; clearExternal(); dragGhost?.remove(); unsubscribeClipboard(); unregisterSurface(); if (outlineRestoreFrame !== null) window.cancelAnimationFrame?.(outlineRestoreFrame); closeNodeMenu(); observer?.disconnect(); }, editInline:startInline, showDetail, setMode, getState: () => ({ fitAll, findOpen:!findPanel.hidden, findQuery:findInput.value, findIndex, relations:relations?.state(), root: focus, mode, selectedId, zoom, scale:scaleLocked?lastScale:undefined, pan: { ...pan }, outlineScrollTop: mode === "outline" && outlineRestoreFrame === null ? list.scrollTop : outlineScrollTop, collapsed: [...collapsed], expandedContent: [...expandedContent] }) };
 }

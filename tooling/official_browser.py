@@ -73,6 +73,14 @@ def check(page, base, database):
     tasks_table = query(database, "SELECT concrete FROM platplus_table_binding WHERE plugin_id='study.tasks' AND table_name='tasks'")[0][0]
     task_id, = query(database, f"SELECT id FROM {tasks_table} WHERE title='验证跨插件拖放'")[0]
     drag = task.locator(".study-task-drag-handle")
+    tasks = page.locator('[data-plugin-id="study.tasks"]')
+    tasks.get_by_role("button", name="打开任务搜索").click()
+    search = tasks.get_by_role("combobox", name="搜索任务")
+    search.fill("跨插")
+    page.get_by_role("option", name="验证跨插件拖放").first.click()
+    assert search.input_value() == "验证跨插件拖放"
+    search.press("Escape")
+    task.wait_for()
     check_calendar(page, database, tasks_table, task_id, drag)
     check_pomodoro(page, database, task_id, drag)
     check_stopwatch(page, database, task_id, drag)
@@ -97,6 +105,12 @@ def check_calendar(page, database, tasks_table, task_id, drag):
     stretch and the calendar's own edits are calls of calendar functions."""
     page.get_by_role("button", name="日历", exact=True).click()
     page.locator(".study-calendar-day-body").first.wait_for()
+    calendar = page.locator('[data-plugin-id="study.calendar"]')
+    calendar.get_by_role("button", name="搜索日程").click()
+    search = calendar.get_by_role("combobox", name="搜索日程名称")
+    search.fill("验证跨插件")
+    assert "未安排" in page.get_by_role("option", name="验证跨插件拖放").first.inner_text()
+    search.press("Escape")
     day_index = page.locator(".study-calendar-day-body").evaluate_all("""els => els.findIndex(el => {
       const r = el.getBoundingClientRect(), x = (r.left+r.right)/2;
       for (let y=200; y<950; y+=12) if (el.contains(document.elementFromPoint(x,y))) return true;
@@ -112,7 +126,6 @@ def check_calendar(page, database, tasks_table, task_id, drag):
     assert result["interaction"].endswith(":drop:event.place"), result
     start, duration = query(database, f"SELECT start_at,duration_min FROM {tasks_table} WHERE id=?", task_id)[0]
     assert start and duration == 40
-    calendar = page.locator('[data-plugin-id="study.calendar"]')
     # The drop came from the page and its cells are recorded under the drop (ADR 0011).
     request, channel = query(database, """SELECT request_id,channel FROM platplus_operation_log
         WHERE operation='study.calendar:event.place'""")[0]
@@ -127,8 +140,8 @@ def check_calendar(page, database, tasks_table, task_id, drag):
     assert stretched["interaction"].endswith(":stretch:event.resize"), stretched
     assert query(database, f"SELECT duration_min FROM {tasks_table} WHERE id=?", task_id)[0][0] > 40
     calendar.get_by_text("已保存计划", exact=True).wait_for()
-    calendar.get_by_role("button", name="今天", exact=True).focus()
-    undone = gesture(page, lambda: page.keyboard.press("Control+z"))
+    today = calendar.get_by_role("button", name="今天", exact=True)
+    undone = gesture(page, lambda: today.press("Control+z"))
     assert undone["interaction"].endswith(":stretch:event.resize"), undone
     assert query(database, f"SELECT start_at,duration_min FROM {tasks_table} WHERE id=?", task_id)[0] == (start, 40)
 
@@ -139,6 +152,10 @@ def check_pomodoro(page, database, task_id, drag):
     timer = page.locator(".study-time-panel")
     event = timer.get_by_label("所做事宜")
     event.wait_for()
+    # In a compact pane the category dropdown must not cover the task field.
+    timer.get_by_role("button", name="计时类别").click()
+    page.get_by_role("option", name="未分类").click()
+    event.hover(trial=True)
     prefill = gesture(page, lambda: drag_onto(page, drag, event))
     assert prefill["function"] == "study.pomodoro:timer.start" and prefill["board"], prefill
     page.wait_for_function("document.querySelector('.study-time-panel input[aria-label=所做事宜]').value === '验证跨插件拖放'")
@@ -149,6 +166,8 @@ def check_pomodoro(page, database, task_id, drag):
     assert sessions == [("study.tasks", task_id, "running")], sessions
     assert query(database, "SELECT channel FROM platplus_operation_log WHERE operation='study.pomodoro:timer.start'")[0][0] == "page"
     press(page, "timer.abandon", timer.get_by_role("button", name="放弃", exact=True))
+    # The post-abandon timer.state refresh must finish before the next reload.
+    timer.get_by_role("button", name="开始", exact=True).wait_for()
 
 
 def check_stopwatch(page, database, task_id, drag):
@@ -212,10 +231,27 @@ def check_mindmap(page, database, task_id, drag):
     drag_node(.5)
     assert parent() == ids["接收节点"]
     target = node("交互演示")
+    # Wait for the moved tree to redraw and settle before measuring its root.
+    target.hover(trial=True)
     attached = gesture(page, lambda: drag_onto(page, drag, target))
     assert attached["kept"] == [{"attachable": "tasks", "owner": ids["交互演示"], "source": task_id}], attached
     refs = query(database, "SELECT tasks FROM ppv_study_mindmap__nodes WHERE id=?", ids["交互演示"])[0][0]
     assert task_id in refs, refs
+    # The gesture refreshes the target immediately. The host's change feed can
+    # independently refresh it again. Let that notification arrive first.
+    with page.expect_response(lambda response: urlsplit(response.url).path == "/api/changes"):
+        pass
+    relations = pane.get_by_role("button", name="显示联动")
+    relations.click()
+    target.locator(".pp-rel-link").wait_for()
+    assert relations.get_attribute("aria-pressed") == "true"
+    assert "pp-rel-quiet" in node("来源节点").get_attribute("class")
+    target.locator(".pp-rel-link").click()
+    details = page.get_by_role("dialog", name="节点联动")
+    details.get_by_text("验证跨插件拖放", exact=False).wait_for()
+    details.get_by_role("button", name="关闭").click()
+    relations.click()
+    target.locator(".pp-rel-link").wait_for(state="detached")
     # Graph nodes carry the module annotation the gesture layer reads.
     assert pane.locator(f'.wb-tree-graph-node[data-pp-key="{ids["来源节点"]}"]').count() == 1
 
@@ -232,6 +268,12 @@ def check_help(page):
     help_dialog.get_by_role("button", name="保存补充说明").click()
     help_dialog.get_by_text("本地验证说明", exact=True).wait_for()
     help_dialog.get_by_role("button", name="关闭帮助").click()
+    page.locator('#system-tools [data-system-tool="system.help"]').click()
+    manual = page.get_by_role("dialog", name="完整帮助手册")
+    manual.get_by_role("combobox", name="查找手册章节").fill("图标")
+    manual.get_by_role("option").first.click()
+    manual.get_by_role("article").get_by_role("heading", name="插件图标与主题配色").wait_for()
+    manual.get_by_role("button", name="关闭帮助").click()
 
 
 def check_table(page, base, database, tasks_table, task_id):
@@ -329,8 +371,11 @@ def check_tools(page, base, database, tasks_table):
     created = triggers.locator('.trigger-card[data-kind="user"]').filter(has_text="browser_note")
     created.get_by_text("用户", exact=False).first.wait_for()
     assert query(database, "SELECT origin_kind FROM platplus_module WHERE name='browser_note'")[0][0] == "user"
-    page.once("dialog", lambda dialog: dialog.accept())
-    created.get_by_role("button", name="删除").click()
+    remove = created.get_by_role("button", name="删除")
+    check_cancel(page, remove, "删除触发器", "browser_note", "/api/triggers/delete")
+    assert query(database, "SELECT name FROM sqlite_schema WHERE type='trigger' AND name='browser_note'")
+    remove.click()
+    page.get_by_role("dialog", name="删除触发器").get_by_role("button", name="删除").click()
     triggers.get_by_text("已删除 browser_note", exact=True).wait_for()
 
     page.get_by_role("button", name="打印表格", exact=True).click()
@@ -370,6 +415,25 @@ def check_connections(page, base, database):
     panel.get_by_role("button", name="关闭", exact=True).click()
 
 
+def check_cancel(page, button, title, item, path):
+    """Cancellation must not submit a write and should restore keyboard focus."""
+    writes = []
+    def observe(request):
+        if request.method == "POST" and urlsplit(request.url).path == path:
+            writes.append(path)
+    page.on("request", observe)
+    try:
+        button.click()
+        prompt = page.get_by_role("dialog", name=title)
+        prompt.get_by_text(item, exact=False).wait_for()
+        prompt.get_by_role("button", name="取消").click()
+        prompt.wait_for(state="detached")
+        assert button.evaluate("(el) => document.activeElement === el")
+        assert not writes, writes
+    finally:
+        page.remove_listener("request", observe)
+
+
 def open_plugin_manager(page):
     page.locator(".app-launcher-button").click()
     page.locator(".wb-launcher-search-toggle").click()
@@ -392,7 +456,21 @@ def check_catalog_approval(page, base, database):
 
     assert listed() is None
     manager = open_plugin_manager(page)
-    manager.locator("article").filter(has_text="study.table-catalog").get_by_role("button", name="数据与连接").click()
+    card = manager.get_by_role("article", name="表目录", exact=True)
+    card.wait_for()
+    search = manager.get_by_role("combobox", name="搜索插件")
+    search.fill("表目录")
+    option = page.get_by_role("option").filter(has_text="study.table-catalog")
+    assert "已安装" in option.inner_text()
+    assert manager.get_by_role("article").count() == 1
+    search.fill("STUDY.TABLE-CATALOG")
+    option.wait_for()
+    search.press("ArrowDown")
+    search.press("Enter")
+    assert card.evaluate("(el) => document.activeElement === el")
+    check_cancel(page, card.get_by_role("button", name="卸载"), "卸载插件", "study.table-catalog",
+                 "/api/v2/service/plugins.manage")
+    card.get_by_role("button", name="数据与连接").click()
     dialog = page.get_by_role("dialog", name="表目录 · 数据与连接")
     dialog.get_by_role("tab", name="授权").click()
     dialog.get_by_label("实际表或视图").select_option(table)
@@ -419,7 +497,7 @@ def main():
             ".git", ".venv", "node_modules", "build", "data", "__pycache__", "*.sqlite", "*.sqlite-*"))
         database_dir = temp / "data"
         process = subprocess.Popen([
-            sys.executable, "-B", str(relocated/"apps/workbench/serve.py"), "--port", "0",
+            sys.executable, "-X", "utf8", "-B", str(relocated/"apps/workbench/serve.py"), "--port", "0",
             "--seed", "--data-dir", str(database_dir),
         ], cwd=temp, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
         try:
@@ -439,7 +517,7 @@ def main():
                     page.on("response", lambda response: response.status >= 400 and errors.append(
                         f"{response.status} {response.request.method} {urlsplit(response.url).path}"))
                     page.on("requestfailed", lambda request: errors.append(
-                        f"failed {request.method} {urlsplit(request.url).path}: {request.failure}"))
+                        f"failed {request.method} {urlsplit(request.url).path}: {request.failure} {(request.post_data or '')[:160]}"))
                     trace = []
                     if "--shot" in sys.argv:
                         page.on("request", lambda request: "/api/v2" in request.url and trace.append(
@@ -457,11 +535,13 @@ def main():
                 finally:
                     if "--keep" not in sys.argv:
                         edge.close()
-            print("Edge: calendar drop, stretch and undo, timer prefill and linked session, stopwatch drop and chained worklog, mindmap moves and attach, "
+            print("Edge: task, calendar and manual search, calendar drop, stretch and undo, timer prefill and linked session, stopwatch drop and chained worklog, mindmap moves and relation details, "
                   "Markdown help, table catalog and grid edits, metrics, triggers, table print, 数据与连接 and scoped approval passed")
         finally:
             process.terminate()
-            process.communicate(timeout=10)
+            _, diagnostics = process.communicate(timeout=10)
+            if diagnostics:
+                print(diagnostics, file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,34 @@
+{
+  "id": "wb.mermaid-bridge",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "图表拖放",
+    "en": "Diagram drag and drop"
+  },
+  "description": {
+    "zh-CN": "拖出一张图表，在目标区域接收它的副本。",
+    "en": "Drag a diagram to copy its source into a drop target."
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/mermaidBridge.mjs",
+  "style": "platform/web/components/mermaidBridge.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "mermaid-bridge",
+  "designable": false,
+  "events": [
+    "receive"
+  ],
+  "properties": {},
+  "slots": {},
+  "services": []
+}

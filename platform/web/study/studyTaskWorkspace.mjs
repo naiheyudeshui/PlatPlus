@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { createTreeWorkspace } from '/platform/web/treeWorkspace.mjs?v=20261127-rel3';
 import { createTransferEnvelope,serializeTransfer } from '/platform/web/transferBus.mjs?v=20261026-gesture';
 import { beginTransferDrag } from '/platform/web/dragGesture.mjs?v=20261026-gesture3';
@@ -110,7 +111,7 @@ export async function renderTaskWorkspace(panel,{api,postApi,instanceId='default
     submit.replaceChildren(createUiIcon(doc,open?'search':'plus'));
     if (open) search.focus();
     else {
-      search.value='';
+      taskSearch.setValue('');
       if (searchQuery) { searchQuery='';void load(); }
       quickTitle.focus();
     }
@@ -118,7 +119,7 @@ export async function renderTaskWorkspace(panel,{api,postApi,instanceId='default
   entry.addEventListener('submit', event => {
     event.preventDefault();
     if (!search.hidden) {
-      searchQuery=search.value.trim();void load();return;
+      taskSearch.close();searchQuery=search.value.trim();void load();return;
     }
     const title=quickTitle.value.trim();
     if (!title) { edit();return; }
@@ -130,7 +131,18 @@ export async function renderTaskWorkspace(panel,{api,postApi,instanceId='default
       if (!itemById(result.item.id)) changeFilter({status:'needs_action'});
     }));
   });
-  search.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();showSearch(false);}});
+  const taskSearch = bindSearchBox({
+    input: search, fill: true, debounceMs: 160, onEscape: () => showSearch(false),
+    async getOptions(query) {
+      // Keep the current category, status, tag and archive restrictions.
+      const items = query ? (await api(taskListPath(query, 20))).items : data.items;
+      return items.map(item => ({
+        id: item.id, label: item.title,
+        description: [filterName(), item.start_at?.replace('T',' '), item.id].filter(Boolean).join(' · '),
+      }));
+    },
+    onSelect(item) { searchQuery = item.label; void load(); },
+  });
   search.addEventListener('search',()=>{if(!search.value && searchQuery){searchQuery='';void load();}});
   const viewSelect=make('select');viewSelect.setAttribute('aria-label','任务视图');
   for(const [value,label]of [['list','任务列表'],['tree','分解树'],['quadrants','四象限']]){const o=make('option',label);o.value=value;viewSelect.append(o);}viewSelect.value=view;
@@ -623,14 +635,18 @@ export async function renderTaskWorkspace(panel,{api,postApi,instanceId='default
     }
     if(data.total>data.items.length){content.append(button(`加载更多（${data.items.length}/${data.total}）`,()=>void load(true)));}
   }
-  async function load(more=false){
-    const revision=++token,{group,...criteria}=filter;
-    const params=new URLSearchParams({...criteria,limit:'100',offset:more?String(data.items.length):'0'});
+  function taskListPath(query, limit, offset = 0) {
+    const {group, ...criteria} = filter;
+    const params = new URLSearchParams({...criteria, limit, offset});
     if (!group) params.set('with_ancestors','1');
-    if(searchQuery)params.set('search',searchQuery);
-    if(includeClosed.checked||group==='status')params.set('include_closed','1');
+    if (query) params.set('search', query);
+    if (includeClosed.checked || group === 'status') params.set('include_closed','1');
+    return TASKS_PATH + '?' + params;
+  }
+  async function load(more=false){
+    const revision=++token;
     try {
-      const result=await api(`${TASKS_PATH}?${params}`);
+      const result=await api(taskListPath(searchQuery,100,more ? data.items.length : 0));
       if(disposed||revision!==token)return;
       const ancestors=more?[...(data.ancestors||[]),...(result.ancestors||[])]:result.ancestors||[];
       data={...result,items:more?[...data.items,...result.items]:result.items,
@@ -675,6 +691,6 @@ export async function renderTaskWorkspace(panel,{api,postApi,instanceId='default
   });
   submit.dataset.ppOp='task.create';
   panel.updatePresentation=()=>{};
-  panel.dispose=()=>{win.clearTimeout(statusTimer);disposed=true;token++;releaseCategory?.();navObserver?.disconnect();tree?.dispose();editor?.close();dictionaryEditor?.close();for(const dialog of dialogs)dialog.remove();dialogs.clear();drag.dispose();toolbarSettings.dispose();releaseDisclosures();panel.removeEventListener('keydown',closeDrawer);doc.removeEventListener('pointerdown',closeMenus);doc.removeEventListener(TASK_CHANGED,onChange);doc.removeEventListener('study:schedule-changed',onChange);};
+  panel.dispose=()=>{taskSearch.dispose();win.clearTimeout(statusTimer);disposed=true;token++;releaseCategory?.();navObserver?.disconnect();tree?.dispose();editor?.close();dictionaryEditor?.close();for(const dialog of dialogs)dialog.remove();dialogs.clear();drag.dispose();toolbarSettings.dispose();releaseDisclosures();panel.removeEventListener('keydown',closeDrawer);doc.removeEventListener('pointerdown',closeMenus);doc.removeEventListener(TASK_CHANGED,onChange);doc.removeEventListener('study:schedule-changed',onChange);};
   await load();
 }

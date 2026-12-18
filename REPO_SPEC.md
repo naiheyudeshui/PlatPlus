@@ -25,6 +25,10 @@
 
 应用装配插件，平台通过清单和宿主接口加载插件。插件之间通过抽象表绑定、声明的函数和交互登记交换数据。`platplus/2` 插件的业务写入从宿主声明的函数进入，插件再通过 `Context` 访问声明的表。[第二版插件模型](docs/decisions/0016-plugin-model-v2.md)
 
+## 共用界面与后端代码
+
+开发插件前查[组件复用清单](docs/component-inventory.md)。公共控件、样式、交互与可试用的例子放在 `platform/web/components/`。每个公开组件在同一目录提供清单、说明和可运行示例。现有入口由清单指向真实路径。使用者从平台引入，业务规则和授权继续由插件声明。公共后端算法放在 `platform/backend/`，调用方只传入获准读取的数据或受约束的操作。[组件使用手册](platform/system/help/docs/components.md)
+
 ## 保存能够审阅和重建的内容
 
 Git 保存源码、文档、测试和公开样例种子。真实需求及讨论使用本地工作区 SQLite。需求备份、快照和 SQL 草稿保存在本地 `data/`。ZIP 使用公开样例，新工作区在首次启动时导入。[需求迁移](docs/requirements-migration.md)

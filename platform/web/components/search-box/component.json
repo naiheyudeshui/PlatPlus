@@ -1,0 +1,52 @@
+{
+  "id": "wb.search-box",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "搜索与自动补全"
+  },
+  "description": {
+    "zh-CN": "从当前范围找资料。可用于主题过滤、日历定位、节点查找。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/search-box/index.mjs",
+  "style": "platform/web/components/search-box/style.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "search-box",
+  "designable": true,
+  "events": [
+    "input",
+    "select",
+    "submit"
+  ],
+  "properties": {
+    "placeholder": {
+      "title": "提示文字",
+      "type": "string",
+      "default": "搜索项目"
+    },
+    "fill": {
+      "title": "选择后回填标题",
+      "type": "boolean",
+      "default": false
+    },
+    "debounceMs": {
+      "title": "等待毫秒数",
+      "type": "number",
+      "default": 150
+    }
+  },
+  "slots": {},
+  "services": [
+    "插件只读函数，可选"
+  ]
+}

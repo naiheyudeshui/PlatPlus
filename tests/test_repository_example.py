@@ -19,6 +19,48 @@ EXAMPLE = ROOT / 'examples/repo-workbench'
 
 
 class RepositoryExampleTests(unittest.TestCase):
+    def test_custom_plugin_configuration_in_both_apps(self):
+        sys.path.insert(0, str(ROOT / "examples"))
+        try:
+            from workbench_app import configure
+        finally:
+            sys.path.remove(str(ROOT / "examples"))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def copy(path):
+                target = root / path.relative_to(ROOT)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(path.read_bytes())
+            copy(ROOT / "apps/workbench/interactions-v2.json")
+            for path in (ROOT / "plugins/official").glob("*/plugin.json"):
+                copy(path)
+                copy(path.parent / "web/main.mjs")
+                if (path.parent / "backend").is_dir():
+                    (root / path.parent.relative_to(ROOT) / "backend").mkdir()
+            custom = root / "plugins/demo-project"
+            (custom / "web").mkdir(parents=True)
+            (custom / "web/main.mjs").touch()
+            manifest = {"id": "demo.project", "format": "platplus/2", "version": "1.0.0",
+                        "views": [{"name": "default"}]}
+            for name in ("repo-workbench", "learning-workbench"):
+                app = ROOT / "examples" / name
+                copy(app / "page-template.json")
+                config = json.loads((app / "app.json").read_bytes())
+                target = root / "examples" / name / "app.json"
+                def configure_with(extras):
+                    target.write_bytes(json.dumps({**config, "extraPlugins": extras}).encode())
+                    return configure(name, root)[2]["plugins"]
+                plugin = custom / "plugin.json"
+                plugin.write_bytes(json.dumps(manifest).encode())
+                self.assertEqual(configure_with(["demo-project"]), (*configure_with([]), "plugins/demo-project"))
+                for invalid in ("demo-project", ["official"], ["../test"], ["demo-project"] * 2, [None]):
+                    with self.assertRaisesRegex(ValueError, "extraPlugins"):
+                        configure_with(invalid)
+                for reserved in ("study.mindmap", "official.sqlite-triggers", "system.help"):
+                    plugin.write_bytes(json.dumps({**manifest, "id": reserved}).encode())
+                    with self.assertRaisesRegex(ValueError, "各不相同|编号前缀"):
+                        configure_with(["demo-project"])
+
     def test_release_relocates_and_uses_only_the_public_seed(self):
         sys.path.insert(0, str(EXAMPLE))
         try:

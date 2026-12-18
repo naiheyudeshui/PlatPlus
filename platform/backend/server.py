@@ -21,6 +21,8 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
     workbench = Workbench(root, data_dir, seed, **(assembly or {}))
     if initialize is not None:
         initialize(workbench)
+    from component_lab import Preview
+    preview = Preview(root, assembly, profile)
     packages = {}
     for entry in workbench.describe(include_inactive=True):
         folder = Path(entry.pop('dir'))
@@ -44,6 +46,7 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
             self.wfile.write(data)
 
         def do_GET(self):
+            preview.touch()
             url = urlsplit(self.path)
             path = unquote(url.path)
             if path == '/api/health':
@@ -83,7 +86,23 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
             media = 'text/javascript' if candidate.suffix == '.mjs' else mimetypes.guess_type(candidate.name)[0] or 'application/octet-stream'
             return self.send(200, candidate.read_bytes(), media)
 
+        def reject_post(self, status, error):
+            # Closing a socket with unread request bytes can reset it on Windows,
+            # losing the denial response. Never parse or persist the rejected body.
+            self.send(status, error)
+            self.close_connection = True
+            if self.headers.get('Transfer-Encoding') or self.headers.get('Expect'):
+                return
+            try:
+                size = int(self.headers.get('Content-Length', '0'))
+                if 0 < size <= 1048576:
+                    self.connection.settimeout(0.5)
+                    self.rfile.read(size)
+            except (ValueError, OSError):
+                pass
+
         def do_POST(self):
+            preview.touch()
             url = urlsplit(self.path)
             path = url.path
             if not path.startswith('/api/'):
@@ -91,14 +110,14 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
             expected_origin = 'http://' + self.headers.get('Host', '')
             origin = self.headers.get('Origin')
             if origin is not None and origin != expected_origin:
-                return self.send(403, {'error': 'Origin not allowed'})
+                return self.reject_post(403, {'error': 'Origin not allowed'})
             if path.startswith('/api/platform/files/'):
                 with self.pane_request():
                     if not self.check_file_scope(unquote(path), write=True):
                         return
             if path == '/api/platform/files/bundles/import':
                 if origin != expected_origin or self.headers.get_content_type() != 'application/zip':
-                    return self.send(403, {'detail': 'Same-origin theme ZIP upload required'})
+                    return self.reject_post(403, {'detail': 'Same-origin theme ZIP upload required'})
                 try:
                     size = int(self.headers.get('Content-Length', '0'))
                     if not 0 < size <= ZIP_LIMIT or self.headers.get('Transfer-Encoding'):
@@ -116,7 +135,7 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
                     return self.send(400, {'detail': str(error)})
             if path == '/api/platform/files/upload':
                 if origin != expected_origin or self.headers.get_content_type() != 'application/octet-stream':
-                    return self.send(403, {'error': 'Same-origin file upload required'})
+                    return self.reject_post(403, {'error': 'Same-origin file upload required'})
                 try:
                     length = int(self.headers.get('Content-Length', '0'))
                     result = workbench.files.import_stream(self.rfile, length,
@@ -152,6 +171,8 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
                 token = CHANNEL.set(channel)
                 try:
                     with self.pane_request(channel):
+                        if path in ('/api/component-lab/workspace', '/api/component-lab/close'):
+                            return self.run_official(preview.handle, path, workbench)
                         return self.run_official(workbench.write, path, payload)
                 finally:
                     CHANNEL.reset(token)
@@ -175,7 +196,8 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
             try:
                 workbench.guard_tool_route(path, write=write)
             except (AccessDenied, NotFound) as error:
-                self.send(403, error_body(error, 403))
+                fail = self.reject_post if write else self.send
+                fail(403, error_body(error, 403))
                 return False
             return True
 
@@ -196,7 +218,7 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
                     return self.send(400, {'detail': str(error)})
             if resource.startswith('settings/'):
                 try:
-                    return self.send(200, files.get_setting(unquote(resource[len('settings/'):])))
+                    return self.send(200, files.get_setting(resource[len('settings/'):]))
                 except FileAssetError as error:
                     return self.send(error.status, {'detail':str(error)})
             try:
@@ -245,11 +267,16 @@ def make_handler(root=ROOT, *, data_dir, seed=False, profile=None, initialize=No
                     return self.send(400, {'detail':f'{error.json_path}: {error.message}', 'code': 'invalid'})
                 except (ValueError, TypeError, KeyError) as error:
                     return self.send(400, error_body(error, 400))
+    Handler.preview = preview
     return Handler
 
 class WorkbenchServer(ThreadingHTTPServer):
     # A browser opens several connections at once for plugin modules and resources.
     request_queue_size = 64
+
+    def server_close(self):
+        self.RequestHandlerClass.preview.stop()
+        super().server_close()
 
 
 def create_server(port=18833, **options):

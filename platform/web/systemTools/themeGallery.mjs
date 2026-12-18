@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { themeForMode } from "./themeService.mjs?v=20261202-styles";
 import { createThemePreview } from "./themePreview.mjs?v=20261202-styles";
 import { downloadFile } from "../fileAssets.mjs";
@@ -69,16 +70,29 @@ export function renderThemeGallery(root, { library, getDraft, preview, cancel, f
   function setSearchOpen(open) {
     search.hidden = !open; searchToggle.setAttribute("aria-expanded", String(open)); searchToggle.classList.toggle("is-active", open);
     if (open) { search.focus(); return; }
+    themeSearch.close();
     const filtered = search.value !== ""; search.value = ""; if (filtered) paint(); searchToggle.focus();
   }
-  search.addEventListener("keydown", event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setSearchOpen(false); } });
+  const themeSearch = bindSearchBox({
+    input: search, onInput: paint, fill: true, onEscape: () => setSearchOpen(false),
+    getOptions(query) {
+      const data = library.snapshot()?.value;
+      return (data?.entries ?? []).filter(entry => entry.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+        .map(entry => ({id:entry.id, label:entry.name, description:entry.id === data.defaultId
+          ? t("默认主题", "Default theme") : t("外观", "Appearance")}));
+    },
+    onSelect(item) {
+      paint();
+      const card = [...grid.children].find(el => el.dataset.themeId === item.id);
+      card?.querySelector(".wb-theme-card-preview")?.click();
+    },
+  });
   button(tools, "新增主题", "New theme", "plus", () => startEdit(null), "new", { async: false });
   const importButton = button(tools, "导入主题 ZIP", "Import theme ZIP", "import", () => input.click(), "import", { async: false });
   button(tools, "刷新列表", "Reload themes", "refresh", () => library.read(), "reload");
   const cancelButton = button(tools, "取消预览", "Cancel preview", "undo", closeEditor, "cancel-preview", { async: false });
   const initialize = button(tools, "启用或迁移主题库", "Create or migrate theme library", "plus", () => library.initialize(), "initialize");
   header.append(title, search, tools); section.append(header); if (appearanceSettings) section.append(appearanceSettings); section.append(status, grid, confirmation, input);
-  search.addEventListener("input", paint);
   input.addEventListener("change", () => { const file = input.files?.[0]; if (file) void run(async () => { selected = await library.importTheme(file); input.value = ""; }); });
 
   async function exportEntry(entry) {
@@ -146,5 +160,5 @@ export function renderThemeGallery(root, { library, getDraft, preview, cancel, f
   function refreshPreview() {
     for (const [id, { sample, config }] of previews) sample.update(id === selected && editor && !editor.hidden ? getDraft() : themeForMode(config, getDraft().mode));
   }
-  return { refreshPreview, dispose() { disposed = true; for (const disclosure of disclosures.splice(0)) disclosure.dispose(); unsubscribe(); document.removeEventListener("workbench:languagechange", language); section.remove(); } };
+  return { refreshPreview, dispose() { disposed = true; themeSearch.dispose(); for (const disclosure of disclosures.splice(0)) disclosure.dispose(); unsubscribe(); document.removeEventListener("workbench:languagechange", language); section.remove(); } };
 }

@@ -1,0 +1,41 @@
+{
+  "id": "wb.document-workspace",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "文档标签",
+    "en": "Document tabs"
+  },
+  "description": {
+    "zh-CN": "在两篇示例文档之间切换，试试关闭当前标签或拖动换位。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/documentWorkspace.mjs",
+  "style": "platform/web/pluginWorkspace.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "document-workspace",
+  "designable": false,
+  "events": [
+    "activate",
+    "close",
+    "move"
+  ],
+  "properties": {
+    "title": {
+      "title": "第一篇标题",
+      "type": "string",
+      "default": "需求说明"
+    }
+  },
+  "slots": {},
+  "services": []
+}

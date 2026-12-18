@@ -10,7 +10,7 @@ export function createPlanCardList({ container, storageKey, getSelectedId, onSel
   let order = [], dragId = null, ghost = null, suppressUntil = 0, disposed = false;
   let releases = [];
   try {
-    const saved = JSON.parse(view.localStorage.getItem(storageKey) || "[]");
+    const saved = storageKey ? JSON.parse(view.localStorage.getItem(storageKey) || "[]") : [];
     if (Array.isArray(saved)) order = [...new Set(saved.filter(id => typeof id === "string"))];
   } catch { /* Unavailable storage does not prevent reading/selecting plans. */ }
   const items = () => [...container.children].filter(el => el.classList.contains("study-plan-card"));
@@ -38,7 +38,7 @@ export function createPlanCardList({ container, storageKey, getSelectedId, onSel
       const visible = next.map(token => token.slice(5));
       const selected = new Set(visible), moving = [...visible];
       order = order.map(key => selected.has(key) ? moving.shift() : key).concat(moving);
-      try { view.localStorage.setItem(storageKey, JSON.stringify(order)); }
+      try { if (storageKey) view.localStorage.setItem(storageKey, JSON.stringify(order)); }
       catch (error) { onError(new Error(`排序已调整，但未能保存到浏览器：${error.message}`)); }
       Promise.resolve().then(() => onOrderChange(visible)).catch(onError);
       const byId = new Map(items().map(card => [idOf(card), card]));

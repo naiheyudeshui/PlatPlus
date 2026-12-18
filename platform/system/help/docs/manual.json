@@ -31,6 +31,16 @@
       "evidence": [{"kind": "design", "path": "plugin.json", "status": "specified"}]
     },
     {
+      "pageId": "components",
+      "source": "docs/components.md",
+      "locale": "zh-CN",
+      "audience": "developer",
+      "kind": "guide",
+      "parentId": "develop-plugins",
+      "sections": {},
+      "evidence": [{"kind":"design","path":"plugin.json","status":"specified"}]
+    },
+    {
       "pageId": "plugin-icons",
       "source": "docs/plugin-icons.md",
       "locale": "zh-CN",

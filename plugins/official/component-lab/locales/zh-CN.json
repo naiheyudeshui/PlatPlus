@@ -1,4 +1,4 @@
 {
   "plugin.name": "公共组件实验室",
-  "plugin.description": "查看和试用工作台组件；仅使用演示数据。"
+  "plugin.description": "试用公共组件，拖拽设计界面，导出插件并在独立工作区验证。"
 }

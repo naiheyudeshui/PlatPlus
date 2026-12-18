@@ -33,6 +33,32 @@ class MindmapAlone(MindmapCase):
         super().setUp()
         self.host.install("study.mindmap")
 
+    def test_listing_a_branch_keeps_visible_descendants_and_display_order(self):
+        root = self.node("C")
+        child = self.node("A", parent_id=root["id"])
+        leaf = self.node("B", parent_id=child["id"])
+        self.node("D")
+        branch = self.read("study.mindmap", "node.list", root_id=root["id"])["nodes"]
+        self.assertEqual([row["id"] for row in branch], [child["id"], leaf["id"], root["id"]])
+        table = self.concrete("study.mindmap", "nodes")
+        with self.host.transaction() as con:
+            con.execute(f"UPDATE {table} SET status='suspended' WHERE id=?", (root["id"],))
+        branch = self.read("study.mindmap", "node.list", root_id=root["id"])["nodes"]
+        self.assertEqual([row["id"] for row in branch], [child["id"], leaf["id"]])
+
+    def test_corrupt_bound_branch_cannot_loop_on_read_move_or_delete(self):
+        item = self.node("独立节点")
+        table = self.concrete("study.mindmap", "nodes")
+        with self.host.transaction() as con:
+            con.execute(f"INSERT INTO {table}(id,parent_id,title) VALUES ('bad','bad','循环')")
+        with self.assertRaisesRegex(ValueError, "存在循环"):
+            self.read("study.mindmap", "node.list", root_id="bad")
+        with self.assertRaisesRegex(ValueError, "存在循环"):
+            self.call("study.mindmap", "node.move", this=item["id"], anchor_id="bad", zone="inside")
+        with self.assertRaisesRegex(ValueError, "存在循环"):
+            self.call("study.mindmap", "node.delete", this="bad", mode="recursive")
+        self.assertIsNone(self.nodes()["独立节点"]["parent_id"])
+
     def test_create_edit_move_and_delete_nodes(self):
         root = self.node("线性代数")
         first = self.node("矩阵", parent_id=root["id"])

@@ -1,4 +1,5 @@
 import { createTreeWorkspace } from '/platform/web/treeWorkspace.mjs';
+import { createSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { renderMarkdown } from '/platform/web/study/studyMarkdown.mjs?v=20261127-rel3';
 
 export function openManual(document, manual, target, requestedLocale, request, navigate) {
@@ -158,6 +159,22 @@ export function mountHandbook(root, {request, state = {}, selectControl} = {}) {
   const showStatus = (text = '') => { status.textContent = text; status.hidden = !text; };
   const keyOf = (id, page) => JSON.stringify([id, page]);
   const locale = () => document.documentElement.lang;
+  const search = createSearchBox({
+    document, placeholder: '查找手册章节',
+    getOptions(keyword) {
+      const query = keyword.toLocaleLowerCase();
+      return documents.flatMap(entry => entry.chapters
+        .filter(page => [entry.title, page.title, page.id].some(text => text.toLocaleLowerCase().includes(query)))
+        .map(page => ({
+          id: keyOf(entry.id, page.id), label: page.title, description: entry.title,
+          document: entry.id, page: page.id,
+        })));
+    },
+    onSelect(item) {
+      void navigate(new URLSearchParams({document: item.document, page: item.page}));
+      buttons.get(item.id)?.scrollIntoView?.({block:'nearest'});
+    },
+  });
 
   async function navigate(params) {
     const id = params.get('document');
@@ -185,7 +202,8 @@ export function mountHandbook(root, {request, state = {}, selectControl} = {}) {
   }
 
   function renderDirectory() {
-    nav.replaceChildren();
+    search.close();
+    nav.replaceChildren(search.element);
     buttons.clear();
     if (selectControl) {
       const button = document.createElement('button');
@@ -251,7 +269,7 @@ export function mountHandbook(root, {request, state = {}, selectControl} = {}) {
   showStatus('正在读取手册目录…');
   refresh();
   return {updatePresentation() {}, dispose() {
-    lifetime.abort(); catalogRequest?.abort(); pageRequest?.abort(); chapter?.dispose(); book.remove();
+    lifetime.abort(); search.dispose(); catalogRequest?.abort(); pageRequest?.abort(); chapter?.dispose(); book.remove();
   }};
 }
 

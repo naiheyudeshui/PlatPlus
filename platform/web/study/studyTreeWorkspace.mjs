@@ -1,5 +1,5 @@
 import { confirmWorkbenchAction, openConfigManager } from "/platform/web/pluginConfigManager.mjs?v=20261104-query3";
-import { createExpandableToolbar } from "/platform/web/components/expandableToolbar.mjs?v=20261118-card-actions2";
+import { libraryCard, libraryHeader } from '/platform/web/components/plan-library/index.mjs';
 import { createPlanActions } from "/platform/web/planActions.mjs?v=20261117-mindmap1";
 import { createTreeWorkspace, filterTree, indexTree, treeEditCopy } from "/platform/web/treeWorkspace.mjs?v=20261204-radial89";
 import { createTreeArticleActions } from "/platform/web/treeArticle.mjs?v=20261111-article-frame1";
@@ -35,7 +35,7 @@ function iconAction(document, label, icon, className = "", includeText = true) {
   return button;
 }
 
-export async function renderNodeTreePanel(panel, { api, postApi, presentationMode, instanceId, transferBus, slot, interactions, linkageUi = false, exchangeActions }) {
+export async function renderNodeTreePanel(panel, { api, postApi, presentationMode, instanceId, transferBus, slot, interactions, linkageUi = false, exchangeActions, loadRelations }) {
   const articleActions = createTreeArticleActions({ document: panel.ownerDocument, renderMarkdown });
   const undoStack = [], redoStack = [], recorded = new Set();
   let historyBusy = false, pendingHistory = null;
@@ -59,12 +59,10 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
   panel.classList.add("study-tree-panel", "study-tree-workspace");
   const home = make("section");
   home.dataset.helpPage = "plans";
-  const header = make("header", null, "study-review-header wb-plan-header-bar");
-  const tools = make("div", null, "wb-plan-header-tools");
-  const search = make("input", null, "study-mindmap-search"); search.type = "search";
-  search.placeholder = "搜索思维导图"; search.setAttribute("aria-label", "搜索思维导图");
-  search.dataset.helpAction = "mindmap-search";
-  tools.append(search); header.append(make("h3", "思维导图"), tools);
+  const library = libraryHeader(panel.ownerDocument, {title:'思维导图',actions:[],entries:()=>entries,
+    onFilter:()=>{ if(!busy) renderCards(); },onOpen:id=>{ if(cardList.select(id)) void prepare(); }});
+  const {element:header,input:search,group:listActions} = library;
+  search.dataset.helpAction = 'mindmap-search';
   const visibleEntries = () => entries.filter(entry => entry.name.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase()));
   const grid = make("div", null, "study-plan-grid");
   home.append(header, grid);
@@ -296,14 +294,12 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
     }
     if (entries.length && !visibleEntries().length) grid.append(make("p", "没有匹配的思维导图", "wb-data-empty"));
     for (const entry of cardList.ordered(visibleEntries())) {
-      const card = make("article", null, `metric-card study-plan-card${entry.id === selectedId ? " is-selected" : ""}`);
-      const choose = make("button", entry.name, "study-plan-select"); choose.setAttribute("aria-pressed", String(entry.id === selectedId));
-      card.append(choose);
-      const settings = iconAction(panel.ownerDocument, `设置：${entry.name}`, "settings", "", false);
-      settings.dataset.helpAction = "mindmap-settings";
-      const actions = make("div", null, "study-mindmap-card-actions");
+      const actions = [];
       for (const [action, icon, label] of [["copy", "copy", "复制"], ["edit", "edit", "编辑"], ["export", "export", "导出"], ["delete", "delete", "删除"]]) {
-        if (exchangeActions && action === "export") continue;
+        if (exchangeActions && action === "export") {
+          actions.push(exchangeActions.exportButton('导出导图',{},setMessage));
+          continue;
+        }
         const button = iconAction(panel.ownerDocument, label, icon, action === "delete" ? "is-danger" : "", false);
         button.dataset.planAction = action; button.dataset.helpAction = `plan-${action}`;
         button.addEventListener("click", () => {
@@ -311,19 +307,18 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
           cardList.select(entry.id);
           void planActions.invoke(action, entry.id, button).catch(error => setMessage(error.message, "error"));
         });
-        actions.append(button);
+        actions.push(button);
       }
-      const disclosure = createExpandableToolbar({ document: panel.ownerDocument, trigger: settings, content: actions, label: `${entry.name}操作`, anchor: "end" });
-      disclosure.element.classList.add("study-mindmap-card-toolbar");
-      disclosure.setExpanded(entry.id === expandedId, { animate: false });
-      settings.addEventListener("click", () => {
-        expandedId = disclosure.expanded ? entry.id : "";
-        for (const tool of cardTools) if (tool !== disclosure) tool.setExpanded(false);
-      });
+      const {card,tool:disclosure} = libraryCard(panel.ownerDocument,{name:entry.name,
+        selected:entry.id===selectedId,buttons:actions,onExpand(active){
+          expandedId = active.expanded ? entry.id : "";
+          for (const tool of cardTools) if (tool !== active) tool.setExpanded(false);
+        }});
+      disclosure.setExpanded(entry.id===expandedId,{animate:false});
       disclosure.element.addEventListener("keydown", event => {
         if (event.key === "Escape" && !disclosure.expanded && expandedId === entry.id) expandedId = "";
       });
-      cardTools.push(disclosure); card.append(disclosure.element);
+      cardTools.push(disclosure);
       grid.append(card);
       cardList.bind(card, entry.id);
     }
@@ -1180,7 +1175,7 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
     session?.dispose();
     page(viewer);
     const canEditKnowledge = Boolean(source?.config_id) && ["study-knowledge/v1", "plugin-tree/v1"].includes(data.editing?.provider);
-    session = createTreeWorkspace(viewer, { roots, title: entries.find(entry => entry.id === source?.config_id)?.name || '', detailFields: data.detail_fields, renderMarkdown, initialRoot, initialMode: state?.mode || (presentationMode === "outline" ? "outline" : "graph"), initialState: state,
+    session = createTreeWorkspace(viewer, { roots, loadRelations, title: entries.find(entry => entry.id === source?.config_id)?.name || '', detailFields: data.detail_fields, renderMarkdown, initialRoot, initialMode: state?.mode || (presentationMode === "outline" ? "outline" : "graph"), initialState: state,
       canUndo: undoStack.length > 0, canRedo: redoStack.length > 0,
       onUndo: canEditKnowledge ? () => replayHistory(undoStack, redoStack) : null,
       onRedo: canEditKnowledge ? () => replayHistory(redoStack, undoStack) : null,
@@ -1285,7 +1280,7 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
       onBack: () => { renderCards(); page(home); },
       showRefresh: false,
     });
-    if (exchangeActions) viewer.querySelector(".wb-tree-toolbar").append(exchangeActions());
+
     decorateSession();
     if (state?.selectedId) [...viewer.querySelectorAll(".wb-tree-graph-node")].find((element) => element.dataset.nodeId === state.selectedId)?.focus();
   };
@@ -1307,7 +1302,7 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
     onDelete: deletePlan,
     onError: error => setMessage(error.message, "error"),
   });
-  const listActions = make("div", null, "wb-unified-action-bar");
+
   for (const [action, icon, label] of [["new", "plus", "新建思维导图"], ["import", "import", "导入思维导图"]]) {
     if (exchangeActions && action === "import") continue;
     const button = iconAction(panel.ownerDocument, label, icon, "", false); button.dataset.helpAction = `plan-${action}`;
@@ -1316,10 +1311,7 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
     });
     listActions.append(button);
   }
-  tools.append(listActions);
-  if (exchangeActions) tools.append(exchangeActions());
-  header.classList.add("wb-plan-sticky-header");
-  search.addEventListener("input", () => { if (!busy) renderCards(); });
+  if (exchangeActions) listActions.append(exchangeActions.importButton());
   panel.refresh = async () => {
     if (disposed || busy) return;
     if (panel.querySelector(".wb-config-editor,.study-tree-editor")) throw new Error("正在编辑，请先保存或返回后再刷新。");
@@ -1331,6 +1323,8 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
       const target = viewer;
       const previousSession = session;
       const next = await fetchData({ ...source });
+      const pending = previousSession?.waitForDetails?.();
+      if (pending) await pending;
       if (disposed || target.hidden || session !== previousSession || panel.querySelector(".study-tree-editor")) return;
       indexTree(next.roots);
       const current = session.getState();
@@ -1339,7 +1333,7 @@ export async function renderNodeTreePanel(panel, { api, postApi, presentationMod
       showTree(refreshed.roots, current.root, current);
     }, true);
   };
-  panel.dispose = () => { activeAutosave?.dispose();activeAutosave=null; disposed = true; ++insightToken; viewerObserver?.disconnect(); panel.ownerDocument.removeEventListener(LOCATE_EVENT, onLocate); activeLinkDialog?.close(); activeScheduleDialog?.close(); articleActions.dispose(); unregisterTransfer?.(); for (const tool of cardTools.splice(0)) tool.dispose(); planActions.dispose(); cardList.dispose(); activeMarkdownFormatting?.dispose(); activeMarkdownFormatting = null; activeMermaidEditor?.dispose(); activeMermaidEditor = null; activeAssetImport?.dispose(); activeAssetImport = null; if (leaseTimer) window.clearInterval(leaseTimer); updateLease(""); ++editorGeneration; ++localMutationRevision; cancelDelete?.(); if (messageTimer) window.clearTimeout(messageTimer); session?.dispose(); };
+  panel.dispose = () => { library.dispose(); activeAutosave?.dispose();activeAutosave=null; disposed = true; ++insightToken; viewerObserver?.disconnect(); panel.ownerDocument.removeEventListener(LOCATE_EVENT, onLocate); activeLinkDialog?.close(); activeScheduleDialog?.close(); articleActions.dispose(); unregisterTransfer?.(); for (const tool of cardTools.splice(0)) tool.dispose(); planActions.dispose(); cardList.dispose(); activeMarkdownFormatting?.dispose(); activeMarkdownFormatting = null; activeMermaidEditor?.dispose(); activeMermaidEditor = null; activeAssetImport?.dispose(); activeAssetImport = null; if (leaseTimer) window.clearInterval(leaseTimer); updateLease(""); ++editorGeneration; ++localMutationRevision; cancelDelete?.(); if (messageTimer) window.clearTimeout(messageTimer); session?.dispose(); };
   await run(async () => {
     await reload();
   });

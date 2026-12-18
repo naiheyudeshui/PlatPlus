@@ -1,0 +1,33 @@
+{
+  "id": "wb.table-surface",
+  "version": "1.0.0",
+  "kind": "visualization",
+  "name": {
+    "zh-CN": "数据表格"
+  },
+  "description": {
+    "zh-CN": "浏览示例记录并按列筛选。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/tableSurface.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "table-surface",
+  "designable": true,
+  "events": [
+    "select",
+    "filter"
+  ],
+  "properties": {},
+  "slots": {},
+  "services": []
+}

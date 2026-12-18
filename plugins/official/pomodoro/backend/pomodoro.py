@@ -42,6 +42,15 @@ def _present(row, now):
     return item
 
 
+def reference_summary(row, now):
+    """At the deadline a read-only preview caps time without closing the session."""
+    seconds = elapsed(row, now)
+    state = row["status"]
+    if state == "running" and row["planned_seconds"] and seconds >= row["planned_seconds"]:
+        state, seconds = "completed", row["planned_seconds"]
+    return {"title": row["task_text"], "status": state, "seconds": seconds}
+
+
 def _projects(ctx):
     return ctx.table("projects").rows(order="{status}, {name} COLLATE NOCASE")
 

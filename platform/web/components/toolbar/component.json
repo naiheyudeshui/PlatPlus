@@ -1,0 +1,55 @@
+{
+  "id": "wb.toolbar",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "三段工具栏"
+  },
+  "description": {
+    "zh-CN": "按导航、当前操作和展示模式组织控件。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/toolbar/index.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "toolbar",
+  "designable": true,
+  "events": [
+    "action",
+    "change"
+  ],
+  "properties": {},
+  "slots": {
+    "left": {
+      "title": "导航",
+      "accepts": [
+        "wb.button"
+      ]
+    },
+    "center": {
+      "title": "操作",
+      "accepts": [
+        "wb.search-box",
+        "wb.button",
+        "wb.dropdown",
+        "wb.relation-badge"
+      ]
+    },
+    "right": {
+      "title": "模式",
+      "accepts": [
+        "wb.mode-capsule"
+      ]
+    }
+  },
+  "services": []
+}

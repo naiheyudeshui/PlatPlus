@@ -1,0 +1,34 @@
+{
+  "id": "wb.mermaid-viewer",
+  "version": "1.0.0",
+  "kind": "visualization",
+  "name": {
+    "zh-CN": "图表放大查看",
+    "en": "Diagram viewer"
+  },
+  "description": {
+    "zh-CN": "放大已渲染的图表，拖动平移或缩放查看细节。",
+    "en": "Pan and zoom a read-only snapshot of a rendered diagram."
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/mermaidViewer.mjs",
+  "style": "platform/web/components/mermaidViewer.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "mermaid-viewer",
+  "designable": false,
+  "events": [
+    "open"
+  ],
+  "properties": {},
+  "slots": {},
+  "services": []
+}

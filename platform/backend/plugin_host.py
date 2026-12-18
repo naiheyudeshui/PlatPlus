@@ -1285,6 +1285,11 @@ class Host:
                     reads=[[concrete, item["key"]]], writes=[[name, "orphaned_at"]]))
             views.setdefault((owner, table), []).append((name, attachable, cardinality, entry))
         unique = {}
+        # Association-only changes (attach, detach, losing a source) also need
+        # a cursor in the change feed. They live outside platplus_table, so
+        # install their audit triggers with the other reference triggers.
+        compiled.extend(provenance.compile_audit(con, [row[0] for row in con.execute(
+            "SELECT name FROM platplus_reference")]))
         for item in compiled:
             unique[item["name"]] = item
         schema_ledger.install_triggers(con, REFERENCES, self.version, list(unique.values()), actor=HOST, request_id=request_id)
@@ -1442,8 +1447,9 @@ class Host:
                     return False
                 raise ConflictError(target.text(f"attachable.{keep['attachable']}.taken", "这一项已经绑定了，先解除再绑定"))
         try:
-            inserted = con.execute(f"""INSERT OR IGNORE INTO {quote(row[0])}(owner_key,source_plugin,source_table,source_key,interaction,request_id)
-                VALUES (?,?,?,?,?,?)""", (owner_key, source.id, source_table, source_key, spec["id"], request_id)).rowcount
+            with provenance.attributed(con, request_id, "host:keep", spec["gesture"]):
+                inserted = con.execute(f"""INSERT OR IGNORE INTO {quote(row[0])}(owner_key,source_plugin,source_table,source_key,interaction,request_id)
+                    VALUES (?,?,?,?,?,?)""", (owner_key, source.id, source_table, source_key, spec["id"], request_id)).rowcount
         except sqlite3.IntegrityError as error:
             raise ConflictError(str(error)) from error
         return inserted > 0

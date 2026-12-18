@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { layoutRect, layoutScale, layoutViewport } from "./viewportGeometry.mjs";
 ﻿const SIDEBAR_COLLAPSED_HEIGHT = 46;
 const SIDEBAR_COLLAPSE_AT = 86;
@@ -406,7 +407,9 @@ export function installNavigatorControls(root, descriptors, { storageKey, rerend
         list.querySelectorAll(".nav-item").forEach((item) => { item.hidden = Boolean(query) && !item.textContent.toLocaleLowerCase().includes(query); });
       };
       input.placeholder = t("section.search");
-      input.addEventListener("input", () => { update(descriptor.id, { query: input.value }); filter(); });
+      bindSearchBox({input, onInput(query) { update(descriptor.id, { query }); filter(); },
+        getResults: () => list.querySelectorAll(".nav-item:not([hidden])"),
+        onEscape() { update(descriptor.id, { search: false, query: "" }); rerender(); }});
       list.prepend(input); filter(); requestAnimationFrame(() => input.focus());
     }
     if (state.settings && descriptor.hint) list.prepend(Object.assign(document.createElement("div"), { className: "favorite-drop-hint", textContent: descriptor.hint }));
@@ -648,10 +651,10 @@ export function openTableFilterPopover({ anchor, descriptor, current, onApply, o
       const input = document.createElement("input"); input.type = "checkbox"; input.value = value; input.checked = selected.has(value);
       label.append(input, document.createTextNode(value)); list.append(label);
     });
-    search.addEventListener("input", () => {
+    bindSearchBox({ input: search, getResults: () => list.querySelectorAll("label:not([hidden]) input"), onInput() {
       const needle = search.value.trim().toLocaleLowerCase();
       list.querySelectorAll("label").forEach((label) => { label.hidden = Boolean(needle) && !label.textContent.toLocaleLowerCase().includes(needle); });
-    });
+    }});
     content.append(search, list);
     readFilter = () => ({ column: descriptor.column.name, kind: "choices", values: [...list.querySelectorAll("input:checked")].map((input) => input.value) });
   } else if (descriptor.kind === "range") {
@@ -661,6 +664,7 @@ export function openTableFilterPopover({ anchor, descriptor, current, onApply, o
     readFilter = () => ({ column: descriptor.column.name, kind: "range", min: min.value, max: max.value });
   } else {
     const input = document.createElement("input"); input.type = "search"; input.placeholder = text.search; input.value = current?.value || "";
+    bindSearchBox({input, onSubmit: () => apply.click()});
     content.append(input);
     readFilter = () => ({ column: descriptor.column.name, kind: "text", value: input.value.trim() });
   }

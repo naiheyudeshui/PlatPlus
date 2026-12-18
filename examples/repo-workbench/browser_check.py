@@ -1,4 +1,4 @@
-"""Test copying the example into a second workspace through the transfer UI in Edge."""
+"""Exercise repository help, requirements and transfers in disposable Edge workspaces."""
 
 import json
 import tempfile
@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from run import start_server
 
@@ -24,9 +24,19 @@ def example(directory, *, empty=False):
         thread.join()
 
 
+def transfer_pane(page):
+    page.locator('.app-launcher-button').click()
+    page.locator('.wb-launcher-result[data-plugin-id="study.repository-bundles"]').click()
+    return page.locator('[data-plugin-id="study.repository-bundles"]')
+
+
+def outline(pane):
+    pane.get_by_label('切换到大纲').click()
+
+
 def check(page, seeded_url, empty_url, directory):
     page.goto(seeded_url)
-    source = page.locator('[data-plugin-id="study.repository-bundles"]')
+    source = transfer_pane(page)
     source.get_by_role('button', name='导出 JSON').wait_for()
     with page.expect_download() as transfer:
         source.get_by_role('button', name='导出 JSON').click()
@@ -37,7 +47,7 @@ def check(page, seeded_url, empty_url, directory):
     path.write_text(json.dumps(bundle, ensure_ascii=False), encoding='utf-8')
 
     page.goto(empty_url)
-    target = page.locator('[data-plugin-id="study.repository-bundles"]')
+    target = transfer_pane(page)
     target.get_by_label('选择要导入的 JSON 文件').set_input_files(path)
     target.get_by_role('button', name='预览合并').click()
     target.get_by_text('预览完成，可以确认合并。').wait_for()
@@ -47,10 +57,12 @@ def check(page, seeded_url, empty_url, directory):
     assert page.request.get(f'{empty_url}api/repository-bundles/export').json()['configuration']['interaction']['enabled']
 
     requirement = page.locator('[data-plugin-id="study.requirements"]')
+    outline(requirement)
     requirement.get_by_text('统一仓库入口', exact=False).first.wait_for()
     requirement.get_by_text('会议记录', exact=False).first.wait_for()
 
     page.reload()
+    outline(requirement)
     requirement.get_by_text('会议记录', exact=False).first.wait_for()
     target.get_by_label('选择要导入的 JSON 文件').set_input_files(path)
     target.get_by_role('button', name='预览合并').click()
@@ -91,6 +103,7 @@ def check_drag(page, seeded_url):
     map_pane.get_by_label('切换到大纲').click()
     source = map_pane.locator('button.wb-tree-outline-title').filter(has_text='把验收步骤补到仓库')
     requirements = page.locator('[data-plugin-id="study.requirements"]')
+    outline(requirements)
     target = requirements.get_by_role('button', name='[待定] REQ-DEMO-002 追踪验收步骤的来源', exact=True)
     with page.expect_response(lambda response: response.url.endswith('/api/v2/gesture')) as response:
         source.drag_to(target)
@@ -99,13 +112,20 @@ def check_drag(page, seeded_url):
                                               'source': 'demo-source-followup'}]
     evidence = requirements.get_by_role('list', name='REQ-DEMO-002 的来源')
     evidence.get_by_text('把验收步骤补到仓库', exact=True).wait_for()
+    requirements.get_by_label('显示联动').click()
+    requirements.locator('.wb-tree-outline .pp-rel-badge').first.click()
+    page.get_by_role('dialog',name='节点联动').get_by_text('导图 1').wait_for()
+    page.get_by_role('dialog',name='节点联动').get_by_label('关闭').click()
+    requirements.get_by_label('显示联动').click()
+    page.wait_for_load_state('networkidle')
     page.reload()
+    outline(requirements)
     evidence.get_by_text('把验收步骤补到仓库', exact=True).wait_for()
 
 
 def check_scoped_export(page, seeded_url, directory):
     page.goto(seeded_url)
-    transfer = page.locator('[data-plugin-id="study.repository-bundles"]')
+    transfer = transfer_pane(page)
     scope = transfer.get_by_label('导出范围')
     scope.select_option('demo-requirements')
     with page.expect_download() as download:
@@ -125,7 +145,8 @@ def check_discussion(page, seeded_url):
     pane = page.locator('[data-plugin-id="study.requirements"]')
     pane.get_by_role('button', name='新建需求', exact=True).click()
     pane.get_by_label('需求编号').fill('Q-DEMO-003')
-    pane.get_by_label('父需求').select_option('REQ-DEMO-002')
+    pane.get_by_label('父需求').fill('REQ-DEMO-002')
+    page.get_by_role('option').filter(has_text='REQ-DEMO-002').click()
     pane.get_by_label('需求标题').fill('表怎么选？')
     pane.get_by_label('正文 Markdown').fill('如何选到团队导图的表？')
     pane.get_by_role('button', name='保存需求').click()
@@ -145,6 +166,7 @@ def check_discussion(page, seeded_url):
     save('response', '将落点来源纳入调用参数。')
     save('conclusion', '以落点窗格选中的来源为准。')
     page.reload()
+    outline(pane)
     pane.get_by_role('button', name='Q-DEMO-003 [已答] 表怎么选？', exact=True).click()
     for heading in ('第 1 轮', '第 2 轮', '结论'):
         discussion.get_by_role('heading', name=heading).wait_for()
@@ -154,13 +176,16 @@ def check_discussion(page, seeded_url):
 def check_plugin_tools(page, seeded_url, empty_url, directory):
     page.goto(seeded_url)
     req = page.locator('[data-plugin-id="study.requirements"]')
+    outline(req)
     req.get_by_role('button', name='[待定] REQ-DEMO-002 追踪验收步骤的来源', exact=True).click()
     req.get_by_text('REQ-DEMO-002 · 待定', exact=True).wait_for()
+    req.get_by_role('button',name='返回',exact=True).click()
     req.get_by_label('切换到树图').click()
     node = req.locator('.wb-tree-graph-node[data-pp-key="REQ-DEMO-002"]')
     node.wait_for()
     assert node.get_attribute('data-requirement-status') == 'OPEN'
     assert node.locator('.wb-tree-node-background').evaluate('(el) => getComputedStyle(el).fill').startswith('url(')
+    node.locator('.wb-tree-node-background').click(position={'x':8,'y':16})
     with page.expect_download() as download:
         req.get_by_role('button', name='导出所选节点').click()
     requirements_path = directory / 'branch.json'
@@ -169,10 +194,12 @@ def check_plugin_tools(page, seeded_url, empty_url, directory):
     ids = {row['req_id'] for row in bundle['plugins']['study.requirements']['nodes']}
     assert 'Q-DEMO-002' in ids and 'Q-DEMO-001' not in ids
     mindmap = page.locator('[data-plugin-id="study.mindmap"]')
+    mindmap.get_by_label('设置：知识导图').click()
     with page.expect_download() as download:
         mindmap.get_by_role('button', name='导出导图').click()
     mindmap_path = directory / 'map.json'
     download.value.save_as(mindmap_path)
+    transfer_pane(page)
     page.get_by_role('button', name='页面组合', exact=True).click()
     dialog = page.get_by_role('dialog', name='页面组合与复用')
     dialog.get_by_label('页面组合名称').fill('图标验证')
@@ -227,21 +254,63 @@ def check_local_requirement_edits(page, url):
     page.goto(url)
     pane = page.locator('[data-plugin-id="study.requirements"]')
     pane.get_by_role('button', name='[待验证] REQ-DEMO-001 统一仓库入口', exact=True).wait_for()
+    pane.get_by_role('button', name='新建需求', exact=True).click()
     pane.get_by_label('需求编号').fill('REQ-DEMO-909')
     pane.get_by_label('需求标题').fill('移动测试')
     pane.get_by_role('button', name='保存需求').click()
     row = pane.get_by_role('button', name='REQ-DEMO-909 移动测试', exact=True)
-    row.wait_for()
-    pane.get_by_label('移动到').select_option('REQ-DEMO-001')
+    pane.get_by_label('移动需求', exact=True).click()
+    pane.get_by_label('移动到').fill('REQ-DEMO-001')
+    page.get_by_role('option').filter(has_text='REQ-DEMO-001').click()
     pane.get_by_role('button', name='移动需求').click()
     pane.get_by_text('位置已更新').wait_for()
     page.reload()
+    outline(pane)
     row.click()
+    pane.get_by_label('移动需求', exact=True).click()
     assert pane.get_by_label('移动到').input_value() == 'REQ-DEMO-001'
-    page.once('dialog', lambda dialog: dialog.accept())
+    pane.get_by_role('button', name='返回',exact=True).click()
     pane.get_by_role('button', name='删除需求').click()
+    page.get_by_role('dialog', name='删除需求').get_by_role('button', name='删除', exact=True).click()
     pane.get_by_text('需求已删除').wait_for()
     row.wait_for(state='detached')
+
+
+def check_requirement_search(page, url):
+    page.goto(url)
+    pane = page.locator('[data-plugin-id="study.requirements"]')
+    outline(pane)
+    parent = pane.get_by_role('button', name='展开或收起 [待验证] REQ-DEMO-001 统一仓库入口', exact=True)
+    title = '[待定] REQ-DEMO-002 追踪验收步骤的来源'
+    node = pane.get_by_role('button', name=title, exact=True)
+    parent.click()
+    expect(node).to_be_hidden()
+
+    # Search text that occurs only in the body of the collapsed child.
+    pane.get_by_role('button', name='查找', exact=True).click()
+    query = pane.get_by_role('combobox', name='查找标题或节点内容')
+    query.fill('检查来源是否仍在')
+    options = page.get_by_role('listbox', name='查找标题或节点内容').get_by_role('option')
+    expect(options).to_have_count(1)
+    expect(options).to_contain_text(title)
+    expect(options).to_contain_text('统一仓库入口')
+    options.click()
+    expect(parent).to_have_attribute('aria-expanded', 'true')
+    expect(node).to_have_attribute('aria-current', 'true')
+    pane.locator('.wb-tree-find-panel').get_by_role('button', name='关闭').click()
+
+    node.click()
+    article = pane.get_by_role('article')
+    article.get_by_text('检查来源是否仍在', exact=False).first.wait_for()
+    raw = article.locator('details pre')
+    expect(raw).to_be_hidden()
+    article.get_by_text('查看正文 Markdown', exact=True).click()
+    expect(raw).to_be_visible()
+    expect(raw).to_contain_text('req_id: REQ-DEMO-002')
+    pane.get_by_role('button', name='返回', exact=True).click()
+    expect(node).to_be_visible()
+    expect(node).to_have_attribute('aria-current', 'true')
+    expect(node).to_be_focused()
 
 
 def check_help_catalog(page, url):
@@ -253,9 +322,15 @@ def check_help_catalog(page, url):
         manual.get_by_role('button', name=title, exact=True).click()
         manual.get_by_role('article').get_by_role('heading', name=title).wait_for()
     manual.get_by_role('button', name='仓库需求开发管理').click()
-    manual.get_by_role('link', name='打开需求管理手册').click()
+    manual.get_by_role('link', name='需求管理手册', exact=True).click()
     manual.get_by_role('article').get_by_role('heading', name='在仓库管理平台讨论需求').wait_for()
     manual.get_by_role('article').get_by_role('heading', name='Agent 查询和续办').wait_for()
+    manual.get_by_role('combobox', name='查找手册章节').fill('公共组件')
+    manual.get_by_role('option', name='公共组件使用手册').click()
+    for title in ('公共组件使用手册', '主题与窗格', '如何验证前后端'):
+        manual.get_by_role('article').get_by_role('heading', name=title, exact=True).wait_for()
+    manual.get_by_role('button', name='关闭帮助').click()
+    expect(manual).to_be_hidden()
 
 
 def main():
@@ -268,7 +343,8 @@ def main():
                 edge = playwright.chromium.launch(channel='msedge')
                 try:
                     errors = []
-                    for case, args in [(check_help_catalog, (seeded_url,)), (check, (seeded_url, empty_url, directory)),
+                    for case, args in [(check_help_catalog, (seeded_url,)), (check_requirement_search, (seeded_url,)),
+                                       (check, (seeded_url, empty_url, directory)),
                                        (check_discussion, (seeded_url,)), (check_drag, (seeded_url,)),
                                        (check_scoped_export, (seeded_url, directory)),
                                        (check_plugin_tools, (seeded_url, plugin_imports_url, directory)),
@@ -290,7 +366,7 @@ def main():
                     assert not errors, errors
                 finally:
                     edge.close()
-    print('Edge: 仓库示例启动、导图拖放、空库合并、连接设置、单树导出、需求移动删除和多轮讨论通过')
+    print('Edge: 组件手册、需求正文查找与返回、导图拖放、空库合并、连接设置、单树导出、需求移动删除和多轮讨论通过')
 
 
 if __name__ == '__main__':

@@ -3,6 +3,8 @@
 // listed here. Users (and agents through the API) may add their own triggers: the host
 // measures what the trigger reads and writes, shows it, and installs it only after
 // that preview is confirmed. Only user and agent triggers can be removed here.
+import {confirmWorkbenchAction} from '/platform/web/components/dialogs.mjs';
+
 const KIND = {
   declared: '插件声明编译', audit: '平台写入记录', user: '用户或智能体添加',
   observed: '启动步骤建立，未声明', unrecorded: '迁移账本外建立',
@@ -32,8 +34,11 @@ export function mount(container, context) {
     return trigger.origin.id ? `${who} ${trigger.origin.id}` : who;
   };
 
-  const remove = async (trigger) => {
-    if (!doc.defaultView.confirm(`删除触发器 ${trigger.name}？删除会记入迁移账本。`)) return;
+  const remove = async (trigger, button) => {
+    const accepted = await confirmWorkbenchAction({document:doc, owner:button, title:'删除触发器',
+      message:`删除「${trigger.name}」？以后修改「${trigger.table}」时，这条规则将不再执行。删除会记入迁移账本。`});
+    if (!accepted || disposed || !button.isConnected) return;
+    button.disabled = true;
     try {
       await context.request('/api/triggers/delete', { name: trigger.name, requestId: `trigger-delete-${crypto.randomUUID()}` });
       status = `已删除 ${trigger.name}`;
@@ -59,7 +64,7 @@ export function mount(container, context) {
     article.append(name, meta, description, scope, sql);
     if (trigger.removable) {
       const button = make('button', '删除', 'trigger-card-remove');
-      button.addEventListener('click', () => remove(trigger));
+      button.addEventListener('click', () => remove(trigger, button));
       article.append(button);
     }
     return article;

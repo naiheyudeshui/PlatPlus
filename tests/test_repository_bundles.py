@@ -73,7 +73,10 @@ class RepositoryBundleTests(unittest.TestCase):
         self.assertEqual(self.apply(bundle, preview), result, 'same request replays the original receipt')
         self.assertEqual(self.sql('SELECT operation,entry FROM platplus_operation_log WHERE request_id=?', 'bundle-test'),
                          [(IMPORT, 'bundle')])
-        self.assertEqual(self.sql('SELECT count(*) FROM platplus_cell_change WHERE request_id=?', 'bundle-test'), [(4,)])
+        self.assertEqual(self.sql("""SELECT count(*) FROM platplus_cell_change
+            WHERE request_id=? AND table_name NOT GLOB 'ppr_*'""", 'bundle-test'), [(4,)])
+        self.assertEqual(self.sql("""SELECT count(*) FROM platplus_cell_change
+            WHERE request_id=? AND table_name GLOB 'ppr_*' AND change='insert'""", 'bundle-test'), [(2,)])
         exported = self.bench.read(API + 'export', {})
         self.assertEqual(exported['plugins'][MINDMAP]['nodes'][0]['parent_id'], 'root')
         self.assertTrue(exported['configuration']['interaction']['enabled'])

@@ -1,0 +1,32 @@
+{
+  "id": "wb.expandable-toolbar",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "展开工具组"
+  },
+  "description": {
+    "zh-CN": "在资料卡片或窗格上按需展开一排操作。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/expandableToolbar.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "expandable-toolbar",
+  "designable": false,
+  "events": [
+    "copy"
+  ],
+  "properties": {},
+  "slots": {},
+  "services": []
+}

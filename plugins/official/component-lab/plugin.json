@@ -2,6 +2,7 @@
   "format": "platplus/2",
   "id": "official.component-lab",
   "version": "2.0.0",
+  "capabilities": ["components.design", "components.preview"],
   "views": [
     {"name": "default"}
   ]

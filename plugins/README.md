@@ -23,6 +23,12 @@ plugins/
 
 工作台手册正文放在插件自己的 `docs/help.md`。宿主从标题生成目录，用模块名或操作名找到对应段落。分章或多语言的手册用 `docs/manual.json` 登记页面。点击 Dock 的「帮助」可以浏览已安装插件的手册。[手册编写](../platform/system/help/docs/develop-plugins.md)
 
+## 把自定义插件装进两个示例
+
+实验室生成的 `demo.project` 解压后会得到 `demo-project` 目录。把它放到 `plugins/` 下，确认清单路径为 `plugins/demo-project/plugin.json`。打开目标应用的 `examples/repo-workbench/app.json` 或 `examples/learning-workbench/app.json`，保留原来的 `plugins`，在同一层增加 `"extraPlugins": ["demo-project"]`。重启后从「全部应用」打开。打包这个应用时会一并带上选中的插件源码。
+
+填写目录名，可以使用小写字母、数字，段落之间可以用短横线或点。已有多个插件就把目录名依次写在数组中。自定义清单 ID 使用自己的前缀，避开宿主分配权限时使用的 `official.`、`study.`、`system.`。只加载可信插件，插件中的后端代码会在本机运行。
+
 ## 从仓库选插件
 
 先按根 README 安装 Python 依赖，然后在仓库根目录运行以下命令。

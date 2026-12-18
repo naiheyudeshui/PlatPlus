@@ -95,11 +95,21 @@ export function createWorkspaceModeCapsule(document, {
     // accessibility text without changing the visual icon-first surface.
     if (item.includeText) button.append(make("span", item.label, "wb-visually-hidden", document));
     button.addEventListener("click", () => onChange?.(item.id));
+    button.addEventListener('keydown', event => {
+      const keys = [...buttons.keys()];
+      const current = keys.indexOf(item.id);
+      const next = {ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:keys.length-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault(); event.stopPropagation();
+      const target = buttons.get(keys[(next+keys.length)%keys.length]);
+      target.focus(); target.click();
+    });
     buttons.set(item.id, button); capsule.append(button);
   }
   const setActive = id => {
     for (const [key, button] of buttons) {
       const selected = key === id;
+      button.tabIndex = selected ? 0 : -1;
       button.classList.toggle("is-active", selected);
       button.setAttribute("aria-selected", String(selected));
     }

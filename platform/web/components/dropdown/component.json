@@ -1,0 +1,38 @@
+{
+  "id": "wb.dropdown",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "单选下拉框"
+  },
+  "description": {
+    "zh-CN": "从固定值中选择一个。选项很多时优先使用搜索选择。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/dropdown/index.mjs",
+  "style": "platform/web/components/dropdown/style.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "dropdown",
+  "designable": true,
+  "events": [
+    "change"
+  ],
+  "properties": {
+    "label": {
+      "title": "控件名称",
+      "type": "string",
+      "default": "选择项目"
+    }
+  },
+  "slots": {},
+  "services": []
+}

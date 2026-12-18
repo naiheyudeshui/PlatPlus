@@ -3,6 +3,7 @@
 from requirements_core import (NODE_ID, append_discussion, discussion_conclusion, discussion_rounds,
                                metadata_references, migrate_open_question, new_question, parse_metadata,
                                update_metadata)
+from tree_operations import descendants, validate_move
 
 
 QUESTION_PREFIX = {"OPEN": "[待定]", "RESOLVED": "[已答]", "CLOSED": "[已回收]"}
@@ -48,21 +49,22 @@ def create_tree(ctx):
 def list_nodes(ctx):
     rows = ctx.table("nodes").rows("{tree_id} = ?", (ctx.args["tree_id"],),
                                   order="({position} IS NULL), {position}, {req_id}")
-    children = {}
-    for row in rows:
-        children.setdefault(row['parent_id'], []).append(row)
-    ordered, seen = [], set()
-    pending = list(reversed(children.get(None, [])))
-    while pending:
-        row = pending.pop()
-        if row['req_id'] in seen:
-            raise ValueError('需求父子关系存在循环')
-        seen.add(row['req_id'])
-        ordered.append(_summary(row))
-        pending.extend(reversed(children.get(row['req_id'], [])))
+    ordered = [_summary(row) for row in descendants(rows, key="req_id")]
     if len(ordered) != len(rows):
         raise ValueError('有需求无法从树根访问')
     return {"nodes": ordered}
+
+
+def reference_summary(row, now):
+    """Only disclose the identifier's own phase, never discussion or metadata."""
+    summary = {"title": row["title"]}
+    try:
+        meta = parse_metadata(row["content_md"])
+    except ValueError:
+        return summary
+    if meta and meta["req_id"] == row["req_id"] and isinstance(meta.get("status"), str):
+        summary["status"] = meta["status"]
+    return summary
 
 
 def _summary(row):
@@ -141,16 +143,14 @@ def move_node(ctx):
     if parent == current["parent_id"]:
         return {"node": _summary(current)}
     nodes = ctx.table("nodes")
-    cursor = parent
-    visited = {identifier}
-    while cursor:
-        if cursor in visited:
-            raise ValueError("不能移动到自身或自己的后代下")
-        visited.add(cursor)
-        target = nodes.get(cursor, raw=True)
+
+    def parent_of(key):
+        target = nodes.get(key, raw=True)
         if target is None or target["tree_id"] != tree:
             raise ValueError("父需求必须在同一棵树中")
-        cursor = target["parent_id"]
+        return target["parent_id"]
+
+    validate_move(identifier, parent, parent_of, cycle_message="不能移动到自身或自己的后代下")
     content = current["content_md"]
     if parse_metadata(content):
         content = update_metadata(content, parent=parent)

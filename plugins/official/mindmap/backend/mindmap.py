@@ -1,6 +1,8 @@
 """study.mindmap: knowledge nodes as a tree. Cards in the same table belong to study.review and are not shown here."""
 from __future__ import annotations
 
+from tree_operations import descendants, validate_move
+
 NODES = "{item_type}<>'card' AND {status}='active'"
 
 
@@ -27,18 +29,12 @@ def _renumber(ctx, ordered):
 
 
 def listing(ctx):
-    """Every active node (or the subtree under root_id), parents before children."""
+    """Active nodes in display order, optionally limited to one branch."""
     rows = ctx.table("nodes").rows(NODES, order="{sort_order}, {title}, {id}")
     root = ctx.args.get("root_id")
     if root:
-        keep, frontier = {root}, [root]
-        children = {}
-        for row in rows:
-            children.setdefault(row["parent_id"], []).append(row["id"])
-        while frontier:
-            for child in children.get(frontier.pop(), []):
-                keep.add(child)
-                frontier.append(child)
+        keep = {root}
+        keep.update(row["id"] for row in descendants(rows, parent_id=root))
         rows = [row for row in rows if row["id"] in keep]
     return {"schema": "study.mindmap/v3", "nodes": rows}
 
@@ -93,11 +89,15 @@ def move(ctx):
             raise ValueError("移动操作必须指定不同的目标节点")
         target = _node(ctx, anchor)
         parent, before = (target["id"], None) if zone == "inside" else (target["parent_id"], target)
-    cursor = parent
-    while cursor is not None:
-        if cursor == node["id"]:
-            raise ValueError("不能将节点移动到自身或其后代下")
-        cursor = ctx.table("nodes").get(cursor)["parent_id"]
+    nodes = ctx.table("nodes")
+
+    def parent_of(key):
+        row = nodes.get(key)
+        if row is None:
+            raise ValueError("目标节点的上级不存在")
+        return row["parent_id"]
+
+    validate_move(node["id"], parent, parent_of, cycle_message="不能将节点移动到自身或其后代下")
     siblings = _siblings(ctx, parent, node["id"])
     index = len(siblings)
     if before is not None:
@@ -115,10 +115,14 @@ def delete(ctx):
     nodes = ctx.table("nodes")
     if mode == "recursive":
         keys, frontier = [node["id"]], [node["id"]]
+        seen = {node["id"]}
         while frontier:
             for child in nodes.rows("{parent_id}=?", (frontier.pop(),)):
                 if child["item_type"] == "card":
                     raise ValueError("分支下还有卡片，请先在复习里移走或删除")
+                if child["id"] in seen:
+                    raise ValueError("父子关系存在循环，无法删除分支")
+                seen.add(child["id"])
                 keys.append(child["id"])
                 frontier.append(child["id"])
         for key in reversed(keys):

@@ -1,3 +1,4 @@
+import { renderTableChoices } from '/platform/web/components/dropdown/index.mjs';
 // Table print: reads one approved table or view through this pane's binding.
 const PLUGIN = 'official.table-print';
 const LIMIT = 2000, PAGE = 500;
@@ -57,16 +58,7 @@ export function mount(container, context) {
     print.disabled = true;
   }
 
-  const drawPicker = () => {
-    const empty = make('option', '选择表或视图…');
-    empty.value = '';
-    picker.replaceChildren(empty, ...objects.map((item) => {
-      const option = make('option', `${item.kind === 'view' ? '视图' : '表'} · ${item.name}`);
-      option.value = item.name;
-      return option;
-    }));
-    picker.value = binding?.source || '';
-  };
+  const drawPicker = () => renderTableChoices(picker, objects, binding?.source, {grouped:false});
 
   const load = async () => {
     const current = ++version;

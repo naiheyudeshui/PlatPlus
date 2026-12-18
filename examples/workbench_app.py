@@ -39,10 +39,23 @@ def configure(name, root=ROOT):
                                           for item in names) or len(names) != len(set(names))):
         raise ValueError('应用配置需要各不相同的官方插件目录名')
     plugins = tuple(f'plugins/official/{item}' for item in names)
+    extras = config.get('extraPlugins', [])
+    if (not isinstance(extras, list) or any(not isinstance(item, str) or item == 'official'
+            or not re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*', item) for item in extras)
+            or len(extras) != len(set(extras))):
+        raise ValueError('extraPlugins 需要 plugins 下各不相同的自定义插件目录名，例如 demo-project')
+    for item in extras:
+        path = root / 'plugins' / item
+        if path.is_symlink() or path.resolve() != root.resolve() / 'plugins' / item:
+            raise ValueError(f'自定义插件目录不能使用链接：{item}')
+    plugins += tuple(f'plugins/{item}' for item in extras)
     manifests = [load_plugin(root / folder).manifest for folder in plugins]
     versions = {manifest['id']: manifest['version'] for manifest in manifests}
     if len(versions) != len(plugins):
         raise ValueError('应用需要各不相同的第二版插件')
+    for manifest in manifests[len(names):]:
+        if manifest['id'].startswith(('official.', 'system.', 'study.')):
+            raise ValueError(f"自定义插件请使用自己的编号前缀：{manifest['id']}")
     layout = page['layout']['tree']
     pending = [layout] if layout else []
     while pending:

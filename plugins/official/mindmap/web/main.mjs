@@ -8,7 +8,8 @@
  */
 import { PASS, mountStudyPanel } from '/platform/web/study/mount.mjs';
 import { renderNodeTreePanel } from '/platform/web/study/studyTreeWorkspace.mjs';
-import { exportPluginBundle, openPluginBundleImport } from '/platform/web/components/repositoryBundlePanel.mjs';
+import {treeExchange, treeRows} from '/platform/web/components/treeControls.mjs';
+import {relationLoader} from '/platform/web/components/relation-badge/index.mjs';
 
 export const MAP_ID = 'study.mindmap.default';
 const MAP = { id: MAP_ID, plugin_id: 'study.mindmap', module_id: 'trees', name: '知识导图', sql: '', parameters: {},
@@ -32,17 +33,7 @@ export function treeRow(node) {
 /** Nodes (parents first) as the tree result the study tree workspace reads. */
 export function treeResult(nodes) {
   const rows = nodes.map(treeRow);
-  const byId = new Map(rows.map(row => [row.node_id, { ...row, id: row.node_id, data: row, children: [], detail_1: row.content_md,
-                                                        detail_2: row.linked_tasks }]));
-  const roots = [];
-  let depth = 0;
-  for (const node of byId.values()) {
-    const parent = node.parent_id && byId.get(node.parent_id);
-    if (parent) parent.children.push(node);
-    else { node.parent_id = null; roots.push(node); }
-  }
-  const walk = (list, level) => { for (const node of list) { depth = Math.max(depth, level); walk(node.children, level + 1); } };
-  walk(roots, 1);
+  const {roots,depth} = treeRows(rows,row=>({...row,id:row.node_id,detail_1:row.content_md,detail_2:row.linked_tasks}));
   return {
     columns: ['node_id', 'parent_id', 'title', 'content_md', 'answer_md', 'source_type', 'sort_order', 'status', 'item_type',
               'linked_tasks', 'detail_1', 'detail_2'],
@@ -108,39 +99,10 @@ export function mindmapApi(call) {
 
 export function mount(container, context) {
   const doc = container.ownerDocument;
-  let disposeImport;
-  const exchangeActions = () => {
-    const actions = doc.createElement('div');
-    actions.className = 'wb-repository-bundle-actions';
-    const importButton = doc.createElement('button');
-    importButton.type = 'button';
-    importButton.textContent = '导入导图';
-    importButton.addEventListener('click', () => {
-      disposeImport = openPluginBundleImport(container, context, '导入导图');
-    });
-    const download = doc.createElement('button');
-    download.type = 'button';
-    download.textContent = '导出导图';
-    download.addEventListener('click', async () => {
-      download.disabled = true;
-      status.textContent = '';
-      try {
-        await exportPluginBundle(container, context);
-        status.textContent = '已导出知识导图';
-      } catch (error) {
-        status.textContent = error.message;
-      } finally {
-        download.disabled = false;
-      }
-    });
-    const status = doc.createElement('span');
-    status.setAttribute('role', 'status');
-    actions.append(importButton, download, status);
-    return actions;
-  };
+  const exchangeActions = treeExchange(container,context,'导图');
   const mounted = mountStudyPanel(container, context, renderNodeTreePanel, {
     api: mindmapApi(context.call),
-    extra: {exchangeActions},
+    extra: {exchangeActions, loadRelations:relationLoader(context,'nodeCard')},
   });
   // Outline rows are HTML drag sources for drops on other panes (timers); the graph keeps its own pointer moves.
   const mark = () => {
@@ -159,5 +121,5 @@ export function mount(container, context) {
   };
   container.addEventListener('dragstart', dragstart);
   mark();
-  return { ...mounted, dispose() { disposeImport?.(); observer.disconnect(); container.removeEventListener('dragstart', dragstart); mounted.dispose(); } };
+  return { ...mounted, dispose() { exchangeActions.dispose(); observer.disconnect(); container.removeEventListener('dragstart', dragstart); mounted.dispose(); } };
 }

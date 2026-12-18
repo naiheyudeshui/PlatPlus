@@ -194,7 +194,8 @@
       "source": "packages/contracts/component.schema.json",
       "target": "spec/contracts/component.schema.json",
       "sourceSha256": "ec25fdc0802349f2cce69ac694255ced18f354d5c22f367fa1e21b2628b58384",
-      "sha256": "ec25fdc0802349f2cce69ac694255ced18f354d5c22f367fa1e21b2628b58384",
+      "adaptation": "Describe configurable props, events, design slots and optional service requirements.",
+      "sha256": "de35b17b9a4631912f23a9f5d10d8036372f570b3af6774058966416274f8fec",
       "adjustedImports": false
     },
     {
@@ -456,9 +457,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": false,
       "sourceSha256": "085f56ec77b3ed3122b702dbf9f0a6c0f6742eafee25c8f03e8c01ecbb595f78",
-      "sha256": "2df74566bc5f86366ca05436209636f537d2576c262e92e59451684a099ada7c",
+      "sha256": "69ccc3d286861547b6a438887c7098ea3886b5681fb62843d881b5eb707106d0",
       "adjustedImports": true,
-      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Cache key of studySchedule.mjs bumped for the shared plan rules (ADR 0010). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Route task reorder/reparent commits through the unified module gesture host (ADR 0017). Use v2 module identities directly for workbench gestures."
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Cache key of studySchedule.mjs bumped for the shared plan rules (ADR 0010). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Route task reorder/reparent commits through the unified module gesture host (ADR 0017). Use v2 module identities directly for workbench gestures. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "3dworkbench/web/treeWorkspace.mjs",
@@ -467,9 +468,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": true,
       "sourceSha256": "d15f3633f83f8683c9b06773c1e06358c9898234a2e20a001a5bf39115f52366",
-      "sha256": "4870de0dc8998ccd4087dfad9e7e8e33f6e457af456a352fc03d82d6f4b24214",
+      "sha256": "8db58ff8d3253c8390782023ebef07f1ba3aec7fe668c5e7abdc261682372a39",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Expose node selection, decoration and outline-detail hooks for the shared requirements tree. Support plugin-provided node selection, decoration, and outline details."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Expose node selection, decoration and outline-detail hooks for the shared requirements tree. Support plugin-provided node selection, decoration, and outline details. Reuse toolbar, scoped search and opt-in reference badges. Separate opening nodes from selecting matches."
     },
     {
       "source": "3dworkbench/web/treeTransfers.mjs",
@@ -522,9 +523,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "e44bfbef5e7bcb730e253ac5990be7ca9ef9e273593f17a6b40d9e8c576aa26b",
-      "sha256": "e44bfbef5e7bcb730e253ac5990be7ca9ef9e273593f17a6b40d9e8c576aa26b",
+      "sha256": "9abc23ad58c86f842535a7eeb11aa9dcd9c93daf7a77181960aef70441d9facd",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Provide keyboard navigation for shared mode tabs."
     },
     {
       "source": "3dworkbench/web/treeNodeGeometry.mjs",
@@ -971,9 +972,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": false,
       "sourceSha256": "0f0f05ace4991bfeb1a635ba39bd7105df25452a9c0cea95757db1519c576a98",
-      "sha256": "0f0f05ace4991bfeb1a635ba39bd7105df25452a9c0cea95757db1519c576a98",
+      "sha256": "d23aec18e143b83e8fdf6f98ecbb5a38b5084d136f650155f545ec2f3d9bca45",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "study-kb/web/studyTimers.mjs",
@@ -982,9 +983,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": false,
       "sourceSha256": "7d9bc5f7abea20bc1a4b55fcf4647bae3dd7b1347b8b05b2a5229dde466018b2",
-      "sha256": "971c111e2837b8d4de762c903ca13610d0f3d51796161a63a80d02805ee73d6a",
+      "sha256": "718e04d921845976fd0dfe0ff3ea2f29b24277fa23429c6205177114b8eb5001",
       "adjustedImports": true,
-      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Pomodoro icon resolved from the conventional /plugins/study.pomodoro/assets/ URLs; the former /api/plugin/icon routes do not exist. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): the study UI kit is shared by the platplus/2 panes, which answer its requests with their own functions. A subject chip of a linked task reads 任务：<title> from the host's reference view. Render the Pomodoro leaves with the same theme-aware secondary mask as the launcher. Use v2 module identities directly for workbench gestures."
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Pomodoro icon resolved from the conventional /plugins/study.pomodoro/assets/ URLs; the former /api/plugin/icon routes do not exist. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): the study UI kit is shared by the platplus/2 panes, which answer its requests with their own functions. A subject chip of a linked task reads 任务：<title> from the host's reference view. Render the Pomodoro leaves with the same theme-aware secondary mask as the launcher. Use v2 module identities directly for workbench gestures. Use common single selection and test its actual module dependencies."
     },
     {
       "source": "3dworkbench/web/inlineCellEditor.mjs",
@@ -1004,9 +1005,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": true,
       "sourceSha256": "daaca3a933308f762ad5c18fea84fc4190190657ed81e0a19dd98bd70cc73cbf",
-      "sha256": "0d768c23913ee880262ddf6ef785db9574594dcb064efe432e1585aff8b49000",
+      "sha256": "b2d6a85c8a4cbecbe30d4b69c296bc6d1ed7f1d70affd8bec650ad9204f44d3c",
       "adjustedImports": true,
-      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Use v2 module identities directly for workbench gestures."
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Use v2 module identities directly for workbench gestures. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "study-kb/web/studyTreeWorkspace.mjs",
@@ -1015,9 +1016,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": false,
       "sourceSha256": "40640795b9664df08f569149c1e3578cc90b6fea84ed1c0e38e3a46ae44a55d8",
-      "sha256": "e7f4b9602134be56588bd8701edf546754607a2092ea571180b1bd20653b8bc8",
+      "sha256": "c292a359f997339ac38a5158688b38ee24d82666b98a0598f7c7d295fa69f5d0",
       "adjustedImports": true,
-      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Cache key of studySchedule.mjs bumped for the shared plan rules (ADR 0010). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Route node move commits through the unified module gesture host (ADR 0017). Use v2 module identities directly for workbench gestures. Use configured exchange actions for the official mind-map pane. Render the plugin’s own data exchange actions in the map and its library."
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Target ids follow platplus/1 derived names (entity, slot or operation name) per ADR 0004. Interactive elements are declared with data-pp-* annotations that the host registers; slot values come from slot() resolvers (ADR 0005). Cache key of studySchedule.mjs bumped for the shared plan rules (ADR 0010). Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Route node move commits through the unified module gesture host (ADR 0017). Use v2 module identities directly for workbench gestures. Use configured exchange actions for the official mind-map pane. Render the plugin’s own data exchange actions in the map and its library. Share library controls, scoped bundle actions and link display with requirements."
     },
     {
       "source": "3dworkbench/web/pluginConfigManager.mjs",
@@ -1070,9 +1071,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "882a996933d6c0acb3ad2811937da523bf382ae219b132f10873d15f0fe901cc",
-      "sha256": "9725ba8946d01f603bef31f38d0c1b51bcec3f993803bff8bf8535bb7a4b6d27",
+      "sha256": "553c9b570be0b98e1ab88dc7b2e4065c3968e57f273ce6a18cf0e9fb742594ee",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "3dworkbench/web/tablePreview.mjs",
@@ -1092,9 +1093,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "f79cec72ddae091a63ec4aea438c7cdfeeae5050904045b89c22e3093ca7c092",
-      "sha256": "c06a31d33fb692fa343aa13cd9dc806f43c014c686d71ea31285d027b2f631d0",
+      "sha256": "e8ba2efb033daae1f68ae82a62c74cc21836fb85cd785a30f5646935bae60a09",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "3dworkbench/web/components/tableSurface.mjs",
@@ -1125,9 +1126,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "96893ad75d02fc9a856e006a930682ebbec2ced9046daaa501aae7d993461aca",
-      "sha256": "d97fdacb80dfb538e0cd7686750123c265758112f22f2d8c91e3a58ac07df345",
+      "sha256": "a24ce38db6e0a637381dc0fe7c9c0cc529b963510f3465320bf95ed7bd2f1cf8",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "3dworkbench/web/systemTools/helpCatalog.mjs",
@@ -1257,9 +1258,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "8e0873d4b88214766f406216a41677d943028f839148bf50d3d3eb41a6ec405b",
-      "sha256": "8e0873d4b88214766f406216a41677d943028f839148bf50d3d3eb41a6ec405b",
+      "sha256": "07575d44b7525b266b6efd4832aaba9c20366505a99502f3a7cd5ceb1080be90",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "study-kb/web/studyEditorAutosave.mjs",
@@ -1312,9 +1313,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "6f048f6902a3ebff51cfd32b57c440c2a68e4294ca1614aa250a0663f4a25a04",
-      "sha256": "6f048f6902a3ebff51cfd32b57c440c2a68e4294ca1614aa250a0663f4a25a04",
+      "sha256": "1cec42e73a39b849a34a082fc22167593d22715fe316a1ebe7459c0cc20b0f66",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Keep ordering in memory for non-persistent examples."
     },
     {
       "source": "study-kb/web/studyTasks.css",
@@ -1356,9 +1357,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": false,
       "sourceSha256": "87ee958ed8ea1bd864e5895d695e48dd69684930de56687a03d4346cd34ecbe3",
-      "sha256": "fe3cfcd1ac436aae78b52a1a27588fba7bfa4841568db0466f8dd4222358b4c3",
+      "sha256": "8d92bd2c888f8828923870bda1c0d8a1fe4ef8998b8dc87246df8a5bebbc51cb",
       "adjustedImports": true,
-      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged."
+      "adaptation": "Adapt resource references and entry points to the PlatPlus package and host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6) into the study UI kit at platform/web/study, unchanged. Use the shared category dropdown and keep it clear of the subject field in narrow timer panes."
     },
     {
       "source": "study-kb/web/vendor/marked.LICENSE.md",
@@ -1625,9 +1626,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": true,
       "sourceSha256": "f44e1f5f478dc5acf2039b4fd2a5a578734f80e32d87b9a88a7d491dcd55eaf1",
-      "sha256": "6bbdf93878cd84a937864f94d09073ac337a3481d9f71804305fc6a3ed31dc27",
+      "sha256": "312198fdc1c9bc385afa255f8f05f7af9a5c3372f1526bdafd8b629a2bcf9220",
       "adjustedImports": true,
-      "adaptation": "Run migrated UI tests against PlatPlus paths. The standalone stopwatch layout threshold belongs to the original host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): imports the study UI kit from platform/web/study."
+      "adaptation": "Run migrated UI tests against PlatPlus paths. The standalone stopwatch layout threshold belongs to the original host. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): imports the study UI kit from platform/web/study. Verify calendar suggestions follow the visible window, including overnight events."
     },
     {
       "source": "study-kb/tests/test_study_timers.mjs",
@@ -1636,9 +1637,9 @@
       "sourceCommit": "659c25f2850a27cfcab5f978af6ee81b34def613",
       "sourceWorktreeModified": false,
       "sourceSha256": "bf11445e9e44d34fec97abf740a49ecf8c5a61f1a20226ecba9b05dea0310495",
-      "sha256": "062c5c1341a9cb920ff75c877087bb701692ce1138151c498f6ea27deeb79f24",
+      "sha256": "bb63736ce3504e183fa4a30c81be502e5d0daf8e224d8a631f8f35d557a31931",
       "adjustedImports": true,
-      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): imports the study UI kit from platform/web/study."
+      "adaptation": "Adapt PlatPlus instance lifecycle, storage, workflow, or isolated regression fixtures while retaining the source hash. Moved when study.productivity was split into platplus/2 plugins (ADR 0016, redesign 9.6): imports the study UI kit from platform/web/study. Use common single selection and test its actual module dependencies."
     },
     {
       "source": "study-kb/plugins/study.table-grid/icon.svg",
@@ -1689,9 +1690,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "6e9fb7cc76d1c23d2535cd1ba59a4b6aae6c7f4e4e3f040878031e3bc8815a36",
-      "sha256": "8c74f6bc8ec7e2e63e6788af5a9d7ea223461f888c7c6107a0af8124f0d87ded",
+      "sha256": "e9e89858ec03486be2871a79f1017d6c4b60513a7a9300520f7e387bd822e720",
       "adjustedImports": true,
-      "adaptation": "Use the v2 host-scoped read service to list available sources. Existing pane bindings, pagination, row leases, version checks, delete impact and write notices remain. Refresh the visible rows and actions when grants change. The root uses the v2 view module for help."
+      "adaptation": "Use the v2 host-scoped read service to list available sources. Existing pane bindings, pagination, row leases, version checks, delete impact and write notices remain. Refresh the visible rows and actions when grants change. The root uses the v2 view module for help. Reuse the shared table and view choice builder."
     },
     {
       "source": "3dworkbench/web/components/tableCatalog.mjs",
@@ -1775,9 +1776,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "d1970558dfa79b2a448265e6d1f33f7b0ff5068113e127c10071b2a592cfbfdd",
-      "sha256": "2d26ab4807b1e4ff2bb812a00c0b88cd680eb99902c76c37eee6214e37956d3d",
+      "sha256": "b3d9d35e501532ee344db890529c0ce793c2fa116fd1180b9f3edb0903c3c6c5",
       "adjustedImports": true,
-      "adaptation": "Use the v2 host-scoped read service to list sources, retain printing from a per-pane binding in pages of 500 up to 2000 rows, and discard stale rows when grants change. The root uses the v2 view module for help."
+      "adaptation": "Use the v2 host-scoped read service to list sources, retain printing from a per-pane binding in pages of 500 up to 2000 rows, and discard stale rows when grants change. The root uses the v2 view module for help. Reuse the shared table and view choice builder."
     },
     {
       "source": "3dworkbench/plugins/official/universal-visualizer/icon.svg",
@@ -1849,9 +1850,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "b7836f42f796ad7b128f4fd48042ce45d4185684f2545f569cc8d4bb9dd6b923",
-      "sha256": "344f008f0987e14e5b712185d9fde8613e687a2ef1b07191f1e51dba0f7df379",
+      "sha256": "46d71a0307bbc1e19edd5945299ce7b3b050759a206e57e3bf9a4628214acc1d",
       "adjustedImports": true,
-      "adaptation": "Use the pane's host service context and invalidate stale trigger previews when the input or editor changes."
+      "adaptation": "Use the pane's host service context and invalidate stale trigger previews when the input or editor changes. Confirm trigger removal through the shared dialog and restore focus when cancelled."
     },
     {
       "source": "3dworkbench/web/components/applicationLauncher.mjs",
@@ -1860,9 +1861,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "b6f3092270a2eebcdaaffec8edacc619185f1095e3585fece442f9c561bfeafc",
-      "sha256": "af23583de7828b8a17b044f07d8e25bf8e97436460b05fd42b120a37f3238be5",
+      "sha256": "ba4f66bdc3da5b496eac49bbff39f9b8638b1c3f08ea929d8147a1bad7470bb5",
       "adjustedImports": true,
-      "adaptation": "Migrated from the old 3dworkbench shell for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Import paths point at the PlatPlus shell and current icons/sortable/touch modules."
+      "adaptation": "Migrated from the old 3dworkbench shell for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Import paths point at the PlatPlus shell and current icons/sortable/touch modules. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "3dworkbench/web/components/applicationLauncherState.mjs",
@@ -1981,9 +1982,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "fbef3c794fb5b2669e9dde8c81f63648e3579c007f369e706844f4e51e72d6bc",
-      "sha256": "8807b768747e696cec6cb6b77cc113cda36e56fe27b36453303b75593039a892",
+      "sha256": "1bf5f0fe8155ae11f31f7b1e5f70d30aa193928ef5028b8aa3df7df82198bff3",
       "adjustedImports": true,
-      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Legacy component lab panel adapted to the current host mount contract."
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Legacy component lab panel adapted to the current host mount contract. Use executable catalog examples and add layout design, ZIP generation and isolated verification."
     },
     {
       "source": "plugins/official/component-lab/styles.css",
@@ -1992,9 +1993,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "3598e26ed06c513a4bf5cd2b5680bc107f39487108a9d9b6ed82d19bcd4a5726",
-      "sha256": "3598e26ed06c513a4bf5cd2b5680bc107f39487108a9d9b6ed82d19bcd4a5726",
+      "sha256": "9bbf14b4650f638f732f70da6e90ff280ba887926f7d48b8c83162e217b6bd7c",
       "adjustedImports": false,
-      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component lab styles reused."
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component lab styles reused. Use executable catalog examples and add layout design, ZIP generation and isolated verification."
     },
     {
       "source": "plugins/official/component-lab/icon.svg",
@@ -2014,9 +2015,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "6ac3979decf0c890aff41e2c67aaab211a11d144300cab6c627312b6f9c8e565",
-      "sha256": "6ac3979decf0c890aff41e2c67aaab211a11d144300cab6c627312b6f9c8e565",
+      "sha256": "448073c213b64fc35d3c1a39a59428714998167da06046217d32ecffab133592",
       "adjustedImports": false,
-      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component inventory metadata reused."
+      "adaptation": "Migrated for PlatPlus host shell parity (ADR 0017, host-shell-migration-plan). Component inventory metadata reused. Use executable catalog examples and add layout design, ZIP generation and isolated verification."
     },
     {
       "source": "web/components/componentRuntime.mjs",
@@ -2102,9 +2103,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "80e7a9eb32c7dd34f762f35b2e81480a1b09f4ea386f69f0fb9cda24d14e4fd9",
-      "sha256": "1dc51aec19cc00474c09f58f404df775ad5f53744d34cab6fa4f27187eb6253b",
+      "sha256": "49894d7f62bd86ea030d023fb782b7739bd9cfe1c9a1369c4ba805f948d33c61",
       "adjustedImports": true,
-      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory. Forward the legacy module path to the shared platform Mermaid implementation and vendor runtime."
     },
     {
       "source": "web/components/mermaidRenderer.mjs",
@@ -2113,9 +2114,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "fb666d6e20c5d3007db13a259ccf43c5fa047b8f8c3305a134e735fe918dac55",
-      "sha256": "87d883a4e31d8471bf6e1f6c2254e488dded253da02b50674ed9b1a6ce818f25",
+      "sha256": "046fea5159ad9493f88f2160c6e6407cdb31d2e3e824b3c536a9059f3d0264c1",
       "adjustedImports": true,
-      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory. Forward the legacy module path to the shared platform Mermaid implementation and vendor runtime."
     },
     {
       "source": "web/components/mermaidBridge.mjs",
@@ -2124,9 +2125,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "ec62384b10747ad2a1cbc67e0284f3680107fbfd88039f429d3b3c62575a0c30",
-      "sha256": "b823a6ed574bb1ec6e727e9abbb1a784bc4178ce465d66dfabff81911f00dfbd",
+      "sha256": "e374655409d5eeccc305abdc7ec0042dcbc4af443b8f9fccf7e9fff4eef46e54",
       "adjustedImports": true,
-      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory. Forward the legacy module path to the shared platform Mermaid implementation and vendor runtime."
     },
     {
       "source": "web/components/mermaidBridge.css",
@@ -2135,9 +2136,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "671aab0b8b1f2f13d08bf4f3c9116afddae33b87eed21b2c9a5c359661b052a8",
-      "sha256": "671aab0b8b1f2f13d08bf4f3c9116afddae33b87eed21b2c9a5c359661b052a8",
+      "sha256": "a0a439ad1696308847e483056248e11e18ae416f7d613c67f44612423f1dd06e",
       "adjustedImports": false,
-      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory."
+      "adaptation": "Migrated from the legacy mermaid designer into the PlatPlus plugin catalog; host imports point at platform web modules or the plugin assets directory. Forward the legacy module path to the shared platform Mermaid implementation and vendor runtime."
     },
     {
       "source": "web/vendor/mermaid-flow/geometry.mjs",
@@ -2223,9 +2224,9 @@
       "sourceCommit": "c7ec2450f15b16b5cd1e55caf69211d8aae4728a",
       "sourceWorktreeModified": false,
       "sourceSha256": "a84f689f0a7285b6d70d7d491114c9e881d2d2216dc406c611b753d66b4f00ae",
-      "sha256": "a84f689f0a7285b6d70d7d491114c9e881d2d2216dc406c611b753d66b4f00ae",
+      "sha256": "c7b33d29c0eacde3b6991586559b988c8af9020fd5f96c643b0a28f0d4f99b41",
       "adjustedImports": false,
-      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API."
+      "adaptation": "Reused by the PlatPlus appearance service and pane, with the existing file asset API. Use shared scoped search controls with composition, keyboard and teardown handling."
     },
     {
       "source": "3dworkbench/web/systemTools/themePreview.mjs",

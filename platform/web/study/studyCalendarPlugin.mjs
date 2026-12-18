@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { createUiIcon } from '/platform/web/icons.mjs';
 import { chooseWorkbenchAction } from '/platform/web/components/actionMenu.mjs?v=20261130-feedback1';
 import { createCalendar,calendarDay,calendarTime,localTime,snapMinute } from './studyCalendar.mjs?v=20261204-date83';
@@ -54,6 +55,22 @@ export function taskTimeEvents(items){
       readOnly:!['needs_action','in_progress'].includes(item.status)||Boolean(item.rrule||item.recurring)}];
   });
 }
+// The calendar preloads days on both sides for scrolling. Suggestions should
+// only cover dates actually shown, including timed blocks carried into today.
+export function currentCalendarItems(items, anchor, view) {
+  const days = calendarRange(anchor, view);
+  const first = view === 'month' ? days[0] : anchor;
+  const last = view === 'month' ? days.at(-1) : addDays(first, days.length - 1);
+  return items.filter(item => {
+    const day = item.start_at?.slice(0,10);
+    if (!day || day > last) return false;
+    if (day >= first) return true;
+    if (view === 'month' || item.all_day || !item.duration_min || !item.start_at.includes('T')) return false;
+    const end = localTime(item.start_at);
+    end.setMinutes(end.getMinutes() + item.duration_min);
+    return end > localTime(first);
+  });
+}
 export function calendarPlacement(item,position){
   if(!['needs_action','in_progress'].includes(item.status)||item.rrule||item.recurring)throw new Error('已结束或重复任务请通过编辑器安排');
   if(position.allDay){
@@ -83,8 +100,8 @@ export async function renderCalendarPanel(panel,{api,postApi,instanceId='default
       ? saved.anchor : view==='week'?calendarRange(selectedDay,'week')[0]:selectedDay;
   } catch {}
   let calendar=null,editor=null,menu=null,categories=[],position=null,scrollTop=480;
-  let disposed=false,busy=false,token=0,draft=null,refreshQueued=false,monthTimer,monthObserver,searchToken=0;
-  let focusedTask=null;
+  let disposed=false,busy=false,token=0,draft=null,refreshQueued=false,monthTimer,monthObserver;
+  let focusedTask=null, visibleEvents=[];
   const timeUndo=[];
   let focusNow=selectedDay===calendarDay(now());
   panel.classList.add('study-calendar-panel');panel.dataset.helpPage='calendar';
@@ -112,44 +129,44 @@ export async function renderCalendarPanel(panel,{api,postApi,instanceId='default
   searchToggle.setAttribute('aria-expanded','false');searchToggle.append(createUiIcon(doc,'search'));
   tools.append(dateControl,today,tasks,searchToggle);toolbar.append(title,tools);
   const searchBox=make('section',null,'study-calendar-search');searchBox.hidden=true;
-  const searchForm=make('form'),searchInput=make('input'),searchResults=make('div',null,'study-calendar-search-results');
+  const searchForm=make('form'),searchInput=make('input');
   searchInput.type='search';searchInput.maxLength=200;searchInput.placeholder='搜索日程';
   searchInput.setAttribute('aria-label','搜索日程名称');
   const searchSubmit=button(null,()=>{});searchSubmit.type='submit';searchSubmit.setAttribute('aria-label','查找日程');
   searchSubmit.append(createUiIcon(doc,'search'));searchForm.append(searchInput,searchSubmit);
-  searchResults.setAttribute('aria-live','polite');searchBox.append(searchForm,searchResults);
+  searchBox.append(searchForm);
   const draftBox=make('div',null,'study-calendar-draft'),content=make('section',null,'study-calendar-content'),status=make('p',null,'study-calendar-feedback');status.setAttribute('role','status');
   panel.replaceChildren(toolbar,searchBox,draftBox,content,status,picker);
   const feedback=createStatusFeedback(status);
   feedback.show('');
   const message=(text,error=false,transient=false)=>feedback.show(text,{error,transient});
   function toggleSearch(open){
-    searchToken++;searchBox.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));
+    searchBox.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));
     searchToggle.replaceChildren(createUiIcon(doc,open?'close':'search'));
-    if(open)searchInput.focus();else searchResults.replaceChildren();
+    if(open)searchInput.focus();else eventSearch.close();
   }
-  searchInput.addEventListener('keydown',event=>{if(event.key==='Escape'){toggleSearch(false);searchToggle.focus();}});
-  searchForm.addEventListener('submit',async event=>{
-    event.preventDefault();const query=searchInput.value.trim(),revision=++searchToken;
-    searchResults.replaceChildren();if(!query)return;
-    searchResults.append(make('p','正在查找…'));
-    try{
-      const result=await api(TASKS_PATH+'?'+new URLSearchParams({search:query,include_closed:'1',limit:'100'}));
-      if(disposed||revision!==searchToken)return;
-      searchResults.replaceChildren();
-      for(const item of result.items){
-        const row=button(null,()=>{
-          const day=item.start_at?.slice(0,10);if(!day)return;
-          focusedTask=item.id;focusNow=false;
-          if(item.start_at.includes('T')){const at=localTime(item.start_at);scrollTop=Math.max(0,at.getHours()*60+at.getMinutes()-90);}
-          toggleSearch(false);void navigate(day);
-        });
-        row.append(make('strong',item.title),make('small',item.start_at?.replace('T',' ')||'未安排'));
-        row.disabled=!item.start_at;searchResults.append(row);
-      }
-      if(!result.items.length)searchResults.append(make('p','没有匹配的日程'));
-      if(result.total>result.items.length)searchResults.append(make('p','匹配日程较多，请补充关键词'));
-    }catch(error){if(!disposed&&revision===searchToken)searchResults.replaceChildren(make('p',error.message));}
+  const eventSearch = bindSearchBox({
+    input: searchInput, debounceMs: 160, empty: '没有匹配的日程', limit: 100,
+    onEscape() { toggleSearch(false); searchToggle.focus(); },
+    async getOptions(query) {
+      const items = query
+        ? (await api(TASKS_PATH + '?' + new URLSearchParams({search:query,include_closed:'1',limit:'100'}))).items
+        : currentCalendarItems(visibleEvents, anchor, view);
+      return items.map(item => ({id:item.id, label:item.title, disabled:!item.start_at, event:item,
+        description:item.start_at?.replace('T',' ') || '未安排'}));
+    },
+    onSelect({event:item}) {
+      const day = item.start_at.slice(0,10);
+      focusedTask=item.id; focusNow=false;
+      if (item.start_at.includes('T')) { const at=localTime(item.start_at); scrollTop=Math.max(0,at.getHours()*60+at.getMinutes()-90); }
+      toggleSearch(false);
+      void navigate(day);
+    },
+  });
+  searchForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    if (doc.activeElement === searchInput) eventSearch.open();
+    else searchInput.focus();
   });
   const saveState=()=>{
     date.value=selectedDay;
@@ -321,14 +338,14 @@ export async function renderCalendarPanel(panel,{api,postApi,instanceId='default
           return {month,days,items:result.calendar_items||result.items,categories:result.categories};
         }));
         if(disposed||revision!==token)return;
-        categories=months[1].categories||[];
+        categories=months[1].categories||[];visibleEvents=months[1].items;
         clearContent();paintMonths(months);
       } else {
         const visibleDays=calendarRange(anchor,view).length;
         const days=Array.from({length:visibleDays+2*bufferDays},(_,index)=>addDays(anchor,index-bufferDays));
         const result=await fetchDays(days);
         if(disposed||revision!==token)return;
-        categories=result.categories||[];
+        categories=result.categories||[];visibleEvents=result.calendar_items||result.items;
         clearContent();paintTimeline(days,visibleDays,result.calendar_items||result.items);
       }
     }catch(error){if(!disposed&&revision===token)message(error.message,true);}
@@ -377,7 +394,7 @@ export async function renderCalendarPanel(panel,{api,postApi,instanceId='default
     await load();message('已保存计划',false,true);
   });
   panel.refresh=()=>load();panel.refreshContext=()=>{};panel.updatePresentation=()=>{};
-  panel.dispose=()=>{disposed=true;token++;searchToken++;feedback.dispose();editor?.close();menu?.abort();clearContent();unregister?.();releaseSlot?.();releaseSchedule?.();doc.removeEventListener('keydown',undoTime);doc.removeEventListener(TASK_CHANGED,onChange);doc.removeEventListener('study:schedule-changed',onChange);};
+  panel.dispose=()=>{disposed=true;token++;eventSearch.dispose();feedback.dispose();editor?.close();menu?.abort();clearContent();unregister?.();releaseSlot?.();releaseSchedule?.();doc.removeEventListener('keydown',undoTime);doc.removeEventListener(TASK_CHANGED,onChange);doc.removeEventListener('study:schedule-changed',onChange);};
   saveState();
   await load();
 }

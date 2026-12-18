@@ -274,7 +274,7 @@ function paint() {
   renderer.render(root);
   const active = new Set(walkLeaves(root).map(leaf=>leaf.instanceId));
   for (const key of states.keys()) if (!active.has(key)) states.delete(key);
-  message(`已载入 ${walkLeaves(root).filter(leaf=>leaf.pluginId).length} 个插件实例`);
+  message("");
 }
 
 function save() {
@@ -763,6 +763,12 @@ async function start() {
     }, true);
     preferred = walkLeaves(initialLayout).find(leaf => leaf.pluginId)?.pluginId ??
       (catalog.has('study.tasks') ? 'study.tasks' : catalog.keys().next().value);
+    if (health.profile?.id === 'component-lab-sandbox') {
+      const notice = document.createElement('strong');
+      notice.textContent = '临时工作区';
+      notice.style.color = 'var(--warning)';
+      document.querySelector('#page-tools').after(notice);
+    }
     if (health.profile?.title) document.title = `PlatPlus · ${health.profile.title}`;
   }
   try {

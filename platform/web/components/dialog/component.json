@@ -1,0 +1,48 @@
+{
+  "id": "wb.dialog",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "确认对话框"
+  },
+  "description": {
+    "zh-CN": "在有影响的操作前说明范围和后果。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/dialogs.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "dialog",
+  "designable": true,
+  "events": [
+    "confirm"
+  ],
+  "properties": {
+    "title": {
+      "title": "标题",
+      "type": "string",
+      "default": "删除示例"
+    },
+    "message": {
+      "title": "说明",
+      "type": "string",
+      "default": "仅演示确认流程，不会修改数据。"
+    },
+    "danger": {
+      "title": "危险操作",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "slots": {},
+  "services": []
+}

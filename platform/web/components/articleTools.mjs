@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { openWorkbenchPanel } from './actionMenu.mjs';
 import { createUiIcon } from '../icons.mjs';
 
@@ -68,9 +69,12 @@ export function createArticleSearch({document,anchor,body,target,signal}) {
     for(const [label,icon,handler]of [['上一处','collapse',()=>move(-1)],['下一处','next',()=>move(1)],['关闭搜索','close',close]]){
       const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',label);button.title=label;button.append(createUiIcon(document,icon));button.addEventListener('click',handler);controls.append(button);
     }
-    input.addEventListener('input',()=>{query=input.value;refresh();});input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();move(event.shiftKey?-1:1);}});
+    const articleSearch = bindSearchBox({
+      input, onInput(value) { query=value; refresh(); },
+      onSubmit(value, event) { move(event.shiftKey ? -1 : 1); },
+    });
     active.element.append(input,count,controls);active.position();anchor.setAttribute('aria-expanded','true');refresh();input.focus({preventScroll:true});
-    active.closed.then(()=>{if(panel===active){panel=null;clear();anchor.setAttribute('aria-expanded','false');}});
+    active.closed.then(()=>{articleSearch.dispose();if(panel===active){panel=null;clear();anchor.setAttribute('aria-expanded','false');}});
   };
   anchor.addEventListener('click',toggle);signal?.addEventListener('abort',clear,{once:true});
   return{refresh:()=>{if(panel)refresh();},close,dispose(){close();clear();anchor.removeEventListener('click',toggle);signal?.removeEventListener('abort',clear);}};

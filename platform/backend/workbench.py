@@ -22,6 +22,7 @@ import metric_queries
 import modules
 import plugin_access
 import provenance
+import reference_summary
 import schema_ledger
 import user_triggers
 from access_guard import AccessDenied, AuditedConnection, guarded, platform_table
@@ -56,12 +57,16 @@ TOOL_SERVICES = {
     "official.system-theme": {"theme.manage"},
     "official.bug-feedback": {"feedback.submit"},
     "official.plugin-manager": {"plugins.manage"},
+    "official.component-lab": {"components.design", "components.preview"},
     "official.sqlite-triggers": {"triggers.read", "triggers.preview", "triggers.create", "triggers.delete"},
     "official.mermaid-designer": {"files.initialize", "mermaid.documents.read", "mermaid.documents.write"},
     "official.universal-visualizer": {"files.initialize", "files.read", "files.upload"},
 }
 PROTECTED_PLUGINS = frozenset({"system.help", "official.plugin-manager"})
 TOOL_ROUTES = {
+    "/api/component-lab/designs": "components.design",
+    "/api/component-lab/workspace": "components.preview",
+    "/api/component-lab/close": "components.preview",
     "/api/triggers": "triggers.read", "/api/triggers/preview": "triggers.preview",
     "/api/triggers/create": "triggers.create", "/api/triggers/delete": "triggers.delete",
     "/api/v2/feedback": "feedback.submit", "/api/v2/plugins": "plugins.manage",
@@ -359,6 +364,10 @@ class Workbench:
                 raise AccessDenied(f"{plugin_id} 未声明宿主服务 {capability}")
 
     def guard_tool_route(self, path, *, write=False):
+        from component_lab import SETTING
+        # Reserved even for clients without pane headers. Designs use their own version check.
+        if path == FILE_PREFIX + "settings/" + SETTING:
+            raise AccessDenied("请通过公共组件实验室读取或保存设计")
         caller = leases.HOLDER.get()
         if not caller or caller["kind"] != "pane":
             return
@@ -451,6 +460,9 @@ class Workbench:
     # ------------------------------------------------------------------ reads
     def read(self, path, params):
         self.guard_tool_route(path)
+        if path == "/api/component-lab/designs":
+            from component_lab import designs
+            return designs(self)
         if path == "/api/repository-bundles/export":
             scope = self.bundle_scope(params.get("scope"))
             root_id = params.get("node")
@@ -670,6 +682,9 @@ class Workbench:
         if not isinstance(payload, dict):
             raise ValueError("预期 JSON 对象")
         self.guard_tool_route(path, write=True)
+        if path == "/api/component-lab/designs":
+            from component_lab import designs
+            return designs(self, payload)
         if path in ("/api/repository-bundles/preview", "/api/repository-bundles/import"):
             scope = self.bundle_scope(payload.get("scope"))
             apply_configuration = payload.get("applyConfiguration", False)
@@ -803,6 +818,8 @@ class Workbench:
         if path == "references/release":
             return host.release(payload.get("plugin"), payload.get("table"), payload.get("attachable"),
                                 payload.get("owner"), payload.get("source"))
+        if path == "references/summary":
+            return reference_summary.batch(host, payload, leases.HOLDER.get())
         if path == "referenced-by":
             return {"references": host.referenced_by(payload.get("plugin"), payload.get("table"), payload.get("key"))}
         return None
@@ -1000,13 +1017,25 @@ class Workbench:
         # A row shown through a reference changes the owner's view as well (redesign 2.5).
         concrete = {(plugin_id, table): name for plugin_id, table, name in con.execute(
             "SELECT plugin_id,table_name,concrete FROM platplus_table_binding WHERE state='active'")}
-        for name, owner, attachable in con.execute("SELECT name,owner_plugin,attachable FROM platplus_reference").fetchall():
+        # Include the declared sources when the *last* relation was just removed.
+        # Looking only at the remaining rows would leave stale badges on the source.
+        declarations = None
+        for name, owner, abstract, attachable in con.execute(
+                "SELECT name,owner_plugin,owner_table,attachable FROM platplus_reference").fetchall():
             if not self._exists(con, name):
                 continue
-            sources = {concrete.get(pair) for pair in con.execute(
+            pairs = {tuple(pair) for pair in con.execute(
                 f"SELECT DISTINCT source_plugin,source_table FROM {identifier(name)}").fetchall()}
+            sources = {concrete.get(pair) for pair in pairs}
             for table in sorted(({name} | sources) & changed):
                 found.append({"plugin": owner, "instance": None, "table": table, "via": f"reference:{attachable}"})
+            if name in changed:
+                if declarations is None:
+                    declarations = self.host._references(con)
+                pairs.update(declarations.get((owner, abstract, attachable), {}).get("sources", {}))
+            for table in sorted({name, concrete.get((owner, abstract))} & changed):
+                for source in sorted({plugin for plugin, source_table in pairs if (plugin, source_table) in concrete}):
+                    found.append({"plugin": source, "instance": None, "table": table, "via": f"referenced-by:{attachable}"})
         for item in modules.entries(con):
             for table in sorted({table for table, _ in item["reads"] | item["writes"]} & changed):
                 found.append({"plugin": item["plugin"], "instance": None, "table": table,

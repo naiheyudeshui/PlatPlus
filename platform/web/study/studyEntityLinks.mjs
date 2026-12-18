@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 // Entity references, derived insights and their visual mapping (platypus plan,
 // phase one). The data layer only supplies semantic levels; this module maps
 // them to CSS classes whose colours live in styles.css theme tokens.
@@ -333,7 +334,19 @@ export function openEntityLinkDialog({ document, api, postApi, sourceRef, title 
     } catch (error) { if (!closed) setStatus(`保存失败：${error.message}`, "error"); }
     finally { busy = false; }
   };
+  const linkSearch = bindSearchBox({
+    input, debounceMs: 180, fill: true, empty: "请输入关键词或粘贴引用",
+    async getOptions(query) {
+      return (await searchLinkCandidates(api, query)).map(candidate => ({
+        id: candidate.ref, label: candidate.direct ? candidate.ref : candidate.title,
+        description: candidate.ref, candidate,
+      }));
+    },
+    // Picking an entry is a preview. The user still needs to click 关联 to save it.
+    onSelect(item) { candidates = [item.candidate]; paintCandidates(); setStatus(""); },
+  });
   form.addEventListener("submit", async (event) => {
+    linkSearch.close();
     event.preventDefault();
     if (busy) return;
     const keyword = input.value.trim();
@@ -351,6 +364,7 @@ export function openEntityLinkDialog({ document, api, postApi, sourceRef, title 
   const close = () => {
     if (closed) return;
     closed = true;
+    linkSearch.dispose();
     dialog.remove();
     try { onClose(); } catch { /* ignore */ }
   };

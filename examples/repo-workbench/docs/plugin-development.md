@@ -1,6 +1,6 @@
 # 插件开发帮助规范
 
-[插件图标与主题配色](/help?document=platform%3Aplatplus&page=plugin-icons)
+[公共组件使用手册](/help?document=platform%3Aplatplus&page=components) · [插件图标与主题配色](/help?document=platform%3Aplatplus&page=plugin-icons)
 
 把 Markdown 放进插件自己的 `docs/help.md`，第一行写手册标题。宿主会将其加入当前工作区的手册目录。需要拆成多个页面或提供多个语言版本时，用 `docs/manual.json` 登记入口和子页。每页用稳定的 `pageId` 标识。
 

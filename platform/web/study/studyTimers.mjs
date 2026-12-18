@@ -1,3 +1,4 @@
+import { createChoiceDropdown } from '/platform/web/components/dropdown/index.mjs';
 import { attachInlineCellEditor } from "/platform/web/inlineCellEditor.mjs";
 import { createPluginIcon, createUiIcon } from "/platform/web/icons.mjs";
 import { TIME_CHANGED_EVENT, entityRefLabel, isStaleRef, parseEntityRef, requestEntityLocate, resolveEntityLabels } from "./studyEntityLinks.mjs?v=20261127-rel3";
@@ -10,106 +11,6 @@ function make(tag, text, className) {
   if (className) element.className = className;
   if (tag === "button") element.type = "button";
   return element;
-}
-
-// A small, accessible picker used where the native select popup is difficult
-// to style consistently across desktop browsers and mobile WebViews.
-function makeChoiceDropdown({ label, className = "" } = {}) {
-  const root = make("div", null, `study-time-choice ${className}`.trim());
-  const trigger = make("button", "", "study-time-choice-trigger");
-  trigger.setAttribute("type", "button");
-  trigger.setAttribute("aria-label", label || "选择");
-  trigger.setAttribute("aria-haspopup", "listbox");
-  trigger.setAttribute("aria-expanded", "false");
-  const menu = make("div", null, "study-time-choice-menu");
-  menu.hidden = true;
-  menu.setAttribute("role", "listbox");
-  root.append(trigger, menu);
-  let options = [];
-  let selected = "";
-  let disabled = false;
-  const close = () => {
-    menu.hidden = true;
-    root.append(menu);
-    trigger.setAttribute("aria-expanded", "false");
-  };
-  const open = () => {
-    if (disabled) return;
-    // A body-level overlay escapes BSP pane clipping. Only the overlay uses
-    // viewport bounds; the timer's presentation remains pane-selected.
-    const view = root.ownerDocument.defaultView;
-    const scale = Number(trigger.currentCSSZoom || root.ownerDocument.documentElement.style.zoom) || 1;
-    const rect = trigger.getBoundingClientRect();
-    const bounds = { top: rect.top / scale, bottom: rect.bottom / scale,
-      left: rect.left / scale, width: rect.width / scale };
-    const viewportHeight = (view.visualViewport?.height || view.innerHeight) / scale;
-    const viewportWidth = (view.visualViewport?.width || view.innerWidth) / scale;
-    const below = viewportHeight - bounds.bottom - 10;
-    const above = bounds.top - 10;
-    const upwards = below < 140 && above > below;
-    Object.assign(menu.style, {
-      position: "fixed", margin: "0", top: upwards ? "auto" : `${bounds.bottom + 5}px`,
-      bottom: upwards ? `${viewportHeight - bounds.top + 5}px` : "auto",
-      left: `${Math.max(5, Math.min(bounds.left, viewportWidth - bounds.width - 5))}px`,
-      width: `${Math.min(bounds.width, viewportWidth - 10)}px`,
-      maxHeight: `${Math.max(36, Math.min(320, upwards ? above : below))}px`,
-      overflowY: "auto",
-    });
-    root.ownerDocument.body.append(menu);
-    menu.hidden = false;
-    trigger.setAttribute("aria-expanded", "true");
-  };
-  const render = () => {
-    const current = options.find((item) => item.value === selected) || options[0] || { value: "", label: "" };
-    if (!options.some((item) => item.value === selected)) selected = current.value;
-    trigger.textContent = current.label;
-    menu.replaceChildren();
-    for (const item of options) {
-      const option = make("button", item.label, "study-time-choice-option");
-      option.setAttribute("type", "button");
-      option.setAttribute("role", "option");
-      option.setAttribute("aria-selected", String(item.value === selected));
-      option.classList.toggle("active", item.value === selected);
-      option.addEventListener("click", () => {
-        selected = item.value;
-        render();
-        close();
-        root.dispatchEvent(new root.ownerDocument.defaultView.Event("change", { bubbles: true }));
-      });
-      menu.append(option);
-    }
-  };
-  trigger.addEventListener("click", () => {
-    if (disabled) return;
-    if (menu.hidden) open(); else close();
-  });
-  trigger.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") close();
-    if (event.key === "ArrowDown") {
-      event.preventDefault(); open();
-      menu.querySelector('[aria-selected="true"]')?.focus();
-    }
-  });
-  menu.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") { event.preventDefault(); close(); trigger.focus(); }
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      const items = [...menu.querySelectorAll('[role="option"]')];
-      const index = items.indexOf(document.activeElement);
-      items[(index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
-    }
-  });
-  root._outsideHandler = (event) => { if (!root.contains(event.target) && !menu.contains(event.target)) close(); };
-  document.addEventListener("click", root._outsideHandler);
-  window.addEventListener("resize", close);
-  const onScroll = (event) => { if (!menu.contains(event.target)) close(); };
-  document.addEventListener("scroll", onScroll, true);
-  root.setOptions = (next) => { options = Array.isArray(next) ? next : []; render(); };
-  root.setDisabled = (next) => { disabled = Boolean(next); trigger.disabled = disabled; root.classList.toggle("is-disabled", disabled); if (disabled) close(); };
-  root.dispose = () => { close(); menu.remove(); document.removeEventListener("click", root._outsideHandler); document.removeEventListener("scroll", onScroll, true); window.removeEventListener("resize", close); };
-  Object.defineProperty(root, "value", { get: () => selected, set: (next) => { selected = next == null ? "" : String(next); render(); } });
-  root.setOptions([]);
-  return root;
 }
 
 function secondsLabel(value) {
@@ -359,7 +260,9 @@ export async function renderTimerPanel(panel, { api, postApi, kind, mode = "comp
     ? {src: assets + "icon.svg", mode: "layered", accentSrc: assets + "icon-accent.svg", tintAccent: true}
     : {src: assets + "icon.svg", mode: "template", accentSrc: null}));
   const task = make("input"); task.maxLength = 500; task.placeholder = "所做事宜"; task.className = "study-time-field"; task.setAttribute("aria-label", "所做事宜");
-  const project = makeChoiceDropdown({ label: "计时类别", className: "study-time-project-picker" });
+  const project = createChoiceDropdown({ document: panel.ownerDocument, label: "计时类别",
+    className: "study-time-choice study-time-project-picker", triggerClass: "study-time-choice-trigger",
+    menuClass: "study-time-choice-menu", optionClass: "study-time-choice-option" });
   const clock = make("input"); clock.type = "text"; clock.inputMode = "numeric"; clock.value = pomodoro ? "25" : "00:00"; clock.className = "study-time-clock"; clock.setAttribute("aria-label", pomodoro ? "番茄钟分钟数" : "计时时间");
   const state = make("span", "准备开始", "study-time-state");
   const progress = make("i"); const progressTrack = make("span", null, "study-time-progress"); progressTrack.append(progress);
@@ -372,7 +275,7 @@ export async function renderTimerPanel(panel, { api, postApi, kind, mode = "comp
   const message = make("span", null, "study-time-message");
   const subjects = make("div", null, "study-time-subjects"); subjects.hidden = true;
   subjects.setAttribute("aria-label", "当前计时关联对象");
-  controller.append(icon, task, project, clock, state, progressTrack, actions, message, subjects);
+  controller.append(icon, task, project.element, clock, state, progressTrack, actions, message, subjects);
   const dashboard = make("section", null, "study-time-dashboard");
   panel.replaceChildren(controller, ...(detailed ? [dashboard] : []));
   let payload = null; let interval = null; let syncing = false; let dictionaryEditor = null; let snapshotTick = 0; let chartMode = "days"; let durationEdited = false; let preparedTask = null;
@@ -382,11 +285,11 @@ export async function renderTimerPanel(panel, { api, postApi, kind, mode = "comp
   const acceptPayload = (next) => { payload = next; snapshotTick = monotonicNow(); if (pomodoro && !next?.current && !durationEdited) clock.value = String(Math.round(Number(next?.preferences?.planned_seconds || 1500) / 60)); };
   const idleMinutes = () => Math.max(1, Math.min(720, Number.parseInt(clock.value, 10) || Math.round(Number(payload?.preferences?.planned_seconds || 1500) / 60)));
   const renderProjects = () => {
-    const selected = payload?.current?.project_id || ((payload?.projects||[]).some(item=>item.status==='active'&&item.id===project.value)?project.value:'');
+    const selected = payload?.current?.project_id || ((payload?.projects||[]).some(item=>item.status==='active'&&item.id===project.getValue())?project.getValue():'');
     const options = [{ label: "未分类", value: "" }];
     for (const item of payload?.projects || []) if (item.status === "active" || item.id === selected) options.push({ label: item.name, value: item.id });
     project.setOptions(options);
-    project.value = selected || "";
+    project.setValue(selected || "");
   };
   function editCategory(entry) {
     const write=async (action,values)=>{
@@ -548,7 +451,7 @@ export async function renderTimerPanel(panel, { api, postApi, kind, mode = "comp
   const act = async (action,completionReason='manual') => {
     if (syncing) return; syncing = true; message.textContent = "";
     try {
-      const body={ action, kind, task_text: task.value, project_id: project.value || null, planned_seconds: pomodoro ? idleMinutes() * 60 : null,
+      const body={ action, kind, task_text: task.value, project_id: project.getValue() || null, planned_seconds: pomodoro ? idleMinutes() * 60 : null,
         ...(interactions?{requestId:crypto.randomUUID()}:{}) };
       if(action!=='start'&&payload?.current?.id)body.expected_session_id=payload.current.id;
       if(action==='complete')body.completion_reason=completionReason;
@@ -599,7 +502,7 @@ export async function renderTimerPanel(panel, { api, postApi, kind, mode = "comp
     const latest=resolved?item:(await api(`${TASKS_PATH}?id=${encodeURIComponent(item.id||item.item_id)}&include_closed=1`)).items[0];
     if(!latest||!['needs_action','in_progress'].includes(latest.status))throw new Error('任务不存在、已完成或已取消');
     preparedTask=latest;durationEdited=true;task.value=latest.title;clock.value=String(latest.duration_min||25);
-    if(payload.projects?.some(p=>p.id===latest.category_id))project.value=latest.category_id;else project.value='';
+    if(payload.projects?.some(p=>p.id===latest.category_id))project.setValue(latest.category_id);else project.setValue('');
     paint();message.textContent=Number(clock.value)>720?'任务预估超出单次720分钟，请调整本次时长后开始':'已准备任务，请点击开始；尚未记录执行时间';
   };
   const unregisterTransfer=transferBus?.register(`study.pomodoro::${instanceId}`,{accepts:[{type:'workbench.row/ref'}]}, {'workbench.row/ref':async payload=>{

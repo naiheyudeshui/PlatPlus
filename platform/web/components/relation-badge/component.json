@@ -1,0 +1,54 @@
+{
+  "id": "wb.relation-badge",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "关联标签"
+  },
+  "description": {
+    "zh-CN": "用可读的名称、数值和颜色显示记录关联。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/relation-badge/index.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "relation-badge",
+  "designable": true,
+  "events": [
+    "inspect"
+  ],
+  "properties": {
+    "label": {
+      "title": "类别",
+      "type": "string",
+      "default": "任务"
+    },
+    "count": {
+      "title": "数量",
+      "type": "number",
+      "default": 3
+    },
+    "tone": {
+      "title": "颜色含义",
+      "type": "string",
+      "default": "accent",
+      "enum": [
+        "accent",
+        "success",
+        "danger",
+        "warning"
+      ]
+    }
+  },
+  "slots": {},
+  "services": []
+}

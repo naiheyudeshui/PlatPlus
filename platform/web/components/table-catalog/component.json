@@ -1,0 +1,35 @@
+{
+  "id": "wb.table-catalog",
+  "version": "1.0.0",
+  "kind": "visualization",
+  "name": {
+    "zh-CN": "表导航",
+    "en": "Table navigator"
+  },
+  "description": {
+    "zh-CN": "在示例表和视图间切换，分组搜索，拖动条目到常用区。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/tableSurface.mjs",
+  "style": "platform/web/components/tableWorkflows.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "table-catalog",
+  "designable": false,
+  "events": [
+    "select"
+  ],
+  "properties": {},
+  "slots": {},
+  "services": [
+    "schema.list（由表目录插件调用）"
+  ]
+}

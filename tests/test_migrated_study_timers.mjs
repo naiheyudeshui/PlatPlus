@@ -11,6 +11,14 @@ const entityLinksSource = await readFile(new URL("../platform/web/study/studyEnt
 const taskContractsSource = await readFile(new URL('../platform/web/study/studyTaskContracts.mjs',import.meta.url),'utf8');
 const facetsSource = await readFile(new URL('../platform/web/study/studyTaskFacets.mjs',import.meta.url),'utf8');
 
+const controls = {};
+for (const [specifier, path] of Object.entries({
+  '/platform/web/components/dropdown/index.mjs': 'components/dropdown/index.mjs',
+  '/platform/web/components/search-box/index.mjs': 'components/search-box/index.mjs',
+  '../choicePopup.mjs': 'components/choicePopup.mjs',
+  '../viewportGeometry.mjs': 'viewportGeometry.mjs',
+})) controls[specifier] = await readFile(new URL('../platform/web/' + path, import.meta.url), 'utf8');
+
 async function setup() {
   const dom = new JSDOM("<main id='panel'></main>", { url: "http://localhost" });
   let intervalCallback = null;
@@ -21,7 +29,7 @@ async function setup() {
   const module = new vm.SourceTextModule(source, { context });
   let taskContracts;
   await module.link(async (specifier) => {
-    const sources = { "/platform/web/inlineCellEditor.mjs": inlineEditorSource, "/platform/web/icons.mjs": iconsSource, "./studyEntityLinks.mjs": entityLinksSource, './studyTaskContracts.mjs': taskContractsSource, './studyTaskFacets.mjs':facetsSource };
+    const sources = { ...controls, "/platform/web/inlineCellEditor.mjs": inlineEditorSource, "/platform/web/icons.mjs": iconsSource, "./studyEntityLinks.mjs": entityLinksSource, './studyTaskContracts.mjs': taskContractsSource, './studyTaskFacets.mjs':facetsSource };
     const key = specifier.replace(/\?v=[\w.-]+$/, "");
     assert.ok(sources[key], `Unknown UI dependency: ${specifier}`);
     const dependency=new vm.SourceTextModule(sources[key], { context });

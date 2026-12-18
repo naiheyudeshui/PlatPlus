@@ -36,6 +36,12 @@ def _present(row, now):
     return {**row, "elapsed_seconds": elapsed(row, now)}
 
 
+def reference_summary(row, now):
+    """Only the attached total or individual segment contributes elapsed time."""
+    title = f"秒表 · 第 {row['seq']} 段" if row["seq"] else "秒表 · 总计时"
+    return {"title": title, "status": row["status"], "seconds": elapsed(row, now)}
+
+
 def _segments(ctx, root_id):
     return ctx.table("spans").rows("{parent_id}=?", (root_id,), order="{seq}")
 

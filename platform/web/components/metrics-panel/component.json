@@ -1,0 +1,42 @@
+{
+  "id": "wb.metrics-panel",
+  "version": "1.0.0",
+  "kind": "visualization",
+  "name": {
+    "zh-CN": "指标栏"
+  },
+  "description": {
+    "zh-CN": "用设置按钮改名、隐藏或增加示例指标。预览只接受 SELECT 加数字。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/metricsPanel.mjs",
+  "style": "platform/web/components/components.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "adapter",
+  "demo": "metrics-panel",
+  "designable": false,
+  "events": [
+    "preview",
+    "save",
+    "remove"
+  ],
+  "services": [
+    "metrics.read",
+    "metrics.definitions",
+    "metrics.dashboard",
+    "metrics.preview",
+    "metrics.saveDefinition",
+    "metrics.deleteDefinition",
+    "metrics.saveDashboard"
+  ],
+  "properties": {},
+  "slots": {}
+}

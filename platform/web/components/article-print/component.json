@@ -1,0 +1,38 @@
+{
+  "id": "wb.article-print",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "文章打印预览"
+  },
+  "description": {
+    "zh-CN": "将正文排版成独立打印页面，自动移除按钮和查找标记。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/articlePrint.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "article-print",
+  "designable": false,
+  "events": [
+    "preview"
+  ],
+  "properties": {
+    "text": {
+      "title": "段落文字",
+      "type": "string",
+      "default": "选择要验收的范围，记录实际结果。"
+    }
+  },
+  "slots": {},
+  "services": []
+}

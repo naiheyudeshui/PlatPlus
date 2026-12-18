@@ -31,6 +31,16 @@ class RequirementsLocalEditsTests(unittest.TestCase):
         return self.call("requirement.create", request=identifier, req_id=identifier, tree_id=self.tree,
                          title=identifier, content_md=content, **args)["node"]
 
+    def test_listing_preserves_each_branch_and_orders_siblings(self):
+        self.create(6)
+        root = self.create(4)
+        self.create(3, root["req_id"])
+        first = self.create(2, root["req_id"])
+        self.create(1, first["req_id"])
+        rows = self.call("requirement.list", tree_id=self.tree)["nodes"]
+        self.assertEqual([row["req_id"] for row in rows],
+                         [f"REQ-TEST-{number:03d}" for number in (4, 2, 1, 3, 6)])
+
     def test_move_keeps_children_and_updates_yaml_and_revision(self):
         first, next_parent = self.create(1), self.create(2)
         item = self.create(3, first["req_id"],

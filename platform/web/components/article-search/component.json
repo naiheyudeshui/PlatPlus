@@ -1,0 +1,38 @@
+{
+  "id": "wb.article-search",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "正文查找"
+  },
+  "description": {
+    "zh-CN": "在当前文章中高亮关键词并在命中位置之间跳转。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/articleTools.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "article-search",
+  "designable": false,
+  "events": [
+    "open"
+  ],
+  "properties": {
+    "text": {
+      "title": "示例文字",
+      "type": "string",
+      "default": "第一节介绍组件，第二节讲组件如何配合。"
+    }
+  },
+  "slots": {},
+  "services": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "wb.mode-capsule",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "视图胶囊"
+  },
+  "description": {
+    "zh-CN": "在同一份内容的互斥视图之间切换。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/documentWorkspace.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "mode-capsule",
+  "designable": true,
+  "events": [
+    "change"
+  ],
+  "properties": {
+    "active": {
+      "title": "起始模式",
+      "type": "string",
+      "default": "graph",
+      "enum": [
+        "graph",
+        "outline"
+      ]
+    }
+  },
+  "slots": {},
+  "services": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "wb.tree-workspace",
+  "version": "1.0.0",
+  "kind": "visualization",
+  "name": {
+    "zh-CN": "树图与大纲"
+  },
+  "description": {
+    "zh-CN": "显示可折叠、缩放、查找的节点，适合需求树和思维导图。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/treeWorkspace.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "tree-workspace",
+  "designable": true,
+  "events": [
+    "open"
+  ],
+  "properties": {
+    "mode": {
+      "title": "起始视图",
+      "type": "string",
+      "default": "graph",
+      "enum": [
+        "graph",
+        "outline"
+      ]
+    }
+  },
+  "slots": {},
+  "services": [
+    "references/summary，可选"
+  ]
+}

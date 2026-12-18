@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {"test": "node --experimental-vm-modules --import ./tests/support/site.mjs --test tests/upstream/test_bsp_resize.mjs tests/layout.test.mjs tests/gesture-layer.test.mjs tests/shell-launcher.test.mjs tests/shell-dock.test.mjs tests/shell-legacy.test.mjs tests/pane-presentation.test.mjs tests/test_migrated_calendar.mjs tests/test_migrated_task_workspace.mjs tests/test_migrated_study_timers.mjs tests/test_plan_rules.mjs tests/pane-shims.test.mjs"},
+  "scripts": {"test": "node --experimental-vm-modules --import ./tests/support/site.mjs --test tests/upstream/test_bsp_resize.mjs tests/layout.test.mjs tests/gesture-layer.test.mjs tests/shell-launcher.test.mjs tests/shell-dock.test.mjs tests/shell-legacy.test.mjs tests/pane-presentation.test.mjs tests/test_migrated_calendar.mjs tests/test_migrated_task_workspace.mjs tests/test_migrated_study_timers.mjs tests/test_plan_rules.mjs tests/pane-shims.test.mjs tests/component-search.test.mjs tests/component-lab.test.mjs"},
   "devDependencies": {"jsdom": "26.1.0"}
 }

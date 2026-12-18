@@ -1,42 +1,27 @@
-.pp-requirements {
-  padding: 0.75rem;
-  color: var(--text);
-}
-
-.pp-requirements :is(form, .pp-requirements-actions) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 0.5rem;
-  margin-block: 0.5rem;
-}
-
-.pp-requirements :is(form, .pp-requirements-actions, .pp-requirements-tree, .pp-requirement-stage)[hidden] {
-  display: none;
-}
-
-.pp-requirements form > label {
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.pp-requirements form > label:has(textarea) { flex-basis: 100%; }
-.pp-requirements form textarea { min-width: 0; }
-.pp-requirements-tree { height: clamp(16rem, 42vh, 32rem); }
-.pp-requirements .pp-requirement-evidence { grid-column: 2; margin-block: 0.1rem; }
-.pp-requirements:has(.wb-tree-outline:not([hidden])) .pp-requirement-graph-evidence { display: none; }
-
-.pp-requirements .wb-tree-outline-title[data-requirement-status] {
-  background: linear-gradient(115deg, color-mix(in srgb, var(--requirement-tone) 21%, var(--panel)), var(--panel) 85%);
-  border-inline-start: 3px solid var(--requirement-tone);
-  color: var(--text);
-}
-
-.pp-requirements .wb-tree-outline-title[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
-.pp-requirement-gradient-start { stop-color: color-mix(in srgb, var(--requirement-tone) 24%, var(--panel-raised)); }
-.pp-requirement-gradient-end { stop-color: var(--panel-raised); }
-.pp-requirements .wb-tree-graph-node.is-selected .pp-requirement-gradient-start {
-  stop-color: color-mix(in srgb, var(--requirement-tone) 42%, var(--panel-raised));
-}
+/* Keep navigation visible. The article, library and graph each scroll inside their own pane. */
+.pp-requirements { height:100%; width:100%; color:var(--text); container-type:inline-size; }
+.pp-req-home { min-height:0; overflow:auto; padding-block:8px; }
+.pp-req-detail { flex:1; display:flex; flex-direction:column; gap:6px; overflow:hidden; }
+.pp-req-detail article { flex:1; min-height:0; overflow:auto; padding:clamp(14px,4cqw,32px) max(16px,calc((100% - 680px) / 2)); background:var(--panel);
+  border:1px solid var(--border); border-radius:var(--material-radius,16px); line-height:1.75; overflow-wrap:anywhere; }
+.pp-req-detail article > * { max-width:100%; box-sizing:border-box; }
+.pp-req-detail article .study-md { line-height:1.8; font-size:clamp(14px,2cqw,16px); }
+.pp-req-detail article .study-md :is(h1,h2) { margin-block:1.25em .5em; color:var(--text); font-size:1.14em; }
+.pp-req-detail article .study-md :is(h3,h4) { margin-block:1em .35em; font-size:1em; }
+.pp-req-detail article > h2 { font-size:clamp(19px,3.2cqw,26px); line-height:1.45; margin-block:10px 18px; }
+.pp-req-detail h3,.pp-req-detail h4 { margin-block:12px 4px; }
+.pp-req-detail h4 { color:var(--accent); font-size:13px; }
+.pp-req-detail pre { white-space:pre-wrap; overflow:auto; word-break:break-word; }
+.pp-req-detail form, .pp-req-detail form > label { display:grid; min-width:0; gap:6px; }
+.pp-req-detail form { gap:14px; margin-block:16px; }
+.pp-req-detail form label { color:var(--text-muted); font-size:13px; }
+.pp-req-detail form :is(textarea,input,select) { width:100%; min-width:0; color:var(--text); font-size:14px; box-sizing:border-box; }
+.pp-req-detail textarea { resize:vertical; line-height:1.6; }
+.pp-req-detail button.primary { justify-self:end; background:var(--accent); color:var(--accent-contrast); padding:9px 18px; }
+.pp-rounds > section { background:color-mix(in srgb,var(--accent) 5%,var(--panel)); border-radius:var(--control-radius,10px); margin-block:12px; padding:8px 16px; }
+.pp-rounds > section h3 { margin-top:4px; font-size:15px; }
+.pp-req-detail summary { cursor:pointer; color:var(--text-muted); font-size:13px; }
+.pp-req-detail details { margin-top:20px; border-top:1px solid var(--border); padding-top:12px; }
+.pp-requirements .pp-requirement-evidence { grid-column:2; font-size:13px; color:var(--text-muted); padding-inline-start:18px; margin-block:4px; }
+.pp-requirements .pp-req-detail .wb-tree-toolbar-scroll { justify-content:safe flex-end; }
+.pp-requirements .pp-req-detail [aria-label=删除需求] { color:var(--danger); }

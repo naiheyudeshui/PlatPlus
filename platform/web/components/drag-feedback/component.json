@@ -1,0 +1,39 @@
+{
+  "id": "wb.drag-feedback",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "拖动反馈"
+  },
+  "description": {
+    "zh-CN": "提供跟随指针移动的预览。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/dragFeedback.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "drag-feedback",
+  "designable": false,
+  "events": [
+    "start",
+    "end"
+  ],
+  "properties": {
+    "label": {
+      "title": "拖动内容",
+      "type": "string",
+      "default": "拖动这个按钮"
+    }
+  },
+  "slots": {},
+  "services": []
+}

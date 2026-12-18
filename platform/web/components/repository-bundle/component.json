@@ -1,0 +1,36 @@
+{
+  "id": "wb.repository-bundle",
+  "version": "1.0.0",
+  "kind": "interaction",
+  "name": {
+    "zh-CN": "资料合并预览"
+  },
+  "description": {
+    "zh-CN": "用两份同名需求体验先比较版本、再确认合并的过程。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/repositoryBundlePanel.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "repository-bundle",
+  "designable": false,
+  "events": [
+    "preview",
+    "import"
+  ],
+  "properties": {},
+  "slots": {},
+  "services": [
+    "repository-bundles/preview",
+    "repository-bundles/import"
+  ]
+}

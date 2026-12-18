@@ -1,0 +1,38 @@
+{
+  "id": "wb.mermaid-renderer",
+  "version": "1.0.0",
+  "kind": "visualization",
+  "name": {
+    "zh-CN": "Mermaid 图表"
+  },
+  "description": {
+    "zh-CN": "渲染流程图文本，供设计器和 Markdown 共用。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/mermaidRenderer.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "mermaid-renderer",
+  "designable": true,
+  "events": [
+    "error"
+  ],
+  "properties": {
+    "source": {
+      "title": "图表内容",
+      "type": "string",
+      "default": "graph LR; A[需求] --> B[实现]; B --> C[验证]"
+    }
+  },
+  "slots": {},
+  "services": []
+}

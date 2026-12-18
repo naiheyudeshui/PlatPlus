@@ -1,3 +1,4 @@
+import { bindSearchBox } from '/platform/web/components/search-box/index.mjs';
 import { createApplicationLauncherState, searchApplications } from "./applicationLauncherState.mjs?v=20261029-grid-sort1";
 import { bindTouchDrag } from "../touchDrag.mjs?v=20261102-touch-owner1";
 import { createSortableList } from "../components/sortableList.mjs?v=20261119-paired2";
@@ -24,7 +25,6 @@ export function createApplicationLauncher({ document, mount, storage, storageKey
   let text = { ...applicationLauncherLabels.zh, ...labels };
   let actions = [];
   let disposed = false;
-  let composing = false;
   let restoreTarget = null;
   const dragBindings = new Map();
   let dragOrigin = null;
@@ -311,18 +311,10 @@ export function createApplicationLauncher({ document, mount, storage, storageKey
     if (panelSearch.hidden) { setQuery(""); searchToggle.focus(); }
     else panelSearch.focus();
   });
-  for (const input of [panelSearch]) {
-    listen(input, "compositionstart", () => { composing = true; });
-    listen(input, "compositionend", () => { composing = false; setQuery(input.value); });
-    listen(input, "input", () => { if (!composing) setQuery(input.value); });
-    listen(input, "keydown", (event) => {
-      if (composing || event.isComposing || event.keyCode === 229) return;
-      const buttons = [...results.querySelectorAll(".wb-launcher-result")];
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault(); (event.key === "ArrowDown" ? buttons[0] : buttons.at(-1))?.focus();
-      } else if (event.key === "Enter" && buttons[0]) { event.preventDefault(); buttons[0].click(); }
-    });
-  }
+  const appSearch = bindSearchBox({
+    input: panelSearch, onInput: setQuery,
+    getResults: () => results.querySelectorAll(".wb-launcher-result"),
+  });
   listen(results, "keydown", (event) => {
     if (event.defaultPrevented || event.altKey) return;
     if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key) || !event.target.matches(".wb-launcher-result")) return;
@@ -335,7 +327,7 @@ export function createApplicationLauncher({ document, mount, storage, storageKey
     event.preventDefault(); buttons[next]?.focus();
   });
   listen(document, "keydown", (event) => {
-    if (event.key === "Escape" && !menu.hidden && !composing && !event.isComposing) { event.preventDefault(); close({ restoreFocus: true }); }
+    if (event.key === "Escape" && !menu.hidden && !appSearch.composing && !event.isComposing) { event.preventDefault(); close({ restoreFocus: true }); }
   });
   listen(document, "pointerdown", (event) => { if (!root.contains(event.target) && !menu.contains(event.target)) close(); });
   listen(view, "resize", position);
@@ -363,6 +355,6 @@ export function createApplicationLauncher({ document, mount, storage, storageKey
     open,
     close,
     getPinnedIds: () => state.pinnedIds(),
-    dispose() { disposed = true; sortable.dispose(); directorySortable.dispose(); for (const dispose of dragBindings.values()) dispose(); dragBindings.clear(); for (const remove of listeners.splice(0)) remove(); root.remove(); menu.remove(); },
+    dispose() { disposed = true; appSearch.dispose(); sortable.dispose(); directorySortable.dispose(); for (const dispose of dragBindings.values()) dispose(); dragBindings.clear(); for (const remove of listeners.splice(0)) remove(); root.remove(); menu.remove(); },
   };
 }

@@ -1,0 +1,65 @@
+{
+  "id": "wb.button",
+  "version": "1.0.0",
+  "kind": "ui",
+  "name": {
+    "zh-CN": "图标按钮"
+  },
+  "description": {
+    "zh-CN": "触发一次动作，例如新建、返回或打开帮助。"
+  },
+  "owner": "PlatPlus",
+  "entry": "platform/web/components/button/index.mjs",
+  "style": "platform/web/components/controls.css",
+  "capabilities": [
+    "mount",
+    "dispose"
+  ],
+  "distribution": {
+    "mode": "runtime",
+    "sourceId": "platplus",
+    "version": "1.0.0"
+  },
+  "compatibility": "native",
+  "demo": "button",
+  "designable": true,
+  "events": [
+    "click"
+  ],
+  "properties": {
+    "label": {
+      "title": "名称",
+      "type": "string",
+      "default": "新建"
+    },
+    "icon": {
+      "title": "图标",
+      "type": "string",
+      "default": "plus",
+      "enum": [
+        "plus",
+        "edit",
+        "export",
+        "import",
+        "search",
+        "settings",
+        "link",
+        "back",
+        "delete",
+        "help"
+      ]
+    },
+    "showLabel": {
+      "title": "显示文字",
+      "type": "boolean",
+      "default": true
+    },
+    "disabled": {
+      "title": "禁用",
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "slots": {},
+  "services": []
+}
