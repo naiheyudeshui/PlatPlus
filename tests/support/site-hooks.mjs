@@ -3,12 +3,12 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const official = join(ROOT, 'plugins/official');
 const plugins = new Map();
-for (const group of ['plugins/official', 'tests/fixtures/plugins']) {
-  for (const name of readdirSync(join(ROOT, group))) {
-    const manifest = join(ROOT, group, name, 'plugin.json');
-    if (existsSync(manifest)) plugins.set(JSON.parse(readFileSync(manifest, 'utf8')).id, join(ROOT, group, name));
-  }
+for (const name of readdirSync(official)) {
+  const directory = join(official, name);
+  const manifest = join(directory, 'plugin.json');
+  if (existsSync(manifest)) plugins.set(JSON.parse(readFileSync(manifest, 'utf8')).id, directory);
 }
 
 // A file URL keeps the page's ?v= cache key as its query.
