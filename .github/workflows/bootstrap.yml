@@ -4,7 +4,13 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,6 +20,10 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Show Python, SQLite and Node.js versions
+        run: |
+          python -c "import sqlite3, sys; print('Python', sys.version); print('SQLite', sqlite3.sqlite_version)"
+          node --version
       - run: python -m pip install -r requirements-lock.txt
       - run: python tooling/validate.py
       - run: python -m unittest discover -s tests -v

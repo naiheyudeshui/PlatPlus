@@ -172,13 +172,26 @@ def view_scope(con, name, columns):
     projection = ", ".join(map(identifier, columns))
     reads, denied = set(), []
 
+    # A persistent SQLite view can only reference its own database. The bound
+    # queries use an unqualified name, so a temporary object must not mask it.
+    objects = dict(con.execute("SELECT name, type FROM main.sqlite_schema WHERE type IN ('table', 'view')"))
+    if objects.get(name) != "view" or con.execute(
+        "SELECT 1 FROM temp.sqlite_schema WHERE name=? COLLATE NOCASE AND type IN ('table', 'view')", (name,)
+    ).fetchone():
+        raise AccessDenied(f"无法确认视图 {name} 来自主数据库")
+
     def authorize(action, table, column, database, _origin):
-        if (action == sqlite3.SQLITE_READ and (platform_table(table) or database != "main")
-                or action == sqlite3.SQLITE_FUNCTION and str(column).lower() in UNSAFE_FUNCTIONS):
-            denied.append(table or column)
-            return sqlite3.SQLITE_DENY
         if action == sqlite3.SQLITE_READ:
+            # COUNT(*) can report an empty column and no database, including
+            # for a view's underlying table on SQLite 3.45. Keep that dependency.
+            unqualified_count = database is None and column == "" and table in objects
+            if platform_table(table) or (database != "main" and not unqualified_count):
+                denied.append(table)
+                return sqlite3.SQLITE_DENY
             reads.add((table, column or ""))
+        elif action == sqlite3.SQLITE_FUNCTION and str(column).lower() in UNSAFE_FUNCTIONS:
+            denied.append(column)
+            return sqlite3.SQLITE_DENY
         return sqlite3.SQLITE_OK
 
     con.set_authorizer(authorize)

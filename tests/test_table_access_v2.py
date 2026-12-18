@@ -1,6 +1,7 @@
 """Scoped access to per-pane concrete data sources for the two v2 table tools."""
 
 from pathlib import Path
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,7 @@ sys.path.insert(0, str(ROOT / "platform/backend"))
 
 from access_guard import AccessDenied
 from leases import HOLDER, holder
+from plugin_access import view_scope
 from workbench import Workbench
 from workbench_plugins import ConflictError
 
@@ -17,6 +19,55 @@ from workbench_plugins import ConflictError
 GRID = "study.table-grid"
 PRINT = "official.table-print"
 TASKS = "pp_study_tasks__tasks"
+
+
+class ViewScopeTests(unittest.TestCase):
+    def setUp(self):
+        self.con = sqlite3.connect(":memory:")
+        self.addCleanup(self.con.close)
+        self.con.execute("CREATE TABLE tasks(title TEXT)")
+        self.con.execute("CREATE VIEW titles AS SELECT title AS value FROM tasks")
+
+    def test_count_only_view_keeps_the_underlying_table_dependency(self):
+        self.con.execute("CREATE VIEW totals AS SELECT COUNT(*) AS value FROM tasks")
+        reads = view_scope(self.con, "totals", ["value"])
+        self.assertIn(("tasks", ""), reads)
+        self.assertIn(("totals", "value"), reads)
+
+    def test_only_a_known_main_object_with_an_empty_column_can_omit_the_database(self):
+        # Replay SQLite 3.45's row-count callback even on newer SQLite builds.
+        class CountConnection(sqlite3.Connection):
+            reported_read = ("tasks", "", None)
+
+            def set_authorizer(self, callback):
+                def report(action, table, column, database, origin):
+                    if action == sqlite3.SQLITE_READ and table == "tasks" and column == "":
+                        table, column, database = self.reported_read
+                    return callback(action, table, column, database, origin)
+                super().set_authorizer(report if callback else None)
+
+        con = sqlite3.connect(":memory:", factory=CountConnection)
+        self.addCleanup(con.close)
+        self.con.backup(con)
+        reads = view_scope(con, "titles", ["value"])
+        self.assertIn(("tasks", ""), reads)
+        self.assertIn(("tasks", "title"), reads)
+        for read in [("tasks", "title", None), ("unknown", "", None),
+                     ("tasks", "", "temp"), ("tasks", "", "other")]:
+            with self.subTest(read=read), self.assertRaises(AccessDenied):
+                con.reported_read = read
+                view_scope(con, "titles", ["value"])
+
+    def test_a_temporary_source_cannot_mask_the_main_view(self):
+        self.con.execute("CREATE TEMP VIEW Titles AS SELECT 1 AS value")
+        with self.assertRaises(AccessDenied):
+            view_scope(self.con, "titles", ["value"])
+
+    def test_counting_a_platform_table_is_still_denied(self):
+        self.con.execute("CREATE TABLE platplus_internal(id INTEGER)")
+        self.con.execute("CREATE VIEW internal AS SELECT COUNT(*) AS value FROM platplus_internal")
+        with self.assertRaisesRegex(AccessDenied, "platplus_internal"):
+            view_scope(self.con, "internal", ["value"])
 
 
 class TableScope(unittest.TestCase):
